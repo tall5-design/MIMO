@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { Toaster } from "sonner";
 import type { Metadata } from "next";
 import { locales, type Locale } from "@/lib/i18n/config";
@@ -44,7 +45,7 @@ export async function generateMetadata({
           url: `/og`,
           width: 1200,
           height: 630,
-          alt: "MIMO — Kickstarter & Indiegogo agency",
+          alt: "MIMO - premium video, social, and content production",
         },
       ],
     },
@@ -66,14 +67,14 @@ export async function generateMetadata({
       },
     },
     keywords: [
-      "Kickstarter agency",
-      "Indiegogo agency",
-      "crowdfunding agency Hong Kong",
-      "Kickstarter marketing",
-      "crowdfunding marketing",
-      "Meta ads Kickstarter",
-      "BackerKit fulfillment",
-      "hardware launch",
+      "video production Hong Kong",
+      "social media content production",
+      "restaurant content production",
+      "hospitality video production",
+      "lifestyle brand content",
+      "bilingual content agency",
+      "Simplified Chinese copywriting",
+      "premium content studio",
     ],
   };
 }
@@ -87,9 +88,13 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
+  const htmlLang = locale === "zh" ? "zh-CN" : "en";
 
   return (
     <>
+      <Script id={`locale-html-lang-${locale}`} strategy="beforeInteractive">
+        {`document.documentElement.lang=${JSON.stringify(htmlLang)};`}
+      </Script>
       <JsonLd locale={locale} />
       {children}
       <Toaster

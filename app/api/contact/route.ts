@@ -45,13 +45,13 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Email service not configured yet. Email hi@mimofb.com directly.",
+          "Email service is not configured yet. Email hi@mimofb.com directly.",
       },
       { status: 503 },
     );
   }
 
-  const subject = `New lead · ${body.name}${body.company ? ` · ${body.company}` : ""}`;
+  const subject = `New content inquiry · ${body.name}${body.company ? ` · ${body.company}` : ""}`;
 
   const res = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       access_key: accessKey,
       subject,
-      from_name: "MIMO website",
+      from_name: "MIMO content website",
       to: RECIPIENT,
       replyto: body.email,
       name: body.name,
