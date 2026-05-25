@@ -1,5 +1,3 @@
-import Script from "next/script";
-
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mimofb.com";
 
 export function JsonLd({ locale }: { locale: string }) {
@@ -10,20 +8,14 @@ export function JsonLd({ locale }: { locale: string }) {
         "@type": "Organization",
         "@id": `${BASE}#organization`,
         name: "MIMO",
-        legalName: "MIMO Crowdfunding Agency",
+        legalName: "MIMO",
         url: BASE,
         logo: `${BASE}/icon.png`,
-        foundingDate: "2016",
-        founders: [{ "@type": "Person", name: "MIMO Team" }],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Hong Kong",
           addressCountry: "HK",
         },
-        sameAs: [
-          "https://www.kickstarter.com/profile/mimo",
-          "https://www.indiegogo.com/individuals/mimo",
-        ],
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -37,23 +29,24 @@ export function JsonLd({ locale }: { locale: string }) {
       {
         "@type": "ProfessionalService",
         "@id": `${BASE}#service`,
-        name: "Kickstarter & Indiegogo Crowdfunding Agency",
+        name: "Premium Video, Social, and Content Production",
         description:
-          "End-to-end crowdfunding agency operating Kickstarter and Indiegogo campaigns since 2016. Five $1M+ launches, $30M+ raised across 100+ projects, $10M+ ad spend on Meta and Google.",
+          "MIMO creates cinematic video, social campaigns, bilingual copy, and full-service content systems for brands, founders, restaurants, hospitality, and lifestyle businesses.",
         provider: { "@id": `${BASE}#organization` },
-        areaServed: ["US", "GB", "DE", "JP", "KR", "TW"],
+        areaServed: "Worldwide",
         serviceType: [
-          "Crowdfunding campaign management",
-          "Kickstarter campaign launch",
-          "Indiegogo campaign launch",
-          "Meta and Google ad management",
-          "PR and influencer outreach",
-          "BackerKit fulfillment",
+          "Video production",
+          "Social media content production",
+          "Restaurant and hospitality content",
+          "Lifestyle campaign assets",
+          "Bilingual English and Simplified Chinese copy",
+          "Content strategy and rollout support",
         ],
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          reviewCount: "100",
+        offers: {
+          "@type": "Offer",
+          price: "8000",
+          priceCurrency: "USD",
+          name: "Full-service content package",
         },
       },
       {
@@ -69,26 +62,32 @@ export function JsonLd({ locale }: { locale: string }) {
         mainEntity: [
           {
             "@type": "Question",
-            name: "How long does a Kickstarter campaign take from kickoff to launch?",
+            name: locale === "zh" ? "8,000 美元全案包含什么？" : "What does the $8,000 package include?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Typically 8–14 weeks. Week 1–2 strategy, Week 3–6 creative, Week 7–10 list-building, Week 11–14 verification and launch.",
+              text: locale === "zh"
+                ? "包含创意策略、制作计划、拍摄执行、剪辑、字幕、图片选择、英文文案、需要时的简体中文文案、内容日历建议和上线复盘。"
+                : "It includes creative strategy, production planning, shoot execution, editing, subtitles, photo selects, English copy, Simplified Chinese copy when needed, content calendar support, and rollout review.",
             },
           },
           {
             "@type": "Question",
-            name: "Do you refund if the campaign data is weak?",
+            name: locale === "zh" ? "是否保证播放量或销售？" : "Do you guarantee views or sales?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. If initial ad testing shows weak signal (high CPL, low engagement, poor landing conversion), we recommend no-launch and refund unused service fees.",
+              text: locale === "zh"
+                ? "不保证。MIMO 不编造确定性，而是提供高质量素材、清晰表达和可执行的上线系统。"
+                : "No. MIMO does not promise results it cannot control. We provide high-quality assets, clear messaging, and a practical rollout system.",
             },
           },
           {
             "@type": "Question",
-            name: "Who owns the Kickstarter and ad accounts during the campaign?",
+            name: locale === "zh" ? "可以做简体中文文案吗？" : "Can you handle Simplified Chinese copy?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "The founder. We register all accounts under your brand email. You can revoke our access at any time.",
+              text: locale === "zh"
+                ? "可以。简体中文会按本地语感重写，不做机器式直译。"
+                : "Yes. Simplified Chinese copy is rewritten for native tone rather than translated line by line.",
             },
           },
         ],
@@ -97,8 +96,10 @@ export function JsonLd({ locale }: { locale: string }) {
   };
 
   return (
-    <Script id="json-ld" type="application/ld+json" strategy="beforeInteractive">
-      {JSON.stringify(data)}
-    </Script>
+    <script
+      id="json-ld"
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
   );
 }

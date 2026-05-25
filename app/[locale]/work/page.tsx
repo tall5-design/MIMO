@@ -16,11 +16,22 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Campaigns we have operated · MIMO",
-  description:
-    "Browse 100+ Kickstarter & Indiegogo campaigns MIMO has operated end-to-end since 2016. Filter by category. Compare any two side by side.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return locale === "zh"
+    ? {
+        title: "作品 · MIMO 内容制作与公开项目参考",
+        description: "查看 MIMO 的公开视频、产品、创始人和 campaign 内容参考，以及可按品类筛选的作品。",
+      }
+    : {
+        title: "Work · MIMO Content Production and Public Project References",
+        description: "Browse selected public project references and content systems across video, social, product, founder, and campaign work.",
+      };
+}
 
 export default async function WorkPage({
   params,
@@ -37,13 +48,13 @@ export default async function WorkPage({
       <Nav dict={dict} locale={locale as Locale} />
       <main id="main" className="flex-1">
         <PageHeader locale={locale as Locale} page="work" />
-        <ProofGallery />
+        <ProofGallery locale={locale as Locale} />
         <Work dict={dict} />
-        <CampaignMarquee />
-        <Compare />
+        <CampaignMarquee locale={locale as Locale} />
+        <Compare locale={locale as Locale} />
       </main>
       <Footer dict={dict} />
-      <FloatingDock />
+      <FloatingDock locale={locale as Locale} />
     </>
   );
 }

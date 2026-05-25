@@ -18,11 +18,22 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "About MIMO · Crowdfunding agency operating since 2016",
-  description:
-    "MIMO is a Hong Kong-based crowdfunding agency. Five $1M+ launches, $30M+ raised, 2022 IGG Best Copywriting Award. Founder, team, the rolodex.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return locale === "zh"
+    ? {
+        title: "关于 MIMO · 视频、社媒与双语内容团队",
+        description: "MIMO 来自香港，为品牌、创始人、餐饮、酒店和生活方式业务制作高质感内容。",
+      }
+    : {
+        title: "About MIMO · Video, Social, and Bilingual Content Team",
+        description: "MIMO is a Hong Kong-based creative partner for premium video, social, and bilingual content production.",
+      };
+}
 
 export default async function AboutPage({
   params,
@@ -39,15 +50,15 @@ export default async function AboutPage({
       <Nav dict={dict} locale={locale as Locale} />
       <main id="main" className="flex-1">
         <PageHeader locale={locale as Locale} page="about" />
-        <Origins />
-        <Founder />
+        <Origins locale={locale as Locale} />
+        <Founder locale={locale as Locale} />
         <Awards dict={dict} />
-        <VideoTestimonials />
-        <FounderSlack />
+        <VideoTestimonials locale={locale as Locale} />
+        <FounderSlack locale={locale as Locale} />
         <Categories dict={dict} />
       </main>
       <Footer dict={dict} />
-      <FloatingDock />
+      <FloatingDock locale={locale as Locale} />
     </>
   );
 }

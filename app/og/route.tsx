@@ -30,21 +30,21 @@ export async function GET() {
           }}
         >
           <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#05ce78", display: "block" }} />
-          MIMO · Crowdfunding agency
+          MIMO · Premium content studio
         </div>
         <div
           style={{
             marginTop: "auto",
             fontSize: 96,
             lineHeight: 1,
-            letterSpacing: "-0.04em",
+            letterSpacing: "0",
             fontWeight: 700,
             display: "flex",
             flexWrap: "wrap",
           }}
         >
-          We launch hardware that{" "}
-          <span style={{ color: "#05ce78", marginLeft: 16 }}>actually funds.</span>
+          Video, social, and content that{" "}
+          <span style={{ color: "#05ce78", marginLeft: 16 }}>feels premium.</span>
         </div>
         <div
           style={{
@@ -55,11 +55,11 @@ export async function GET() {
             gap: 24,
           }}
         >
-          <span>$30M+ raised</span>
+          <span>$8K full-service package</span>
           <span>·</span>
-          <span>100+ campaigns</span>
+          <span>EN + 中文 copy</span>
           <span>·</span>
-          <span>Since 2016</span>
+          <span>Hong Kong</span>
         </div>
       </div>
     ),

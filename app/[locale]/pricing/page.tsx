@@ -18,11 +18,22 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Pricing & engagement · MIMO Kickstarter agency",
-  description:
-    "Three ways to work with us — audit, pre-launch, full-campaign. Refund clause if data is weak. Capacity capped at 4 campaigns per quarter.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return locale === "zh"
+    ? {
+        title: "价格 · MIMO 内容诊断、冲刺与全案服务",
+        description: "选择内容诊断、内容冲刺或 8,000 美元全案服务。范围、交付物和硬成本提前确认。",
+      }
+    : {
+        title: "Pricing · MIMO Content Audit, Sprint, and Full-Service Package",
+        description: "Content audit, focused sprint, and USD $8,000 full-service content production package with clear scope and deliverables.",
+      };
+}
 
 export default async function PricingPage({
   params,
@@ -41,13 +52,13 @@ export default async function PricingPage({
         <PageHeader locale={locale as Locale} page="pricing" />
         <Pricing dict={dict} />
         <Guarantee dict={dict} />
-        <CapacityStrip />
-        <RoiCalculator />
-        <Quiz />
-        <FAQ />
+        <CapacityStrip locale={locale as Locale} />
+        <RoiCalculator locale={locale as Locale} />
+        <Quiz locale={locale as Locale} />
+        <FAQ locale={locale as Locale} />
       </main>
       <Footer dict={dict} />
-      <FloatingDock />
+      <FloatingDock locale={locale as Locale} />
     </>
   );
 }

@@ -15,11 +15,22 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Our launch process · MIMO",
-  description:
-    "Five gated stages of a real Kickstarter launch. Pledge tier mechanics demoed live. DIY vs MIMO comparison.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return locale === "zh"
+    ? {
+        title: "流程 · MIMO 内容制作方法",
+        description: "从 brief、创意方向、拍摄、剪辑到交付与复盘的清晰内容制作流程。",
+      }
+    : {
+        title: "Process · MIMO Content Production Workflow",
+        description: "A clear content production workflow from brief, creative direction, shoot, and edits to delivery and rollout review.",
+      };
+}
 
 export default async function ProcessPage({
   params,
@@ -37,11 +48,11 @@ export default async function ProcessPage({
       <main id="main" className="flex-1">
         <PageHeader locale={locale as Locale} page="process" />
         <Process dict={dict} />
-        <PledgeDemo />
-        <Comparison />
+        <PledgeDemo locale={locale as Locale} />
+        <Comparison locale={locale as Locale} />
       </main>
       <Footer dict={dict} />
-      <FloatingDock />
+      <FloatingDock locale={locale as Locale} />
     </>
   );
 }

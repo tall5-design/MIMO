@@ -17,11 +17,22 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Services · MIMO Kickstarter agency",
-  description:
-    "Three pillars (creative, ads, PR) backed by 4 research lenses, a 6-stage launch journey, and the rolodex eight years of relationships have built.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return locale === "zh"
+    ? {
+        title: "服务 · MIMO 视频、社媒与内容制作",
+        description: "MIMO 覆盖创意策略、视频制作、社媒剪辑、双语文案、本地化和上线支持。",
+      }
+    : {
+        title: "Services · MIMO Video, Social, and Content Production",
+        description: "Creative strategy, video production, social edits, bilingual copy, localization, and rollout support under one team.",
+      };
+}
 
 export default async function ServicesPage({
   params,
@@ -38,14 +49,14 @@ export default async function ServicesPage({
       <Nav dict={dict} locale={locale as Locale} />
       <main id="main" className="flex-1">
         <PageHeader locale={locale as Locale} page="services" />
-        <PushJourney />
-        <Research />
+        <PushJourney locale={locale as Locale} />
+        <Research locale={locale as Locale} />
         <Services dict={dict} />
-        <DesignSystem />
-        <Network />
+        <DesignSystem locale={locale as Locale} />
+        <Network locale={locale as Locale} />
       </main>
       <Footer dict={dict} />
-      <FloatingDock />
+      <FloatingDock locale={locale as Locale} />
     </>
   );
 }
