@@ -1,0 +1,108 @@
+import { notFound } from "next/navigation";
+import { Toaster } from "sonner";
+import type { Metadata } from "next";
+import { locales, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { JsonLd } from "@/components/json-ld";
+
+const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mimofb.com";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!locales.includes(locale as Locale)) return {};
+  const dict = getDictionary(locale as Locale);
+
+  return {
+    metadataBase: new URL(BASE),
+    title: dict.meta.title,
+    description: dict.meta.description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        en: "/en",
+        zh: "/zh",
+        "x-default": "/en",
+      },
+    },
+    openGraph: {
+      title: dict.meta.title,
+      description: dict.meta.description,
+      type: "website",
+      url: `${BASE}/${locale}`,
+      locale: locale === "zh" ? "zh_CN" : "en_US",
+      siteName: "MIMO",
+      images: [
+        {
+          url: `/og`,
+          width: 1200,
+          height: 630,
+          alt: "MIMO — Kickstarter & Indiegogo agency",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: [`/og`],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    keywords: [
+      "Kickstarter agency",
+      "Indiegogo agency",
+      "crowdfunding agency Hong Kong",
+      "Kickstarter marketing",
+      "crowdfunding marketing",
+      "Meta ads Kickstarter",
+      "BackerKit fulfillment",
+      "hardware launch",
+    ],
+  };
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!locales.includes(locale as Locale)) notFound();
+
+  return (
+    <>
+      <JsonLd locale={locale} />
+      {children}
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            borderRadius: "16px",
+            border: "1px solid var(--color-ink-100)",
+            background: "var(--color-paper)",
+            color: "var(--color-ink-900)",
+          },
+        }}
+      />
+    </>
+  );
+}
