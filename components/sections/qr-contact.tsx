@@ -6,52 +6,56 @@ import { QRCodeSVG } from "qrcode.react";
 import { Check, Copy, Mail, MessageCircle, Smartphone } from "lucide-react";
 import { FadeIn, motion } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import type { Locale } from "@/lib/i18n/config";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 const WECHAT_ID = "alligator003";
 const EMAIL = "hi@mimofb.com";
 
-export function QrContact() {
+export function QrContact({ locale }: { locale: Locale }) {
+  const copy = getSiteCopy(locale).qrContact;
   return (
-    <section className="py-20 md:py-28 bg-[var(--color-paper)] border-y border-[var(--color-ink-100)]">
+    <section id="contact" className="py-20 md:py-28 bg-[var(--color-paper)] border-y border-[var(--color-ink-100)]">
       <div className="container-x">
         <FadeIn className="max-w-3xl mx-auto text-center">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
-            Talk to us
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
+            {copy.kicker}
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
-            Scan, tap, or paste.
+            {copy.title}
           </h2>
           <p className="mt-4 text-[var(--color-ink-500)] text-base md:text-lg">
-            Phone in hand? Scan the QR. On WeChat already? Tap the ID to copy.
-            Inbox-first? Mail us.
+            {copy.intro}
           </p>
         </FadeIn>
 
         <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">
           <QrCard
-            kicker="WeChat · Fastest reply"
-            label="WeChat ID"
+            kicker={copy.wechatKicker}
+            label={copy.wechatLabel}
             value={WECHAT_ID}
             qrImage="/wechat-qr.jpg"
             icon={<MessageCircle className="h-4 w-4" />}
             mobileHref="weixin://"
-            mobileLabel="Open WeChat to scan"
+            mobileLabel={copy.wechatMobile}
+            scanHint={copy.scanHint}
           />
           <QrCard
-            kicker="Email · 1-day reply"
-            label="Email address"
+            kicker={copy.emailKicker}
+            label={copy.emailLabel}
             value={EMAIL}
-            qrSvg={`mailto:${EMAIL}?subject=Crowdfunding%20campaign%20inquiry`}
+            qrSvg={`mailto:${EMAIL}?subject=Content%20project%20inquiry`}
             icon={<Mail className="h-4 w-4" />}
             mobileHref={`mailto:${EMAIL}`}
-            mobileLabel="Compose email"
+            mobileLabel={copy.emailMobile}
+            scanHint={copy.scanHint}
           />
         </div>
 
         <FadeIn className="mt-10 text-center text-[12px] sm:text-sm text-[var(--color-ink-400)]" delay={2}>
           <p className="inline-flex items-center gap-2">
             <Smartphone className="h-3.5 w-3.5" />
-            Hong Kong · UTC+8 · We reply within one business day
+            {copy.reply}
           </p>
         </FadeIn>
       </div>
@@ -66,6 +70,7 @@ type CardProps = {
   icon: React.ReactNode;
   mobileHref: string;
   mobileLabel: string;
+  scanHint: string;
   qrSvg?: string;
   qrImage?: string;
 };
@@ -77,6 +82,7 @@ function QrCard({
   icon,
   mobileHref,
   mobileLabel,
+  scanHint,
   qrSvg,
   qrImage,
 }: CardProps) {
@@ -97,27 +103,26 @@ function QrCard({
       <motion.div
         whileHover={{ y: -4 }}
         transition={{ type: "spring", stiffness: 240, damping: 24 }}
-        className="relative h-full overflow-hidden rounded-3xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] p-6 md:p-8 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.18)]"
+        className="relative h-full overflow-hidden rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] p-6 md:p-8 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.18)]"
       >
         <div className="relative flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)]">
             {icon}
           </span>
-          <span className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--color-ink-500)]">
+          <span className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">
             {kicker}
           </span>
         </div>
 
-        <div className="relative mt-6 flex items-start gap-5 md:gap-6">
-          <div className="shrink-0 rounded-2xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] p-3 grid place-items-center">
+        <div className="relative mt-6 flex flex-col sm:flex-row items-start gap-5 md:gap-6">
+          <div className="shrink-0 rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] p-3 grid place-items-center">
             {qrImage ? (
               <Image
                 src={qrImage}
                 alt={`${label} QR code`}
                 width={132}
-                height={132}
+                height={196}
                 className="rounded-md object-contain"
-                style={{ width: "132px", height: "auto" }}
                 priority={false}
               />
             ) : qrSvg ? (
@@ -132,16 +137,16 @@ function QrCard({
             ) : null}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] uppercase tracking-[0.12em] text-[var(--color-ink-400)] font-medium">
+            <p className="text-[12px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
               {label}
             </p>
             <button
               type="button"
               onClick={copyValue}
-              className="mt-1 group inline-flex items-center gap-2 max-w-full"
-              aria-label={`Copy ${value}`}
+              className="mt-1 group inline-flex min-h-11 max-w-full items-center gap-2 py-1 text-left"
+              aria-label={`${label}: ${value}`}
             >
-              <span className="font-display text-base sm:text-lg md:text-xl font-semibold tracking-tight text-[var(--color-ink-900)] truncate group-hover:text-[var(--color-accent-deep)] transition-colors">
+              <span className="min-w-0 break-all font-display text-base sm:text-lg md:text-xl font-semibold tracking-normal text-[var(--color-ink-900)] group-hover:text-[var(--color-accent-deep)] transition-colors">
                 {value}
               </span>
               <span
@@ -156,11 +161,11 @@ function QrCard({
               </span>
             </button>
             <p className="mt-2 text-[12px] text-[var(--color-ink-400)] hidden md:block">
-              Scan the QR with your phone camera or WeChat to start a chat.
+              {scanHint}
             </p>
             <a
               href={mobileHref}
-              className="md:hidden mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-4 py-2 text-[13px] font-medium"
+              className="md:hidden mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-4 py-2 text-[13px] font-medium"
             >
               {mobileLabel}
             </a>

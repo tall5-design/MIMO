@@ -30,8 +30,8 @@ export function Nav({
     { href: `/${locale}/services`, label: dict.nav.services, match: "/services" },
     { href: `/${locale}/process`, label: dict.nav.process, match: "/process" },
     { href: `/${locale}/pricing`, label: dict.nav.pricing, match: "/pricing" },
-    { href: `/${locale}/about`, label: "About", match: "/about" },
-    { href: `/${locale}/blog`, label: "Blog", match: "/blog" },
+    { href: `/${locale}/about`, label: dict.nav.about, match: "/about" },
+    { href: `/${locale}/blog`, label: dict.nav.blog, match: "/blog" },
   ];
 
   function isActive(match: string) {
@@ -59,7 +59,7 @@ export function Nav({
       )}
     >
       <div className="container-x flex h-16 lg:h-20 items-center justify-between gap-4">
-        <Link href={`/${locale}`} className="shrink-0">
+        <Link href={`/${locale}`} className="inline-flex min-h-11 shrink-0 items-center">
           <Logo />
         </Link>
 
@@ -72,7 +72,7 @@ export function Nav({
                 href={it.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative px-3 py-2 text-[14px] font-medium transition-colors duration-200",
+                  "relative inline-flex min-h-11 items-center px-3 py-2 text-[14px] font-medium transition-colors duration-200",
                   active
                     ? "text-[var(--color-accent-deep)]"
                     : "text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)]",
@@ -105,10 +105,10 @@ export function Nav({
           </Link>
           <button
             type="button"
-            aria-label="Menu"
+            aria-label={locale === "zh" ? "打开菜单" : "Menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)] text-[var(--color-ink-900)]"
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)] text-[var(--color-ink-900)]"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

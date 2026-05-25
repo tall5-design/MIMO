@@ -67,7 +67,7 @@ export function Logo({
           transition={animate ? { delay: 0.6, duration: 0.7, ease: "easeOut" } : undefined}
         />
       </svg>
-      <span className="font-display text-lg font-semibold tracking-tight logo-wordmark">
+      <span className="font-display text-lg font-semibold tracking-normal logo-wordmark">
         MIMO
       </span>
     </span>

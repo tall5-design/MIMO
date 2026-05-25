@@ -49,7 +49,7 @@ export function SectionDots() {
           >
             <span
               className={cn(
-                "rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] transition-opacity duration-200",
+                "rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-normal transition-opacity duration-200",
                 isActive
                   ? "opacity-100"
                   : "opacity-0 group-hover:opacity-100",

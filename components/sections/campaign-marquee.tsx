@@ -1,7 +1,10 @@
 import { CAMPAIGN_NAMES } from "@/lib/campaigns";
 import { FadeIn } from "@/components/motion";
+import type { Locale } from "@/lib/i18n/config";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 
-export function CampaignMarquee() {
+export function CampaignMarquee({ locale }: { locale: Locale }) {
+  const copy = getSiteCopy(locale).campaignMarquee;
   const half = Math.ceil(CAMPAIGN_NAMES.length / 2);
   const row1 = CAMPAIGN_NAMES.slice(0, half);
   const row2 = CAMPAIGN_NAMES.slice(half);
@@ -12,14 +15,14 @@ export function CampaignMarquee() {
     <section className="relative py-16 md:py-24 bg-[var(--color-paper)] border-y border-[var(--color-ink-100)] overflow-hidden">
       <div className="container-x">
         <FadeIn className="max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
-            The portfolio
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
+            {copy.kicker}
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
-            Every brand on this wall picked us.
+            {copy.title}
           </h2>
           <p className="mt-4 text-[var(--color-ink-500)] text-base md:text-lg">
-            48+ live campaigns we have operated end-to-end. Scrolling because there are too many to list.
+            {copy.intro}
           </p>
         </FadeIn>
       </div>
@@ -30,7 +33,7 @@ export function CampaignMarquee() {
             {r1.map((name, i) => (
               <span
                 key={`r1-${i}`}
-                className="mx-3 md:mx-4 inline-flex items-center rounded-full bg-[var(--color-ink-50)] px-4 md:px-5 py-2 md:py-2.5 font-display text-base md:text-xl font-semibold tracking-tight text-[var(--color-ink-700)] hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent-deep)] transition-colors"
+                className="mx-3 md:mx-4 inline-flex items-center rounded-full bg-[var(--color-ink-50)] px-4 md:px-5 py-2 md:py-2.5 font-display text-base md:text-xl font-semibold tracking-normal text-[var(--color-ink-700)] hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent-deep)] transition-colors"
               >
                 {name}
               </span>
@@ -42,7 +45,7 @@ export function CampaignMarquee() {
             {r2.map((name, i) => (
               <span
                 key={`r2-${i}`}
-                className="mx-3 md:mx-4 inline-flex items-center rounded-full bg-[var(--color-ink-900)] px-4 md:px-5 py-2 md:py-2.5 font-display text-base md:text-xl font-semibold tracking-tight text-[var(--color-paper)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink-900)] transition-colors"
+                className="mx-3 md:mx-4 inline-flex items-center rounded-full bg-[var(--color-ink-900)] px-4 md:px-5 py-2 md:py-2.5 font-display text-base md:text-xl font-semibold tracking-normal text-[var(--color-paper)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink-900)] transition-colors"
               >
                 {name}
               </span>

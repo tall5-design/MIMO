@@ -11,6 +11,7 @@ import { FieldLabel, Input, Select, Textarea } from "@/components/ui/input";
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function Contact({ dict }: { dict: Dictionary }) {
+  const isZh = (dict.nav.work as string) === "案例";
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -62,14 +63,14 @@ export function Contact({ dict }: { dict: Dictionary }) {
 
   return (
     <section
-      id="contact"
+      id="contact-form"
       className="relative py-20 md:py-28 bg-[var(--color-paper-warm)] overflow-hidden"
     >
       <div className="container-x relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <FadeIn className="lg:col-span-5">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
-              Contact
+            <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
+              {isZh ? "联系" : "Contact"}
             </p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
               {dict.contact.title}
@@ -81,13 +82,13 @@ export function Contact({ dict }: { dict: Dictionary }) {
             <div className="mt-8 space-y-3">
               <a
                 href="mailto:hi@mimofb.com"
-                className="flex items-center gap-3 rounded-2xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] px-5 py-4 hover:ring-[var(--color-ink-300)] transition-all"
+                className="flex items-center gap-3 rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] px-5 py-4 hover:ring-[var(--color-ink-300)] transition-all"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-deep)]">
                   <Mail className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[12px] text-[var(--color-ink-400)] font-medium uppercase tracking-[0.14em]">
+                  <p className="text-[12px] text-[var(--color-ink-400)] font-medium uppercase tracking-normal">
                     {dict.contact.emailUs}
                   </p>
                   <p className="text-[15px] font-medium text-[var(--color-ink-900)]">
@@ -95,13 +96,13 @@ export function Contact({ dict }: { dict: Dictionary }) {
                   </p>
                 </div>
               </a>
-              <div className="flex items-center gap-3 rounded-2xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] px-5 py-4">
+              <div className="flex items-center gap-3 rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] px-5 py-4">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-[color-mix(in_oklab,var(--color-ink-700)_15%,white)] text-[var(--color-ink-900)]">
                   <MessageCircle className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[12px] text-[var(--color-ink-400)] font-medium uppercase tracking-[0.14em]">
-                    WeChat
+                  <p className="text-[12px] text-[var(--color-ink-400)] font-medium uppercase tracking-normal">
+                    {isZh ? "微信" : "WeChat"}
                   </p>
                   <p className="text-[15px] font-medium text-[var(--color-ink-900)]">
                     alligator003
@@ -114,7 +115,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
           <FadeIn className="lg:col-span-7" delay={2}>
             <form
               onSubmit={onSubmit}
-              className="rounded-3xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] p-6 md:p-8 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.12)]"
+              className="rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] p-6 md:p-8 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.12)]"
               noValidate
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -211,7 +212,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
 
               <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                 <p className="text-[12px] text-[var(--color-ink-400)]">
-                  By submitting, your message goes to <span className="text-[var(--color-ink-700)] font-medium">hi@mimofb.com</span>.
+                  {isZh ? "提交后,信息会发送至" : "By submitting, your message goes to"} <span className="text-[var(--color-ink-700)] font-medium">hi@mimofb.com</span>.
                 </p>
                 <Button
                   type="submit"

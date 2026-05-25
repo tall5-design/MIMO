@@ -28,9 +28,12 @@ export function ThemeToggle() {
 
   useEffect(() => {
     const m = readInitial();
-    setMode(m);
     apply(m);
-    setMounted(true);
+    const t = window.setTimeout(() => {
+      setMode(m);
+      setMounted(true);
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   function toggle() {
@@ -50,7 +53,7 @@ export function ThemeToggle() {
       <button
         type="button"
         aria-label="Theme toggle"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)]"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)]"
       />
     );
   }
@@ -61,7 +64,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       title={mode === "dark" ? "Light mode" : "Dark mode"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)] text-[var(--color-ink-700)] hover:text-[var(--color-ink-900)] hover:border-[var(--color-ink-300)] transition-colors"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)] text-[var(--color-ink-700)] hover:text-[var(--color-ink-900)] hover:border-[var(--color-ink-300)] transition-colors"
     >
       {mode === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>

@@ -33,7 +33,7 @@ export function Term({ k, children }: { k: string; children?: ReactNode }) {
             transition={{ duration: 0.18, ease: [0.25, 1, 0.5, 1] }}
             className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-20 w-[280px] rounded-xl bg-[var(--color-ink-900)] text-[var(--color-paper)] px-4 py-3 text-[13px] leading-relaxed shadow-[0_18px_36px_-12px_rgba(0,0,0,0.4)]"
           >
-            <span className="block text-[10px] uppercase tracking-[0.14em] font-semibold text-[var(--color-accent)] mb-1">
+            <span className="block text-[10px] uppercase tracking-normal font-semibold text-[var(--color-accent)] mb-1">
               {k}
             </span>
             {def}

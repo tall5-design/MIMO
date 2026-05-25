@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { Counter, FadeIn, Stagger, StaggerItem } from "@/components/motion";
+import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
 
 export function Stats({ dict }: { dict: Dictionary }) {
   return (
@@ -14,7 +14,7 @@ export function Stats({ dict }: { dict: Dictionary }) {
       />
       <div className="container-x relative">
         <FadeIn className="max-w-2xl">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent)] font-medium">
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent)] font-medium">
             Track record
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight">
@@ -28,13 +28,11 @@ export function Stats({ dict }: { dict: Dictionary }) {
         <Stagger className="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {dict.stats.items.map((it) => (
             <StaggerItem key={it.label}>
-              <div className="rounded-3xl bg-white/5 backdrop-blur ring-1 ring-white/10 p-6 md:p-8 hover:bg-white/[0.08] transition-colors">
-                <div className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
-                  <Counter
-                    target={it.value}
-                    prefix={"prefix" in it ? it.prefix : ""}
-                    suffix={it.suffix}
-                  />
+              <div className="rounded-lg bg-white/5 backdrop-blur ring-1 ring-white/10 p-6 md:p-8 hover:bg-white/[0.08] transition-colors">
+                <div className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-normal">
+                  {"prefix" in it ? it.prefix : ""}
+                  {it.value}
+                  {it.suffix}
                 </div>
                 <div className="mt-3 text-[13px] sm:text-sm text-[var(--color-ink-200)] leading-snug">
                   {it.label}

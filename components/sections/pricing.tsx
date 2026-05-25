@@ -5,12 +5,13 @@ import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function Pricing({ dict }: { dict: Dictionary }) {
+  const isZh = (dict.nav.work as string) === "案例";
   return (
     <section id="pricing" className="py-20 md:py-28">
       <div className="container-x">
         <FadeIn className="max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
-            Engagement
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
+            {isZh ? "合作方式" : "Engagement"}
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
             {dict.pricing.title}
@@ -20,36 +21,36 @@ export function Pricing({ dict }: { dict: Dictionary }) {
           </p>
         </FadeIn>
 
-        <Stagger className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-stretch">
+        <Stagger className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 items-stretch">
           {dict.pricing.tiers.map((t) => {
             const featured = "featured" in t && t.featured;
             return (
               <StaggerItem key={t.name}>
                 <div
                   className={cn(
-                    "relative h-full rounded-3xl p-7 md:p-8 transition-all duration-300 hover:-translate-y-1",
+                    "relative h-full rounded-lg p-7 md:p-8 transition-all duration-300 hover:-translate-y-1",
                     featured
                       ? "bg-[var(--color-ink-900)] text-[var(--color-paper)] ring-1 ring-[var(--color-ink-900)] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.35)]"
                       : "bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] hover:ring-[var(--color-ink-300)] hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.18)]",
                   )}
                 >
                   {featured ? (
-                    <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-900)]">
-                      Most popular
+                    <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-[11px] font-semibold uppercase tracking-normal text-[var(--color-ink-900)]">
+                      {isZh ? "重点方案" : "Most focused"}
                     </span>
                   ) : null}
                   <h3
                     className={cn(
-                      "font-display text-xl font-semibold tracking-tight",
+                      "font-display text-xl font-semibold tracking-normal",
                       featured ? "text-[var(--color-paper)]" : "text-[var(--color-ink-900)]",
                     )}
                   >
                     {t.name}
                   </h3>
-                  <div className="mt-4 flex items-baseline gap-2">
+                  <div className="mt-4 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
                     <span
                       className={cn(
-                        "font-display text-4xl md:text-5xl font-semibold tracking-tight",
+                        "font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-normal",
                         featured ? "text-[var(--color-paper)]" : "text-[var(--color-ink-900)]",
                       )}
                     >
@@ -57,7 +58,7 @@ export function Pricing({ dict }: { dict: Dictionary }) {
                     </span>
                     <span
                       className={cn(
-                        "text-[12px] sm:text-sm",
+                        "min-w-0 break-words text-[12px] sm:text-sm",
                         featured ? "text-[var(--color-ink-200)]" : "text-[var(--color-ink-400)]",
                       )}
                     >

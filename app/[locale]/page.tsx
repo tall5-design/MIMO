@@ -33,24 +33,24 @@ export default async function Page({
     <>
       <ScrollProgress />
       <Nav dict={dict} locale={locale as Locale} />
-      <LiveTicker />
+      <LiveTicker locale={locale as Locale} />
       <main id="main" className="flex-1">
-        <Hero dict={dict} />
-        <PressLogos />
-        <LiveStats />
-        <WhyMimo />
+        <Hero dict={dict} locale={locale as Locale} />
+        <PressLogos locale={locale as Locale} />
+        <LiveStats locale={locale as Locale} />
+        <WhyMimo locale={locale as Locale} />
         <Featured dict={dict} />
         <Awards dict={dict} />
         <Testimonials dict={dict} />
-        <CapacityStrip />
-        <QrContact />
+        <CapacityStrip locale={locale as Locale} />
+        <QrContact locale={locale as Locale} />
       </main>
       <Footer dict={dict} />
-      <FloatingDock />
-      <SocialProof />
-      <MobileCta />
-      <ExitIntent />
-      <CalModal />
+      <FloatingDock locale={locale as Locale} />
+      <SocialProof locale={locale as Locale} />
+      <MobileCta locale={locale as Locale} />
+      <ExitIntent locale={locale as Locale} />
+      <CalModal locale={locale as Locale} />
     </>
   );
 }

@@ -19,7 +19,7 @@ export function Results({ dict }: { dict: Dictionary }) {
     <section id="results" className="py-20 md:py-28 bg-[var(--color-paper-warm)]">
       <div className="container-x">
         <FadeIn className="max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
             Ads performance
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
@@ -33,7 +33,7 @@ export function Results({ dict }: { dict: Dictionary }) {
         <Stagger className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {SHOTS.map((src, i) => (
             <StaggerItem key={src}>
-              <div className="group relative aspect-[16/9] overflow-hidden rounded-2xl ring-1 ring-[var(--color-ink-100)] bg-[var(--color-paper)]">
+              <div className="group relative aspect-[16/9] overflow-hidden rounded-lg ring-1 ring-[var(--color-ink-100)] bg-[var(--color-paper)]">
                 <Image
                   src={src}
                   alt={`Campaign metric ${i + 1}`}
@@ -41,7 +41,7 @@ export function Results({ dict }: { dict: Dictionary }) {
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl pointer-events-none" />
+                <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-lg pointer-events-none" />
               </div>
             </StaggerItem>
           ))}

@@ -21,7 +21,7 @@ export function Newsletter() {
         body: JSON.stringify({
           name: "Newsletter signup",
           email,
-          message: "Subscribed to weekly launch teardowns",
+          message: "Subscribed to MIMO content notes",
         }),
       });
     } catch {
@@ -49,13 +49,13 @@ export function Newsletter() {
         <FadeIn className="text-center">
           <span className="chip chip-green mx-auto">
             <Mail className="h-3 w-3" />
-            Weekly · Free · No fluff
+            Content notes · Free · No fluff
           </span>
-          <h2 className="mt-5 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight tracking-[-0.025em]">
-            One launch teardown every Friday.
+          <h2 className="mt-5 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight tracking-normal">
+            Practical notes for sharper brand content.
           </h2>
           <p className="mt-4 text-[color-mix(in_oklab,var(--color-paper)_70%,transparent)] text-base md:text-lg">
-            Each week we dissect one recent Kickstarter or Indiegogo campaign — what worked, what flopped, what we would copy or avoid. 2,400+ hardware founders read it on Friday morning.
+            Short notes on video, social creative, bilingual copy, and premium content systems. No inflated case-study numbers.
           </p>
         </FadeIn>
 
@@ -67,12 +67,12 @@ export function Newsletter() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className="mx-auto max-w-md rounded-2xl bg-[var(--color-accent)] text-[var(--color-accent-ink)] p-5 flex items-center gap-3"
+                className="mx-auto max-w-md rounded-lg bg-[var(--color-accent)] text-[var(--color-accent-ink)] p-5 flex items-center gap-3"
               >
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <div>
                   <p className="font-semibold text-[14px]">Subscribed.</p>
-                  <p className="text-[12px]">First teardown lands next Friday.</p>
+                  <p className="text-[12px]">The first note lands next week.</p>
                 </div>
               </motion.div>
             ) : (

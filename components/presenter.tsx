@@ -5,15 +5,13 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
-  ArrowLeft,
   ArrowRight,
-  Award,
   Check,
   ChevronLeft,
   ChevronRight,
   Mail,
   MessageCircle,
-  Rocket,
+  Sparkles,
   X,
 } from "lucide-react";
 import { motion } from "@/components/motion";
@@ -28,13 +26,15 @@ type SlideDef = {
 };
 
 export function Presenter({
-  dict: _dict,
+  dict,
   locale,
 }: {
   dict: Dictionary;
   locale: Locale;
 }) {
-  const slides: SlideDef[] = SLIDES();
+  void dict;
+  const isZh = locale === "zh";
+  const slides = SLIDES(locale);
   const [i, setI] = useState(0);
 
   const next = useCallback(
@@ -66,20 +66,20 @@ export function Presenter({
   const slide = slides[i];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[var(--color-paper)] text-[var(--color-ink-900)] flex flex-col">
+    <div className="presenter-deck fixed inset-0 z-50 bg-[var(--color-paper)] text-[var(--color-ink-900)] flex flex-col">
       <header className="absolute top-0 inset-x-0 z-10 flex items-center justify-between px-6 py-4">
         <Link
           href={`/${locale}`}
-          className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)]"
+          className="inline-flex min-h-11 items-center gap-2 text-[12px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)]"
         >
-          <X className="h-4 w-4" /> Exit deck (Esc)
+          <X className="h-4 w-4" /> {isZh ? "退出演示 (Esc)" : "Exit deck (Esc)"}
         </Link>
         <p className="text-[12px] tabular-nums text-[var(--color-ink-500)]">
           {String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
         </p>
       </header>
 
-      <main className="flex-1 grid place-items-center px-6 md:px-16 py-20">
+      <main className="flex-1 grid place-items-center overflow-y-auto px-4 sm:px-6 md:px-16 py-20">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
@@ -90,7 +90,7 @@ export function Presenter({
             className="w-full max-w-6xl"
           >
             {slide.kicker ? (
-              <p className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[var(--color-accent-deep)] mb-6">
+              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] mb-6">
                 {slide.kicker}
               </p>
             ) : null}
@@ -106,32 +106,36 @@ export function Presenter({
               key={s.id}
               type="button"
               onClick={() => setI(idx)}
-              aria-label={`Slide ${idx + 1}`}
-              className={cn(
-                "h-1.5 rounded-full transition-all",
-                idx === i
-                  ? "w-8 bg-[var(--color-accent)]"
-                  : "w-1.5 bg-[var(--color-ink-200)] hover:bg-[var(--color-ink-400)]",
-              )}
-            />
+              aria-label={isZh ? `第 ${idx + 1} 页` : `Slide ${idx + 1}`}
+              className="hidden h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-[var(--color-ink-50)] md:inline-flex"
+            >
+              <span
+                className={cn(
+                  "h-1.5 rounded-full transition-all",
+                  idx === i
+                    ? "w-8 bg-[var(--color-accent)]"
+                    : "w-1.5 bg-[var(--color-ink-200)]",
+                )}
+              />
+            </button>
           ))}
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={prev}
-            aria-label="Previous"
+            aria-label={isZh ? "上一页" : "Previous"}
             disabled={i === 0}
-            className="grid h-10 w-10 place-items-center rounded-full border border-[var(--color-ink-200)] text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)] disabled:opacity-40"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--color-ink-200)] text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)] disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={next}
-            aria-label="Next"
+            aria-label={isZh ? "下一页" : "Next"}
             disabled={i === slides.length - 1}
-            className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] hover:bg-[var(--color-ink-700)] disabled:opacity-40"
+            className="grid h-11 w-11 place-items-center rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] hover:bg-[var(--color-ink-700)] disabled:opacity-40"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -141,45 +145,116 @@ export function Presenter({
   );
 }
 
-function SLIDES(): SlideDef[] {
+function SLIDES(locale: Locale): SlideDef[] {
+  const zh = locale === "zh";
+  const t = (en: string, cn: string) => (zh ? cn : en);
+  const stats = zh
+    ? [
+        { v: "$8K", l: "全案服务包" },
+        { v: "EN + 中文", l: "双语文案与本地化" },
+        { v: "4", l: "核心工作流" },
+        { v: "1", l: "资深创意团队" },
+      ]
+    : [
+        { v: "$8K", l: "Full-service package" },
+        { v: "EN + 中文", l: "Bilingual copy and localization" },
+        { v: "4", l: "Core workstreams" },
+        { v: "1", l: "Senior creative team" },
+      ];
+  const examples = [
+    { name: "Launch Kit", tag: t("Hero video + paid social cuts", "主视频 + 广告短片"), img: "/gator/image10.png" },
+    { name: "Social System", tag: t("Short-form edits + captions", "短视频剪辑 + captions"), img: "/gator/image11.png" },
+    { name: "Bilingual Copy", tag: t("English + Simplified Chinese", "英文 + 简体中文"), img: "/gator/image9.png" },
+  ];
+  const reasons = zh
+    ? [
+        "创意方向先于拍摄，避免无效素材",
+        "视频、图片、captions 和发布建议同一团队交付",
+        "简体中文按语气重写，不做直译",
+        "8,000 美元全案价格提前讲清楚",
+        "不编造数据、评价或奖项",
+        "素材按网站、广告、社媒和销售场景整理",
+      ]
+    : [
+        "Creative direction comes before production",
+        "Video, photos, captions, and rollout notes stay with one team",
+        "Simplified Chinese is rewritten for native tone",
+        "USD $8,000 full-service price is clear upfront",
+        "No invented metrics, testimonials, or awards",
+        "Assets are packaged for web, ads, social, and sales use",
+      ];
+  const steps = zh
+    ? [
+        { n: "01", title: "目标", body: "品牌、受众、渠道和时间线" },
+        { n: "02", title: "方向", body: "信息角度、视觉参考和镜头清单" },
+        { n: "03", title: "制作", body: "拍摄视频、图片、细节和场景" },
+        { n: "04", title: "剪辑", body: "按社媒、网页和广告导出" },
+        { n: "05", title: "交付", body: "素材库、文案、日历与复盘" },
+      ]
+    : [
+        { n: "01", title: "Goal", body: "Brand, audience, channels, timeline" },
+        { n: "02", title: "Direction", body: "Message, references, shot list" },
+        { n: "03", title: "Production", body: "Video, photos, details, scenes" },
+        { n: "04", title: "Editing", body: "Social, web, and ad exports" },
+        { n: "05", title: "Delivery", body: "Library, copy, calendar, review" },
+      ];
+  const pricing = zh
+    ? [
+        { name: "内容诊断", price: "$1,500", body: "当前内容、渠道和下一步优先级。" },
+        { name: "内容冲刺", price: "$3,000", body: "短期内提升一组核心素材。", hot: true },
+        { name: "全案服务", price: "$8,000", body: "策略、制作、剪辑、文案与上线支持。" },
+      ]
+    : [
+        { name: "Content Audit", price: "$1,500", body: "Current content, channels, and priorities." },
+        { name: "Content Sprint", price: "$3,000", body: "A focused set of sharper assets.", hot: true },
+        { name: "Full Service", price: "$8,000", body: "Strategy, production, editing, copy, rollout." },
+      ];
+
   return [
     {
       id: "cover",
       render: () => (
         <div className="text-center">
-          <p className="text-[12px] uppercase tracking-[0.18em] font-semibold text-[var(--color-accent-deep)]">
-            MIMO · Crowdfunding agency · Hong Kong
+          <p className="text-[12px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
+            {t("MIMO · Premium content studio · Hong Kong", "MIMO · 高质感内容制作 · 香港")}
           </p>
-          <h1 className="mt-8 font-display text-[80px] md:text-[140px] font-semibold leading-[0.92] tracking-[-0.04em]">
-            We launch
-            <br />
-            <span className="text-[var(--color-accent)]">$1M+</span> hardware
-            <br />
-            campaigns.
+          <h1 className="mt-8 font-display text-[54px] sm:text-[68px] md:text-[84px] lg:text-[128px] font-semibold leading-[1] tracking-normal">
+            {zh ? (
+              <>
+                视频、社媒
+                <br />
+                与双语内容
+                <br />
+                <span className="text-[var(--color-accent)]">全案制作</span>
+              </>
+            ) : (
+              <>
+                Premium
+                <br />
+                video, social,
+                <br />
+                <span className="text-[var(--color-accent)]">and content.</span>
+              </>
+            )}
           </h1>
           <p className="mt-10 text-xl md:text-2xl text-[var(--color-ink-500)]">
-            Since 2016 · $30M+ raised · 100+ campaigns
+            {t("For brands, founders, restaurants, hospitality, and lifestyle businesses.", "服务品牌、创始人、餐饮、酒店与生活方式业务。")}
           </p>
         </div>
       ),
     },
     {
       id: "scorecard",
-      kicker: "Eight-year scorecard",
+      kicker: t("Clear scope", "清晰范围"),
       render: () => (
         <div>
-          <h2 className="font-display text-5xl md:text-7xl font-semibold tracking-[-0.03em] leading-[1.05]">
-            Receipts, not promises.
+          <h2 className="font-display text-5xl md:text-7xl font-semibold tracking-normal leading-[1.05]">
+            {t("Premium work needs fewer claims and better assets.", "高级内容需要更少夸张，更多可用资产。")}
           </h2>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { v: "$30M+", l: "Pledged across all campaigns" },
-              { v: "100+", l: "Campaigns operated" },
-              { v: "5", l: "Campaigns over $1M each" },
-              { v: "$10M+", l: "Meta & Google ad spend" },
-            ].map((s) => (
-              <div key={s.l} className="rounded-2xl border border-[var(--color-ink-100)] p-7">
-                <p className="font-display text-5xl md:text-6xl font-semibold number-display tracking-[-0.04em] text-[var(--color-accent-deep)]">
+            {stats.map((s) => (
+              <div key={s.l} className="rounded-lg border border-[var(--color-ink-100)] p-7">
+                <p className="font-display text-4xl md:text-5xl font-semibold tracking-normal text-[var(--color-accent-deep)]">
                   {s.v}
                 </p>
                 <p className="mt-2 text-[14px] text-[var(--color-ink-500)]">{s.l}</p>
@@ -190,54 +265,39 @@ function SLIDES(): SlideDef[] {
       ),
     },
     {
-      id: "wins",
-      kicker: "Million-dollar club",
-      render: () => {
-        const wins = [
-          { name: "CZUR ET Max", tag: "Pro book scanner", amt: "$1,129,386", img: "/gator/image10.png" },
-          { name: "Lofree Flow 2", tag: "Mechanical keyboard", amt: "$1,036,106", img: "/gator/image11.png" },
-          { name: "VIZO Z1 Pro", tag: "AR glasses", amt: "$662,609", img: "/gator/image9.png" },
-        ];
-        return (
-          <div>
-            <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-[-0.03em]">
-              Recent wins we ran end-to-end.
-            </h2>
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-              {wins.map((w) => (
-                <div key={w.name} className="rounded-2xl border border-[var(--color-ink-100)] overflow-hidden">
-                  <div className="relative aspect-[16/10] bg-[var(--color-paper-soft)]">
-                    <Image src={w.img} alt={w.name} fill sizes="33vw" className="object-cover" />
-                  </div>
-                  <div className="p-5 border-t border-[var(--color-ink-100)]">
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-400)] font-semibold">{w.tag}</p>
-                    <p className="mt-1 font-display text-2xl font-semibold">{w.name}</p>
-                    <p className="mt-2 font-display text-3xl number-display font-semibold text-[var(--color-accent-deep)]">{w.amt}</p>
-                  </div>
+      id: "examples",
+      kicker: t("What we build", "我们制作什么"),
+      render: () => (
+        <div>
+          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-normal">
+            {t("Assets that can move across web, ads, social, and sales.", "能在网站、广告、社媒和销售里复用的素材。")}
+          </h2>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {examples.map((w) => (
+              <div key={w.name} className="rounded-lg border border-[var(--color-ink-100)] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-[var(--color-paper-soft)]">
+                  <Image src={w.img} alt={w.name} fill sizes="33vw" className="object-cover" />
                 </div>
-              ))}
-            </div>
+                <div className="p-5 border-t border-[var(--color-ink-100)]">
+                  <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-semibold">{w.tag}</p>
+                  <p className="mt-1 font-display text-2xl font-semibold">{w.name}</p>
+                </div>
+              </div>
+            ))}
           </div>
-        );
-      },
+        </div>
+      ),
     },
     {
       id: "why",
-      kicker: "Why founders pick us",
+      kicker: t("Why MIMO", "为什么选 MIMO"),
       render: () => (
         <div>
-          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-[-0.03em]">
-            Six reasons. Five take you minutes to verify.
+          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-normal">
+            {t("One small team. Clear creative ownership.", "一支小团队，清楚负责创意结果。")}
           </h2>
           <ul className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-5 text-lg md:text-xl">
-            {[
-              "5 campaigns over $1M each · $30M+ raised",
-              "Refund clause if pre-launch data is weak",
-              "8 weeks to launch, not 8 months",
-              "$10M+ ad spend on Meta + Google, warmed accounts",
-              "2022 IGG Best Copywriting Award · invited to CES",
-              "You always own every account",
-            ].map((r) => (
+            {reasons.map((r) => (
               <li key={r} className="flex items-start gap-3">
                 <Check className="mt-1 h-5 w-5 shrink-0 text-[var(--color-accent)]" />
                 <span className="text-[var(--color-ink-700)]">{r}</span>
@@ -249,24 +309,18 @@ function SLIDES(): SlideDef[] {
     },
     {
       id: "process",
-      kicker: "How a launch runs",
+      kicker: t("Process", "流程"),
       render: () => (
         <div>
-          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-[-0.03em]">
-            Five gates. Each unlocks the next.
+          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-normal">
+            {t("From brief to publish-ready content.", "从 brief 到可发布素材。")}
           </h2>
           <ol className="mt-10 grid grid-cols-1 md:grid-cols-5 gap-4">
-            {[
-              { n: "01", t: "Validate", d: "Market + go/no-go" },
-              { n: "02", t: "Position", d: "Pricing + tiers" },
-              { n: "03", t: "Build", d: "Page + creative" },
-              { n: "04", t: "Launch", d: "War room day 1" },
-              { n: "05", t: "Scale", d: "Late-pledge + ship" },
-            ].map((s) => (
-              <li key={s.n} className="rounded-2xl border border-[var(--color-ink-100)] p-6">
+            {steps.map((s) => (
+              <li key={s.n} className="rounded-lg border border-[var(--color-ink-100)] p-6">
                 <p className="font-display text-3xl font-semibold text-[var(--color-ink-200)]">{s.n}</p>
-                <p className="mt-3 font-display text-xl font-semibold">{s.t}</p>
-                <p className="mt-1 text-[14px] text-[var(--color-ink-500)]">{s.d}</p>
+                <p className="mt-3 font-display text-xl font-semibold">{s.title}</p>
+                <p className="mt-1 text-[14px] text-[var(--color-ink-500)]">{s.body}</p>
               </li>
             ))}
           </ol>
@@ -274,106 +328,28 @@ function SLIDES(): SlideDef[] {
       ),
     },
     {
-      id: "pillars",
-      kicker: "Three pillars · one team",
+      id: "pricing",
+      kicker: t("Pricing", "价格"),
       render: () => (
         <div>
-          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-[-0.03em]">
-            We staff all three. No hand-off, no excuses.
+          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-normal">
+            {t("Simple packages. No vague retainer.", "套餐清楚，不做模糊月费。")}
           </h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              { t: "Creative", d: "Page + hero film + ad creative + EDMs" },
-              { t: "Ads", d: "$10M+ spent · Meta · Google · TikTok · Reddit" },
-              { t: "PR", d: "300+ outlets · 1,200+ vetted creators" },
-            ].map((p) => (
-              <div key={p.t} className="rounded-2xl bg-[var(--color-ink-900)] text-[var(--color-paper)] p-7">
-                <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--color-accent)]">Pillar</p>
-                <p className="mt-3 font-display text-3xl font-semibold">{p.t}</p>
-                <p className="mt-3 text-[15px] text-[color-mix(in_oklab,var(--color-paper)_70%,transparent)]">{p.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "guarantee",
-      kicker: "The bet we make",
-      render: () => (
-        <div className="text-center max-w-4xl mx-auto">
-          <Award className="h-12 w-12 text-[var(--color-accent)] mx-auto" />
-          <h2 className="mt-6 font-display text-5xl md:text-7xl font-semibold tracking-[-0.03em] leading-[1.05]">
-            We test before you scale.
-            <br />
-            Or you don&apos;t pay.
-          </h2>
-          <p className="mt-8 text-xl md:text-2xl text-[var(--color-ink-500)] leading-relaxed">
-            $200–$2,000 in real ad testing. If signal is weak we recommend no-launch and refund unused fees. Bar is your campaign winning, not our invoice clearing.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: "rolodex",
-      kicker: "The moat — eight years of relationships",
-      render: () => (
-        <div>
-          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-[-0.03em]">
-            Our real product is the rolodex.
-          </h2>
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 text-[15px]">
-            {[
-              ["Platform reps", "Direct lines into KS + IGG"],
-              ["Tech press", "300+ vetted outlets"],
-              ["Creators", "1,200+ rated by category"],
-              ["Newsletter ops", "80+ niche newsletters"],
-              ["Factories", "Shenzhen + Dongguan"],
-              ["BackerKit + 3PL", "Certified · freight ready"],
-              ["Warmed ad accounts", "$10M+ spend history"],
-              ["Legal + finance", "HK / US / EU"],
-            ].map(([t, d]) => (
-              <div key={t} className="rounded-2xl border border-[var(--color-ink-100)] p-5">
-                <p className="font-semibold text-[var(--color-ink-900)]">{t}</p>
-                <p className="mt-1 text-[13px] text-[var(--color-ink-500)]">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "process-cost",
-      kicker: "Pricing · transparent up front",
-      render: () => (
-        <div>
-          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-[-0.03em]">
-            Three ways to engage.
-          </h2>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              { n: "Audit", p: "$1,500", per: "one-time", d: "Written go/no-go in 7 days." },
-              { n: "Pre-launch", p: "$10k+", per: "monthly", d: "List, page, ad creative.", hot: true },
-              { n: "Full campaign", p: "Revenue share", per: "perf", d: "We win when you win." },
-            ].map((t) => (
+            {pricing.map((p) => (
               <div
-                key={t.n}
+                key={p.name}
                 className={cn(
-                  "rounded-2xl p-7",
-                  t.hot
-                    ? "bg-[var(--color-ink-900)] text-[var(--color-paper)]"
-                    : "border border-[var(--color-ink-100)]",
+                  "rounded-lg p-7",
+                  p.hot ? "bg-[var(--color-ink-900)] text-[var(--color-paper)]" : "border border-[var(--color-ink-100)]",
                 )}
               >
-                <p className="font-display text-2xl font-semibold">{t.n}</p>
-                <p className={cn("mt-3 font-display text-4xl font-semibold number-display", t.hot ? "text-[var(--color-accent)]" : "")}>
-                  {t.p}
+                <p className="font-display text-2xl font-semibold">{p.name}</p>
+                <p className={cn("mt-3 font-display text-4xl font-semibold", p.hot ? "text-[var(--color-accent)]" : "")}>
+                  {p.price}
                 </p>
-                <p className={cn("mt-1 text-[12px] uppercase tracking-[0.14em] font-semibold", t.hot ? "text-[color-mix(in_oklab,var(--color-paper)_60%,transparent)]" : "text-[var(--color-ink-400)]")}>
-                  {t.per}
-                </p>
-                <p className={cn("mt-4 text-[14px]", t.hot ? "text-[color-mix(in_oklab,var(--color-paper)_75%,transparent)]" : "text-[var(--color-ink-500)]")}>
-                  {t.d}
+                <p className={cn("mt-4 text-[14px]", p.hot ? "text-[color-mix(in_oklab,var(--color-paper)_75%,transparent)]" : "text-[var(--color-ink-500)]")}>
+                  {p.body}
                 </p>
               </div>
             ))}
@@ -382,63 +358,56 @@ function SLIDES(): SlideDef[] {
       ),
     },
     {
-      id: "capacity",
-      kicker: "Real-time inventory",
+      id: "fit",
+      kicker: t("Best fit", "适合项目"),
       render: () => (
-        <div className="text-center max-w-3xl mx-auto">
-          <Rocket className="h-12 w-12 text-[var(--color-accent)] mx-auto" />
-          <h2 className="mt-6 font-display text-5xl md:text-7xl font-semibold tracking-[-0.03em] leading-[1.05]">
-            We onboard
-            <br />
-            <span className="text-[var(--color-accent)]">4 new campaigns</span>
-            <br />
-            per quarter.
+        <div className="text-center max-w-4xl mx-auto">
+          <Sparkles className="h-12 w-12 text-[var(--color-accent)] mx-auto" />
+          <h2 className="mt-6 font-display text-5xl md:text-7xl font-semibold tracking-normal leading-[1.05]">
+            {zh ? (
+              <>
+                适合需要更高级呈现的
+                <br />
+                品牌与空间。
+              </>
+            ) : (
+              <>
+                Built for brands that
+                <br />
+                need to look considered.
+              </>
+            )}
           </h2>
           <p className="mt-8 text-xl text-[var(--color-ink-500)]">
-            <span className="text-[var(--color-ink-900)] font-semibold">2 slots</span> remaining this quarter.
+            {t("Restaurants, hospitality, lifestyle, founders, local services, and product launches.", "餐饮、酒店、生活方式、创始人、本地服务与产品上线。")}
           </p>
-        </div>
-      ),
-    },
-    {
-      id: "questions",
-      kicker: "What we will ask you",
-      render: () => (
-        <div>
-          <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-[-0.03em]">
-            Three questions decide if we are a fit.
-          </h2>
-          <ul className="mt-12 space-y-6">
-            {[
-              "Where is your product today — idea, prototype, or manufacturing ready?",
-              "What category — consumer electronics, geek, photo, outdoor, wearable, audio?",
-              "What is your marketing budget range — under $10k, $10–50k, $50–200k, or revenue share?",
-            ].map((q, i) => (
-              <li key={q} className="flex items-baseline gap-4 text-2xl md:text-3xl">
-                <span className="font-display text-3xl md:text-4xl font-semibold text-[var(--color-accent)] number-display">
-                  0{i + 1}
-                </span>
-                <span className="text-[var(--color-ink-700)] leading-snug">{q}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       ),
     },
     {
       id: "cta",
-      kicker: "Next step",
+      kicker: t("Next step", "下一步"),
       render: () => (
         <div className="text-center max-w-4xl mx-auto">
-          <h2 className="font-display text-6xl md:text-8xl font-semibold tracking-[-0.04em] leading-[0.95]">
-            Let&apos;s build
-            <br />
-            your launch.
+          <h2 className="font-display text-6xl md:text-8xl font-semibold tracking-normal leading-[1]">
+            {zh ? (
+              <>
+                把 brief
+                <br />
+                发来。
+              </>
+            ) : (
+              <>
+                Send the
+                <br />
+                brief.
+              </>
+            )}
           </h2>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Contact icon={<Mail className="h-5 w-5" />} label="Email" value="hi@mimofb.com" />
-            <Contact icon={<MessageCircle className="h-5 w-5" />} label="WeChat" value="alligator003" />
-            <Contact icon={<ArrowRight className="h-5 w-5" />} label="Quiz" value="3 questions · 60s" />
+            <Contact icon={<Mail className="h-5 w-5" />} label={t("Email", "邮箱")} value="hi@mimofb.com" />
+            <Contact icon={<MessageCircle className="h-5 w-5" />} label={t("WeChat", "微信")} value="alligator003" />
+            <Contact icon={<ArrowRight className="h-5 w-5" />} label={t("Consult", "沟通")} value={t("30 minutes", "30 分钟")} />
           </div>
         </div>
       ),
@@ -448,19 +417,16 @@ function SLIDES(): SlideDef[] {
 
 function Contact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-[var(--color-ink-900)] text-[var(--color-paper)] p-6 flex items-center gap-4">
-      <span className="grid h-12 w-12 place-items-center rounded-xl bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
+    <div className="rounded-lg bg-[var(--color-ink-900)] text-[var(--color-paper)] p-6 flex items-center gap-4">
+      <span className="grid h-12 w-12 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
         {icon}
       </span>
-      <div className="text-left">
-        <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[color-mix(in_oklab,var(--color-paper)_60%,transparent)]">
+      <div className="text-left min-w-0">
+        <p className="text-[11px] uppercase tracking-normal font-semibold text-[color-mix(in_oklab,var(--color-paper)_60%,transparent)]">
           {label}
         </p>
-        <p className="font-display text-xl font-semibold">{value}</p>
+        <p className="font-display text-xl font-semibold break-words">{value}</p>
       </div>
     </div>
   );
 }
-
-// Suppress unused import warnings used inside slide closures
-void ArrowLeft;

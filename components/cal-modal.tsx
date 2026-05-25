@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { motion } from "@/components/motion";
+import type { Locale } from "@/lib/i18n/config";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 const CAL_URL = process.env.NEXT_PUBLIC_CAL_URL ?? "https://cal.com/mimo/30min";
 
@@ -12,7 +14,9 @@ export function openCalModal() {
   externalOpen?.(true);
 }
 
-export function CalModal() {
+export function CalModal({ locale }: { locale: Locale }) {
+  const copy = getSiteCopy(locale).calModal;
+  const common = getSiteCopy(locale).common;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -42,7 +46,7 @@ export function CalModal() {
           onClick={() => setOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Book a strategy call"
+          aria-label={copy.label}
         >
           <motion.div
             initial={{ y: 24, scale: 0.97, opacity: 0 }}
@@ -50,15 +54,15 @@ export function CalModal() {
             exit={{ y: 24, scale: 0.97, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl h-full sm:h-[640px] bg-[var(--color-paper)] sm:rounded-2xl overflow-hidden border border-[var(--color-ink-100)]"
+            className="relative w-full max-w-3xl h-full sm:h-[640px] bg-[var(--color-paper)] sm:rounded-lg overflow-hidden border border-[var(--color-ink-100)]"
           >
             <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--color-ink-100)]">
               <p className="text-[13px] font-semibold text-[var(--color-ink-900)]">
-                Book a 30-minute strategy call
+                {copy.title}
               </p>
               <button
                 type="button"
-                aria-label="Close"
+                aria-label={common.close}
                 onClick={() => setOpen(false)}
                 className="grid h-9 w-9 place-items-center rounded-full hover:bg-[var(--color-ink-50)] text-[var(--color-ink-500)]"
               >

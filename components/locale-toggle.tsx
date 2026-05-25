@@ -17,14 +17,14 @@ export function LocaleToggle({ current }: { current: Locale }) {
   }
 
   return (
-    <div className="inline-flex items-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)] p-0.5 text-[12px] font-medium">
+    <div className="inline-flex min-h-11 items-center rounded-full border border-[var(--color-ink-100)] bg-[var(--color-paper)] p-0.5 text-[12px] font-medium">
       {locales.map((l) => (
         <Link
           key={l}
           href={swap(l)}
           aria-current={l === current ? "true" : undefined}
           className={cn(
-            "px-3 py-1.5 rounded-full transition-colors",
+            "inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-1.5 rounded-full transition-colors",
             l === current
               ? "bg-[var(--color-ink-900)] text-[var(--color-paper)]"
               : "text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)]",

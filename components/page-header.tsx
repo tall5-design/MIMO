@@ -21,7 +21,7 @@ export function PageHeader({
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
             {h.kicker}
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--color-ink-900)]">
+          <h1 className="mt-5 font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.08] tracking-normal text-[var(--color-ink-900)] break-words">
             {h.title}
           </h1>
           <p className="mt-5 text-base md:text-xl text-[var(--color-ink-500)] leading-relaxed">

@@ -17,7 +17,7 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm gap-1.5",
+  sm: "h-11 px-4 text-sm gap-1.5",
   md: "h-11 px-5 text-[15px] gap-2",
   lg: "h-14 px-7 text-base gap-2",
 };
@@ -32,7 +32,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center rounded-full font-medium tracking-tight",
+        "inline-flex items-center justify-center rounded-full font-medium tracking-normal",
         "transition-colors duration-200 ease-out",
         "disabled:opacity-50 disabled:pointer-events-none",
         VARIANTS[variant],
@@ -51,7 +51,7 @@ export const buttonClasses = (
   className?: string,
 ) =>
   cn(
-    "inline-flex items-center justify-center rounded-full font-medium tracking-tight",
+    "inline-flex items-center justify-center rounded-full font-medium tracking-normal",
     "transition-colors duration-200 ease-out",
     VARIANTS[variant],
     SIZES[size],

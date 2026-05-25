@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { forwardRef, type InputHTMLAttributes, type TextareaHTMLAttributes, type SelectHTMLAttributes } from "react";
 
 const fieldBase =
-  "block w-full rounded-2xl bg-[var(--color-paper)] border border-[var(--color-ink-100)] px-4 py-3 text-[15px] text-[var(--color-ink-900)] placeholder:text-[var(--color-ink-300)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[color-mix(in_oklab,var(--color-accent)_18%,transparent)] disabled:opacity-50";
+  "block w-full rounded-lg bg-[var(--color-paper)] border border-[var(--color-ink-100)] px-4 py-3 text-[15px] text-[var(--color-ink-900)] placeholder:text-[var(--color-ink-300)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[color-mix(in_oklab,var(--color-accent)_18%,transparent)] disabled:opacity-50";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...rest }, ref) => (

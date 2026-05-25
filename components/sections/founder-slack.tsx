@@ -1,26 +1,27 @@
 import { ArrowRight, Users } from "lucide-react";
 import { FadeIn } from "@/components/motion";
+import type { Locale } from "@/lib/i18n/config";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 const SLACK_URL = process.env.NEXT_PUBLIC_SLACK_INVITE_URL ?? "#contact";
 
-export function FounderSlack() {
+export function FounderSlack({ locale }: { locale: Locale }) {
+  const copy = getSiteCopy(locale).founderSlack;
   return (
     <section className="py-20 md:py-28">
       <div className="container-x">
-        <FadeIn className="max-w-4xl mx-auto rounded-3xl border border-[var(--color-ink-100)] bg-[var(--color-paper)] overflow-hidden">
+        <FadeIn className="max-w-4xl mx-auto rounded-lg border border-[var(--color-ink-100)] bg-[var(--color-paper)] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-7 p-8 md:p-10">
               <span className="chip chip-green">
                 <Users className="h-3 w-3" />
-                Founder-to-founder
+                {copy.chip}
               </span>
-              <h2 className="mt-4 font-display text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight tracking-[-0.025em] text-[var(--color-ink-900)]">
-                Ask the founders we already launched — before you sign anything.
+              <h2 className="mt-4 font-display text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight tracking-normal text-[var(--color-ink-900)]">
+                {copy.title}
               </h2>
               <p className="mt-4 text-[var(--color-ink-500)] text-base leading-relaxed">
-                We run a private Slack with the founders we have already shipped. Ask them anything: pricing,
-                delivery, what we got wrong, whether we are actually worth the retainer. We do not moderate the
-                channel and we never see what they reply to you.
+                {copy.body}
               </p>
               <a
                 href={SLACK_URL}
@@ -28,16 +29,16 @@ export function FounderSlack() {
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-5 h-11 text-[14px] font-semibold hover:bg-[var(--color-ink-700)] transition-colors"
               >
-                Request Slack invite
+                {copy.cta}
                 <ArrowRight className="h-4 w-4" />
               </a>
               <p className="mt-3 text-[12px] text-[var(--color-ink-400)]">
-                Approved within 24 hours after we verify you&apos;re a real founder.
+                {copy.note}
               </p>
             </div>
             <div className="lg:col-span-5 bg-[var(--color-paper-warm)] border-t lg:border-t-0 lg:border-l border-[var(--color-ink-100)] p-8 md:p-10">
-              <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--color-ink-400)]">
-                In the channel right now
+              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-400)]">
+                {copy.channelLabel}
               </p>
               <ul className="mt-4 space-y-3">
                 {[
@@ -58,7 +59,7 @@ export function FounderSlack() {
                   </li>
                 ))}
                 <li className="text-[12px] text-[var(--color-ink-400)] pt-2 border-t border-[var(--color-ink-100)]">
-                  + 24 more founders
+                  {copy.more}
                 </li>
               </ul>
             </div>

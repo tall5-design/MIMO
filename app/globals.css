@@ -18,7 +18,7 @@
   --color-paper-soft: #fafafa;
   --color-paper-warm: #f7f7f6;
 
-  /* Single accent — Kickstarter green */
+  /* Single accent */
   --color-accent:        #05ce78;
   --color-accent-hover:  #04a865;
   --color-accent-deep:   #036c41;
@@ -169,6 +169,46 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
       scroll-behavior: auto !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .presenter-deck header,
+    .presenter-deck footer {
+      padding-inline: 1rem !important;
+    }
+
+    .presenter-deck main {
+      align-items: start !important;
+      padding-top: 4.75rem !important;
+      padding-bottom: 4.75rem !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .presenter-deck h1 {
+      font-size: clamp(2.55rem, 13vw, 4.25rem) !important;
+      line-height: 1 !important;
+      letter-spacing: 0 !important;
+      overflow-wrap: anywhere;
+    }
+
+    .presenter-deck h2 {
+      font-size: clamp(2rem, 10vw, 3.25rem) !important;
+      line-height: 1.08 !important;
+      letter-spacing: 0 !important;
+      overflow-wrap: anywhere;
+    }
+
+    .presenter-deck p,
+    .presenter-deck li {
+      overflow-wrap: anywhere;
+    }
+
+    .presenter-deck [class*="text-5xl"],
+    .presenter-deck [class*="text-6xl"],
+    .presenter-deck [class*="text-7xl"],
+    .presenter-deck [class*="text-8xl"] {
+      letter-spacing: 0 !important;
     }
   }
 }

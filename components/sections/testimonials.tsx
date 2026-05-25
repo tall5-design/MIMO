@@ -18,7 +18,7 @@ export function Testimonials({ dict }: { dict: Dictionary }) {
     <section className="py-20 md:py-28">
       <div className="container-x">
         <FadeIn className="max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
             Voices
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
@@ -30,7 +30,7 @@ export function Testimonials({ dict }: { dict: Dictionary }) {
         </FadeIn>
 
         <FadeIn className="mt-12" delay={1}>
-          <div className="relative rounded-3xl bg-[var(--color-paper-warm)] ring-1 ring-[var(--color-ink-100)] p-8 md:p-14 overflow-hidden">
+          <div className="relative rounded-lg bg-[var(--color-paper-warm)] ring-1 ring-[var(--color-ink-100)] p-8 md:p-14 overflow-hidden">
             <Quote
               aria-hidden
               className="absolute -top-2 -left-2 h-32 w-32 md:h-48 md:w-48 text-[var(--color-accent)]/10"
@@ -44,7 +44,7 @@ export function Testimonials({ dict }: { dict: Dictionary }) {
                 transition={{ duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
                 className="relative"
               >
-                <blockquote className="font-display text-xl sm:text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--color-ink-900)] max-w-3xl">
+                <blockquote className="font-display text-xl sm:text-2xl md:text-3xl font-medium leading-snug tracking-normal text-[var(--color-ink-900)] max-w-3xl">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-6 md:mt-8 flex items-center gap-3">

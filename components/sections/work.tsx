@@ -5,14 +5,40 @@ import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { CAMPAIGNS, CATEGORY_FILTERS, slugFor } from "@/lib/campaigns";
+import type { Locale } from "@/lib/i18n/config";
+import { campaignTagline, CAMPAIGNS, CATEGORY_FILTERS, slugFor } from "@/lib/campaigns";
 import { FadeIn, motion } from "@/components/motion";
 import { useParams } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
+
+const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
+  en: {
+    All: "All",
+    Tech: "Tech",
+    Home: "Home",
+    EDC: "EDC",
+    Wearable: "Wearable",
+    Photo: "Photo",
+    Audio: "Audio",
+    Mobility: "Mobility",
+  },
+  zh: {
+    All: "全部",
+    Tech: "科技",
+    Home: "家居",
+    EDC: "EDC",
+    Wearable: "可穿戴",
+    Photo: "影像",
+    Audio: "音频",
+    Mobility: "出行",
+  },
+};
 
 export function Work({ dict }: { dict: Dictionary }) {
   const routeParams = useParams<{ locale?: string }>();
-  const locale = routeParams?.locale ?? "en";
+  const locale = (routeParams?.locale ?? "en") as Locale;
+  const copy = getSiteCopy(locale);
   const [filter, setFilter] = useState<(typeof CATEGORY_FILTERS)[number]>("All");
   const [visible, setVisible] = useState(12);
 
@@ -31,8 +57,8 @@ export function Work({ dict }: { dict: Dictionary }) {
     <section id="work" className="py-20 md:py-28">
       <div className="container-x">
         <FadeIn className="max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
-            Campaigns
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
+            {copy.common.campaigns}
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
             {dict.work.title}
@@ -65,7 +91,7 @@ export function Work({ dict }: { dict: Dictionary }) {
                       : "bg-[var(--color-ink-50)] text-[var(--color-ink-700)] hover:bg-[var(--color-ink-100)]",
                   )}
                 >
-                  {f}
+                  {CATEGORY_LABELS[locale][f]}
                   <span
                     className={cn(
                       "tabular-nums text-[11px] font-semibold px-1.5 py-0.5 rounded-full",
@@ -100,7 +126,7 @@ export function Work({ dict }: { dict: Dictionary }) {
                   ease: [0.25, 1, 0.5, 1],
                 }}
                 href={`/${locale}/work/${slugFor(c.name)}`}
-                className="group block overflow-hidden rounded-3xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.18)] hover:ring-[var(--color-accent)]"
+                className="group block overflow-hidden rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.18)] hover:ring-[var(--color-accent)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-ink-50)]">
                   <Image
@@ -110,18 +136,18 @@ export function Work({ dict }: { dict: Dictionary }) {
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-ink-700)]">
-                    {c.category}
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur px-2.5 py-1 text-[10px] font-semibold uppercase tracking-normal text-[var(--color-ink-700)]">
+                    {CATEGORY_LABELS[locale][c.category]}
                   </span>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
                 <div className="p-5 md:p-6 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="font-display text-lg md:text-xl font-semibold tracking-tight text-[var(--color-ink-900)] truncate">
+                    <h3 className="font-display text-lg md:text-xl font-semibold tracking-normal text-[var(--color-ink-900)] truncate">
                       {c.name}
                     </h3>
                     <p className="mt-1 text-[13px] sm:text-sm text-[var(--color-ink-500)] line-clamp-2">
-                      {c.tagline}
+                      {campaignTagline(c, locale)}
                     </p>
                   </div>
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-ink-50)] text-[var(--color-ink-700)] transition-all duration-300 group-hover:bg-[var(--color-accent)] group-hover:text-[var(--color-accent-ink)]">
@@ -140,7 +166,7 @@ export function Work({ dict }: { dict: Dictionary }) {
               onClick={() => setVisible((v) => v + 12)}
               className="inline-flex items-center gap-2 rounded-full bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-200)] px-6 py-3 text-[14px] font-medium text-[var(--color-ink-900)] hover:ring-[var(--color-ink-900)] hover:-translate-y-0.5 transition-all"
             >
-              Load more
+              {copy.common.loadMore}
               <span className="text-[12px] text-[var(--color-ink-400)] tabular-nums">
                 {visible} / {filtered.length}
               </span>
@@ -150,7 +176,9 @@ export function Work({ dict }: { dict: Dictionary }) {
 
         <FadeIn className="mt-10 text-center" delay={2}>
           <p className="text-[13px] text-[var(--color-ink-400)]">
-            Showing {shown.length} of {CAMPAIGNS.length} campaigns we have operated. {dict.work.viewLabel}.
+            {locale === "zh"
+              ? `当前显示 ${shown.length} / ${CAMPAIGNS.length} 个公开项目参考。${dict.work.viewLabel}。`
+              : `Showing ${shown.length} of ${CAMPAIGNS.length} public project references. ${dict.work.viewLabel}.`}
           </p>
         </FadeIn>
       </div>

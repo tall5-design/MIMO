@@ -5,11 +5,15 @@ import { ArrowUp, Mail, MessageCircle, X } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import { motion } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import type { Locale } from "@/lib/i18n/config";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 const WECHAT_ID = "alligator003";
 const EMAIL = "hi@mimofb.com";
 
-export function FloatingDock() {
+export function FloatingDock({ locale }: { locale: Locale }) {
+  const copy = getSiteCopy(locale).floatingDock;
+  const common = getSiteCopy(locale).common;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -31,7 +35,7 @@ export function FloatingDock() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 8 }}
             transition={{ duration: 0.18, ease: [0.25, 1, 0.5, 1] }}
-            className="rounded-2xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.22)] p-2 min-w-[220px]"
+            className="rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.22)] p-2 min-w-[220px]"
           >
             <a
               href={`mailto:${EMAIL}`}
@@ -41,8 +45,8 @@ export function FloatingDock() {
                 <Mail className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-400)] font-medium">
-                  Email
+                <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+                  {common.email}
                 </p>
                 <p className="text-[13px] font-medium text-[var(--color-ink-900)] truncate">
                   {EMAIL}
@@ -57,8 +61,8 @@ export function FloatingDock() {
                 <MessageCircle className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-400)] font-medium">
-                  WeChat
+                <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+                  {common.wechat}
                 </p>
                 <p className="text-[13px] font-medium text-[var(--color-ink-900)] truncate">
                   {WECHAT_ID}
@@ -70,7 +74,7 @@ export function FloatingDock() {
               onClick={() => setOpen(false)}
               className="mt-1 block rounded-xl bg-[var(--color-ink-900)] text-[var(--color-paper)] text-center text-[13px] font-medium px-3 py-2.5"
             >
-              Open contact form ↓
+              {copy.contactForm}
             </a>
           </motion.div>
         ) : null}
@@ -80,7 +84,7 @@ export function FloatingDock() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label="Back to top"
+          aria-label={common.backToTop}
           className="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] text-[var(--color-ink-700)] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] hover:-translate-y-0.5 transition-transform"
         >
           <ArrowUp className="h-4 w-4" />
@@ -88,7 +92,7 @@ export function FloatingDock() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close contact menu" : "Open contact menu"}
+          aria-label={open ? copy.closeMenu : copy.openMenu}
           className={cn(
             "inline-flex items-center gap-2 rounded-full px-5 h-12 text-[14px] font-medium shadow-[0_8px_24px_-8px_rgba(5,206,120,0.55)] transition-transform hover:-translate-y-0.5",
             open
@@ -99,12 +103,12 @@ export function FloatingDock() {
           {open ? (
             <>
               <X className="h-4 w-4" />
-              Close
+              {copy.close}
             </>
           ) : (
             <>
               <MessageCircle className="h-4 w-4" />
-              Talk to us
+              {copy.open}
             </>
           )}
         </button>

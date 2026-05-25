@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
 import { motion } from "@/components/motion";
+import type { Locale } from "@/lib/i18n/config";
+import { getSiteCopy } from "@/lib/i18n/site-copy";
 
 type Event = {
   brand: string;
@@ -27,18 +29,22 @@ const CYCLE_MS = 7000;
 const DISPLAY_MS = 5500;
 const DISMISSED_KEY = "mimo-proof-dismissed";
 
-export function SocialProof() {
+export function SocialProof({ locale }: { locale: Locale }) {
+  const copy = getSiteCopy(locale).socialProof;
   const [visible, setVisible] = useState(false);
   const [idx, setIdx] = useState(0);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    const t = window.setTimeout(() => {
     try {
       const d = sessionStorage.getItem(DISMISSED_KEY);
       if (d === "1") setDismissed(true);
     } catch {
       // noop
     }
+    }, 0);
+    return () => window.clearTimeout(t);
   }, []);
 
   useEffect(() => {
@@ -98,7 +104,7 @@ export function SocialProof() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-            className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-[var(--color-paper)] border border-[var(--color-ink-100)] shadow-[var(--shadow-lift)] p-3 pr-4 max-w-[340px]"
+            className="pointer-events-auto flex items-center gap-3 rounded-lg bg-[var(--color-paper)] border border-[var(--color-ink-100)] shadow-[var(--shadow-lift)] p-3 pr-4 max-w-[340px]"
           >
             <div className="relative h-12 w-12 rounded-xl overflow-hidden bg-[var(--color-paper-soft)] shrink-0">
               <Image
@@ -110,9 +116,9 @@ export function SocialProof() {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-accent-deep)] flex items-center gap-1.5">
+              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] flex items-center gap-1.5">
                 <CheckCircle2 className="h-3 w-3" />
-                Recently funded
+                {copy.label}
               </p>
               <p className="mt-0.5 text-[13px] font-semibold text-[var(--color-ink-900)] truncate">
                 {e.brand} · {e.amount}
@@ -123,7 +129,7 @@ export function SocialProof() {
             </div>
             <button
               type="button"
-              aria-label="Dismiss"
+              aria-label={getSiteCopy(locale).common.dismiss}
               onClick={dismiss}
               className="grid h-6 w-6 place-items-center rounded-full text-[var(--color-ink-400)] hover:text-[var(--color-ink-900)] hover:bg-[var(--color-ink-50)] transition-colors shrink-0"
             >

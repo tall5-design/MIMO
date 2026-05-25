@@ -6,6 +6,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { FadeIn, motion } from "@/components/motion";
 
 export function Process({ dict }: { dict: Dictionary }) {
+  const isZh = (dict.nav.work as string) === "案例";
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -20,8 +21,8 @@ export function Process({ dict }: { dict: Dictionary }) {
     >
       <div className="container-x">
         <FadeIn className="max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent-hover)] font-medium">
-            Process
+          <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
+            {isZh ? "流程" : "Process"}
           </p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[var(--color-ink-900)]">
             {dict.process.title}
@@ -67,7 +68,7 @@ export function Process({ dict }: { dict: Dictionary }) {
                     <p className="font-display text-5xl md:text-7xl font-semibold text-[var(--color-ink-100)] leading-none">
                       {step.n}
                     </p>
-                    <h3 className="mt-3 font-display text-xl md:text-2xl font-semibold tracking-tight text-[var(--color-ink-900)]">
+                    <h3 className="mt-3 font-display text-xl md:text-2xl font-semibold tracking-normal text-[var(--color-ink-900)]">
                       {step.title}
                     </h3>
                     <p className="mt-3 text-[14px] sm:text-[15px] text-[var(--color-ink-500)] leading-relaxed max-w-md md:max-w-none">
@@ -77,10 +78,10 @@ export function Process({ dict }: { dict: Dictionary }) {
                   <div
                     className={`hidden md:block ${onRight ? "md:order-1" : "md:order-2"}`}
                   >
-                    <div className="aspect-[4/3] rounded-3xl bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] overflow-hidden relative">
+                    <div className="aspect-[4/3] rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] overflow-hidden relative">
                       <div className="absolute inset-0 bg-[var(--color-paper-warm)]" />
                       <div className="relative h-full grid place-items-center text-[var(--color-ink-300)] text-sm font-medium">
-                        Step {step.n}
+                        {isZh ? `步骤 ${step.n}` : `Step ${step.n}`}
                       </div>
                     </div>
                   </div>

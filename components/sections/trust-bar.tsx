@@ -1,14 +1,14 @@
 import { FadeIn } from "@/components/motion";
 
 const PLATFORMS = [
-  "Kickstarter",
-  "Indiegogo",
-  "Meta",
-  "Google",
-  "TikTok",
-  "Reddit",
-  "BackerKit",
-  "Shopify",
+  "Video",
+  "Social",
+  "Restaurants",
+  "Hospitality",
+  "Lifestyle",
+  "Founders",
+  "Bilingual copy",
+  "Rollout support",
 ];
 
 export function TrustBar() {
@@ -16,8 +16,8 @@ export function TrustBar() {
     <section className="border-y border-[var(--color-ink-100)] bg-[var(--color-paper)] py-8 md:py-10">
       <div className="container-x">
         <FadeIn>
-          <p className="text-center text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[var(--color-ink-400)] font-medium">
-            Platforms we operate every day
+          <p className="text-center text-[11px] sm:text-xs uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+            Content built for real brand channels
           </p>
         </FadeIn>
         <div className="mt-6 overflow-hidden">
@@ -25,7 +25,7 @@ export function TrustBar() {
             {PLATFORMS.map((p) => (
               <span
                 key={p}
-                className="font-display text-base sm:text-lg md:text-xl font-semibold tracking-tight text-[var(--color-ink-300)] transition-colors hover:text-[var(--color-ink-700)]"
+                className="font-display text-base sm:text-lg md:text-xl font-semibold tracking-normal text-[var(--color-ink-300)] transition-colors hover:text-[var(--color-ink-700)]"
               >
                 {p}
               </span>
