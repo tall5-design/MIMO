@@ -22,7 +22,7 @@ export async function generateMetadata({
     description:
       locale === "zh"
         ? "向潜在客户介绍 MIMO 如何把产品带上 Kickstarter：流程、团队、设计、视频、广告。"
-        : "How MIMO takes a product to Kickstarter — process, team, design, video, ads.",
+        : "How MIMO takes a product to Kickstarter: process, team, design, video, ads.",
     robots: { index: false, follow: false },
   };
 }

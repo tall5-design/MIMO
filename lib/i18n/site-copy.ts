@@ -57,7 +57,7 @@ export const siteCopy = {
       chip: "Why MIMO",
       title: "Everything your launch needs, from one senior team.",
       intro:
-        "No agency bloat, no vendor juggling. We own the strategy, the film, the page, and the copy — so your launch ships clear, fast, and on brand.",
+        "No agency bloat, no vendor juggling. We own the strategy, the film, the page, and the copy, so your launch ships clear, fast, and on brand.",
       reasons: [
         {
           kicker: "Creative clarity",
@@ -75,7 +75,7 @@ export const siteCopy = {
           kicker: "Speed",
           title: "For teams shipping this quarter",
           body:
-            "Strategy, shoot, edit, subtitles, page copy, and delivery — one rhythm, one team.",
+            "Strategy, shoot, edit, subtitles, page copy, and delivery. One rhythm, one team.",
         },
         {
           kicker: "Localization",
@@ -277,7 +277,7 @@ export const siteCopy = {
       intro: "Send anything more specific with the brief. We answer directly.",
       items: [
         ["What does the $8,000 package include?", "Kickstarter strategy, production planning, shoot execution, editing, subtitles, photo selects, English copy, Simplified Chinese copy when needed, launch calendar support, and rollout review."],
-        ["Is ad spend included?", "No. The $8,000 covers the service. Additional costs — ads, locations, talent, props, travel, paid distribution — are approved separately."],
+        ["Is ad spend included?", "No. The $8,000 covers the service. Additional costs (ads, locations, talent, props, travel, paid distribution) are approved separately."],
         ["Do you build Kickstarter pages directly?", "We create the video, visuals, copy, structure, and asset library. Page implementation depends on your platform setup and can be scoped separately."],
         ["Can you handle Chinese copy?", "Yes. Simplified Chinese is rewritten for native tone. It is not a direct machine translation from English."],
         ["How fast can a project move?", "Most focused projects need 2-4 weeks depending on shoot complexity, approvals, and how quickly product assets are ready."],
@@ -348,7 +348,7 @@ export const siteCopy = {
       body1:
         "MIMO works where creative taste meets launch pressure. Our job is content that carries your product across Kickstarter, social, web, ads, and sales.",
       body2:
-        "One team owns strategy, production, editing, bilingual copy, and rollout — direct language, polished visuals, claims you can stand behind.",
+        "One team owns strategy, production, editing, bilingual copy, and rollout. Direct language, polished visuals, claims you can stand behind.",
       awardKicker: "Positioning",
       awardText: "Premium creative partner for Kickstarter video, page assets, and launch systems",
       highlights: [
@@ -514,7 +514,7 @@ export const siteCopy = {
       chip: "为什么选 MIMO",
       title: "上线所需的一切，交给一支资深团队。",
       intro:
-        "没有冗余的代理流程，也无需协调多个供应商。策略、拍摄、页面、文案我们全程负责——让你的上线表达清晰、节奏更快、风格统一。",
+        "没有冗余的代理流程，也无需协调多个供应商。策略、拍摄、页面、文案我们全程负责，让你的上线表达清晰、节奏更快、风格统一。",
       reasons: [
         {
           kicker: "创意清晰",
@@ -803,7 +803,7 @@ export const siteCopy = {
       kicker: "关于 MIMO",
       title: "让上线，配得上产品本身。",
       body1:
-        "MIMO 在创意审美与上线压力之间工作。我们的任务，是做出能承载你产品的内容——贯穿 Kickstarter、社媒、网站、广告与销售沟通。",
+        "MIMO 在创意审美与上线压力之间工作。我们的任务，是做出能承载你产品的内容，贯穿 Kickstarter、社媒、网站、广告与销售沟通。",
       body2:
         "一支团队负责策略、拍摄、剪辑、双语文案与上线支持。语言直接、视觉精致，每一项声明都站得住脚。",
       awardKicker: "定位",

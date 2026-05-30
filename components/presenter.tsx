@@ -216,7 +216,7 @@ function SLIDES(locale: Locale): SlideDef[] {
       render: () => (
         <div className="text-center">
           <p className="text-[12px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
-            {t("MIMO · Premium Kickstarter launch studio · Hong Kong", "MIMO · 高质感 Kickstarter 上线制作 · 香港")}
+            {t("MIMO · Premium Kickstarter launch partner · Hong Kong", "MIMO · 高质感 Kickstarter 上线制作 · 香港")}
           </p>
           <h1 className="mt-8 font-display text-[54px] sm:text-[68px] md:text-[84px] lg:text-[128px] font-semibold leading-[1] tracking-normal">
             {zh ? (

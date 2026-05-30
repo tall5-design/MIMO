@@ -511,14 +511,14 @@ const SLIDES: Slide[] = [
     id: "cover",
     dark: true,
     notes: {
-      en: "Open with the prospect's name. State why you are here in one sentence. Then move on — don't read the slide. Set a 30-minute frame for the conversation.",
+      en: "Open with the prospect's name. State why you are here in one sentence. Then move on, don't read the slide. Set a 30-minute frame for the conversation.",
       zh: "用客户名字开场。一句话说明目的。不要照念标题。把对话框定在 30 分钟内。",
     },
     render: ({ t, prospect }) => (
       <div className="text-center">
         <p className="text-[12px] uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
           {t(
-            "MIMO · Premium Kickstarter Launch Studio · Hong Kong",
+            "MIMO · Premium Kickstarter Launch Partner · Hong Kong",
             "MIMO · 高质感 Kickstarter 上线制作 · 香港",
           )}
         </p>
@@ -552,8 +552,8 @@ const SLIDES: Slide[] = [
         </h1>
         <p className="mt-10 text-base md:text-xl text-[var(--color-ink-300)] max-w-2xl mx-auto">
           {t(
-            "Strategy, video, page assets, ads, and bilingual copy — under one team.",
-            "策略、视频、页面素材、广告与双语文案 — 一支团队完成。",
+            "Strategy, video, page assets, ads, and bilingual copy, all under one team.",
+            "策略、视频、页面素材、广告与双语文案，一支团队完成。",
           )}
         </p>
       </div>
@@ -565,7 +565,7 @@ const SLIDES: Slide[] = [
     id: "stake",
     kicker: undefined,
     notes: {
-      en: "Hammer the 48-hour window. Most failed campaigns fail in day one. Premium video correlates with 3× pledges across our category. Don't oversell — ask if they have seen this play out themselves.",
+      en: "Hammer the 48-hour window. Most failed campaigns fail in day one. Premium video correlates with 3× pledges across our category. Don't oversell. Ask if they've seen this play out themselves.",
       zh: "强调 48 小时窗口。大多数失败的项目败在第一天。优质视频和 3 倍支持高度相关。不要夸大，反问对方是否亲眼见过这种情况。",
     },
     render: ({ t, prospect }) => (
@@ -581,8 +581,8 @@ const SLIDES: Slide[] = [
           </h2>
           <p className="mt-6 text-lg md:text-xl text-[var(--color-ink-500)] leading-relaxed">
             {t(
-              "Backers judge fast. Polished video, a credible page, and tight ad creative pull early pledges — which trigger Kickstarter's ranking algorithm and earn organic reach.",
-              "支持者判断很快。一支精致视频、一个可信页面与紧凑的广告素材，会带来早期支持 — 触发 Kickstarter 排名算法，赢得自然流量。",
+              "Backers judge fast. Polished video, a credible page, and tight ad creative pull early pledges, which trigger Kickstarter's ranking algorithm and earn organic reach.",
+              "支持者判断很快。一支精致视频、一个可信页面与紧凑的广告素材，会带来早期支持，触发 Kickstarter 排名算法，赢得自然流量。",
             )}
           </p>
         </div>
@@ -615,8 +615,8 @@ const SLIDES: Slide[] = [
     id: "pillars",
     kicker: undefined,
     notes: {
-      en: "Quick map. Don't drill in yet — you have a slide per pillar. 30 seconds total. If they ask about one specifically, jump to its slide via the dots.",
-      zh: "快速概览。不要展开 — 每个模块有独立页面。30 秒讲完。客户问起就用下方圆点跳到对应页。",
+      en: "Quick map. Don't drill in yet, you have a slide per pillar. 30 seconds total. If they ask about one specifically, jump to its slide via the dots.",
+      zh: "快速概览。不要展开，每个模块有独立页面。30 秒讲完。客户问起就用下方圆点跳到对应页。",
     },
     render: ({ t }) => (
       <div>
@@ -667,8 +667,8 @@ const SLIDES: Slide[] = [
     id: "system",
     kicker: undefined,
     notes: {
-      en: "Walk through 1→6. Emphasize: positioning before shooting. Reusing footage across channels — not re-shooting. End with the 2–4 week timeline so they know pace.",
-      zh: "从 1 走到 6。强调：先定位，再拍摄。一次拍摄复用于多渠道，不补拍。结尾点出 2–4 周节奏。",
+      en: "Walk through 1→6. Emphasize: positioning before shooting. Reuse footage across channels, don't re-shoot. End with the 2-4 week timeline so they know pace.",
+      zh: "从 1 走到 6。强调：先定位，再拍摄。一次拍摄复用于多渠道，不补拍。结尾点出 2-4 周节奏。",
     },
     render: ({ t }) => {
       const steps = [
@@ -756,7 +756,7 @@ const SLIDES: Slide[] = [
   {
     id: "video",
     notes: {
-      en: "Click play if reel is wired. Otherwise: 'I can send the reel after the call.' Stress one shoot day — they pay for one day, get 6+ assets. That's leverage.",
+      en: "Click play if reel is wired. Otherwise: 'I can send the reel after the call.' Stress one shoot day: they pay for one day, get 6+ assets. That's leverage.",
       zh: "如果片子已接入，点播放。否则：'通话后发给你。' 强调一天拍摄产出 6+ 套素材，杠杆很高。",
     },
     render: ({ t }) => (
@@ -782,7 +782,7 @@ const SLIDES: Slide[] = [
               </span>
             </div>
             <p className="absolute bottom-4 left-4 text-[12px] uppercase tracking-normal font-semibold text-[var(--color-paper)]">
-              {t("Campaign film · 90–120s", "主视频 · 90–120 秒")}
+              {t("Campaign film · 90-120s", "主视频 · 90-120 秒")}
             </p>
           </div>
           <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-3">
@@ -822,7 +822,7 @@ const SLIDES: Slide[] = [
         </h2>
         <p className="mt-5 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl">
           {t(
-            "Chinese is rewritten for rhythm and audience expectation — not translated. Both languages get the same care.",
+            "Chinese is rewritten for rhythm and audience expectation, not translated. Both languages get the same care.",
             "中文按节奏与受众期待重写，不做直译。两种语言用同一种标准。",
           )}
         </p>
@@ -833,7 +833,7 @@ const SLIDES: Slide[] = [
               The book scanner that captures everything in one second.
             </h3>
             <p className="mt-3 text-[14px] text-[var(--color-ink-500)] leading-relaxed">
-              Lay any book flat. ET MAX corrects the curve, removes shadows, and exports a clean page — at 24MP.
+              Lay any book flat. ET MAX corrects the curve, removes shadows, and exports a clean page at 24MP.
             </p>
             <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--color-accent-deep)]">
               Back the launch <ArrowRight className="h-3 w-3" />
@@ -845,7 +845,7 @@ const SLIDES: Slide[] = [
               一秒扫描整本书的扫描仪。
             </h3>
             <p className="mt-3 text-[14px] text-[var(--color-ink-500)] leading-relaxed">
-              书本摊开即可。ET MAX 自动校正曲面、消除阴影，导出洁净的页面 — 2400 万像素。
+              书本摊开即可。ET MAX 自动校正曲面、消除阴影，导出 2400 万像素的洁净页面。
             </p>
             <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--color-accent-deep)]">
               支持上线 <ArrowRight className="h-3 w-3" />
@@ -853,7 +853,7 @@ const SLIDES: Slide[] = [
           </div>
         </div>
         <p className="mt-4 text-[12px] text-[var(--color-ink-500)] italic">
-          {t("Example — actual page copy is drafted around your product.", "示例 — 实际页面文案围绕你的产品撰写。")}
+          {t("Example: actual page copy is drafted around your product.", "示例：实际页面文案围绕你的产品撰写。")}
         </p>
       </div>
     ),
@@ -864,7 +864,7 @@ const SLIDES: Slide[] = [
     id: "ads",
     dark: true,
     notes: {
-      en: "Pre-launch list is the unlock. T-21 is when most teams panic; we start then. Ad spend is approved separately — make that clear so price isn't ambiguous.",
+      en: "Pre-launch list is the unlock. T-21 is when most teams panic; we start then. Ad spend is approved separately. Make that clear so price isn't ambiguous.",
       zh: "预热名单是关键。T-21 时大多数团队开始慌，我们在那个时间点就启动。广告预算另行确认，让价格清楚。",
     },
     render: ({ t }) => (
@@ -924,9 +924,9 @@ const SLIDES: Slide[] = [
             </p>
             <ul className="mt-4 space-y-2 text-[14px] text-[var(--color-paper)]/85">
               {[
-                t("T−21 · Teasers + list build", "T−21 · 预告 + 收集名单"),
-                t("T−7 · Founder posts + AMA", "T−7 · 创始人内容 + AMA"),
-                t("T−0 · Launch + ad burst", "T−0 · 上线 + 广告爆发"),
+                t("T-21 · Teasers + list build", "T-21 · 预告 + 收集名单"),
+                t("T-7 · Founder posts + AMA", "T-7 · 创始人内容 + AMA"),
+                t("T-0 · Launch + ad burst", "T-0 · 上线 + 广告爆发"),
                 t("T+14 · Updates + retarget", "T+14 · 更新 + 再营销"),
               ].map((c) => (
                 <li key={c} className="flex items-center gap-2">
@@ -966,7 +966,7 @@ const SLIDES: Slide[] = [
           </h2>
           <p className="mt-5 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl">
             {t(
-              "Senior people on every workstream. You speak to the lead — not an account manager.",
+              "Senior people on every workstream. You speak to the lead, not an account manager.",
               "每个工作流都是资深成员负责。你直接对接负责人，而不是客户经理。",
             )}
           </p>
@@ -1048,8 +1048,8 @@ const SLIDES: Slide[] = [
   {
     id: "price",
     notes: {
-      en: "State the number first. Pause. Don't apologize. Right column makes the boundary clear — no surprises later. If price is too high, propose the $3K sprint, not a discount.",
-      zh: "先说价格。停顿。不要解释。右侧列出边界 — 后续无意外。如果太贵，提 3K 冲刺包，不要打折。",
+      en: "State the number first. Pause. Don't apologize. Right column makes the boundary clear, no surprises later. If price is too high, propose the $3K sprint, not a discount.",
+      zh: "先说价格。停顿。不要解释。右侧列出边界，后续无意外。如果太贵，提 3K 冲刺包，不要打折。",
     },
     render: ({ t }) => (
       <div>
@@ -1074,7 +1074,7 @@ const SLIDES: Slide[] = [
               {[
                 t("Strategy + page architecture", "策略 + 页面架构"),
                 t("Campaign video (one production day)", "主视频（一天拍摄）"),
-                t("4–6 short-form ad cuts", "4–6 套短视频广告"),
+                t("4-6 short-form ad cuts", "4-6 套短视频广告"),
                 t("Photo selects for every page section", "页面图片选择"),
                 t("Bilingual EN + 中文 page copy", "中英文页面文案"),
                 t("Hook matrix + audience plan", "钩子矩阵 + 受众计划"),

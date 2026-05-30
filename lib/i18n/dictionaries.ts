@@ -20,7 +20,7 @@ const en = {
     title: "Release the product",
     titleAccent: "you've been dreaming of.",
     subtitle:
-      "MIMO takes your product from prototype to a funded Kickstarter — strategy, hero film, campaign page, and bilingual copy, delivered end to end by one senior team.",
+      "MIMO takes your product from prototype to a funded Kickstarter: strategy, hero film, campaign page, and bilingual copy, delivered end to end by one senior team.",
     primaryCta: "Book a call",
     secondaryCta: "See our work",
     note: "One senior team for strategy, page story, production, editing, captions, launch support, and review.",
@@ -73,7 +73,7 @@ const en = {
       "Written scope: deliverables, shoot needs, timeline, approval rounds",
       "Full-service package: USD $8,000, stated upfront",
       "Bilingual EN + Simplified Chinese copy, reviewed for native tone",
-      "Defensible claims — no invented reach, revenue, or awards",
+      "Defensible claims: no invented reach, revenue, or awards",
     ],
   },
   markets: {
@@ -96,7 +96,7 @@ const en = {
   services: {
     title: "One team, your entire launch.",
     subtitle:
-      "We direct the story, shoot the film, cut the content, write the copy, and prep the rollout — so your launch lands as one coherent campaign.",
+      "We direct the story, shoot the film, cut the content, write the copy, and prep the rollout, so your launch lands as one coherent campaign.",
     items: [
       {
         kicker: "Workstream 1",
@@ -204,7 +204,7 @@ const en = {
   guarantee: {
     title: "Clear scope before spend.",
     body:
-      "We only take launches we can deliver on. Deliverables, timeline, shoot needs, and approval rounds go in writing before a dollar moves — and if the fit is wrong, we tell you upfront.",
+      "We only take launches we can deliver on. Deliverables, timeline, shoot needs, and approval rounds go in writing before a dollar moves, and if the fit is wrong, we tell you upfront.",
     bullets: [
       "Full-service package: USD $8,000",
       "Hard costs and add-ons itemized before approval",
@@ -305,7 +305,7 @@ const en = {
   pageHeaders: {
     work: {
       kicker: "Work",
-      title: "Launches we've shaped — and what we can build for you.",
+      title: "Launches we've shaped, and what we can build for you.",
       intro:
         "Public product work and the kind of launch content we create. Private client references shared on request once we're a fit.",
     },
@@ -313,7 +313,7 @@ const en = {
       kicker: "What we do",
       title: "Your whole Kickstarter launch, handled by one team.",
       intro:
-        "Strategy, hero film, campaign page, social cuts, and bilingual copy — produced end to end, with no vendor juggling.",
+        "Strategy, hero film, campaign page, social cuts, and bilingual copy, produced end to end, with no vendor juggling.",
     },
     process: {
       kicker: "How it works",
@@ -325,13 +325,13 @@ const en = {
       kicker: "Pricing",
       title: "Straightforward pricing for serious launches.",
       intro:
-        "Start with an audit, run a focused sprint, or hand us the full launch — USD $8,000, all in.",
+        "Start with an audit, run a focused sprint, or hand us the full launch. USD $8,000, all in.",
     },
     about: {
       kicker: "About",
       title: "The launch partner for founders who care how they launch.",
       intro:
-        "We pair cinematic production with campaign strategy and native bilingual copy — for teams that want their Kickstarter to feel inevitable.",
+        "We pair cinematic production with campaign strategy and native bilingual copy, for teams that want their Kickstarter to feel inevitable.",
     },
     contact: {
       kicker: "Reply within one business day",
@@ -382,7 +382,7 @@ const zh = {
     title: "把你梦想中的产品",
     titleAccent: "带向世界。",
     subtitle:
-      "MIMO 陪你把产品从原型一路带到成功众筹——策略、主视频、众筹页面与中英文文案，由一支资深团队端到端交付。",
+      "MIMO 陪你把产品从原型一路带到成功众筹：策略、主视频、众筹页面与中英文文案，由一支资深团队端到端交付。",
     primaryCta: "预约沟通",
     secondaryCta: "查看作品",
     note: "一支资深创意团队，负责策略、页面叙事、拍摄、剪辑、字幕、上线文案、发布建议与复盘。",
@@ -458,7 +458,7 @@ const zh = {
   services: {
     title: "一支团队，负责你的整个上线。",
     subtitle:
-      "我们主导叙事、拍摄影片、剪辑内容、撰写文案并准备发布——让你的上线成为一套连贯的内容。",
+      "我们主导叙事、拍摄影片、剪辑内容、撰写文案并准备发布，让你的上线成为一套连贯的内容。",
     items: [
       {
         kicker: "工作流一",
@@ -566,7 +566,7 @@ const zh = {
   guarantee: {
     title: "先确认范围，再投入预算。",
     body:
-      "我们只接能做好的上线项目。交付物、时间线、拍摄需求与修改轮次会在投入预算前写清楚——如果方向不合适，我们会提前直说。",
+      "我们只接能做好的上线项目。交付物、时间线、拍摄需求与修改轮次会在投入预算前写清楚；如果方向不合适，我们会提前直说。",
     bullets: [
       "全案服务包：8,000 美元",
       "硬成本与追加项提前列明",
