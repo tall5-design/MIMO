@@ -214,6 +214,24 @@ export function campaignDetail(name: string): CampaignDetail | undefined {
   return CAMPAIGN_DETAILS[name];
 }
 
+export type RankedCampaign = { campaign: Campaign; detail: CampaignDetail };
+
+// Campaigns ordered by USD raised (highest first) — for "biggest results"
+// showcases like the pitch deck.
+export function topRaisedCampaigns(n: number): RankedCampaign[] {
+  return CAMPAIGNS.map((campaign) => ({
+    campaign,
+    detail: CAMPAIGN_DETAILS[campaign.name],
+  }))
+    .filter((x): x is RankedCampaign => Boolean(x.detail))
+    .sort(
+      (a, b) =>
+        Number(b.detail.stats.raised.replace(/[^0-9.]/g, "")) -
+        Number(a.detail.stats.raised.replace(/[^0-9.]/g, "")),
+    )
+    .slice(0, n);
+}
+
 // Chinese blurbs. Descriptive phrases are localized; universal spec tokens
 // (IP68, 4K, USB-C, PD140W, DDR5, model numbers) are kept as-is, matching how
 // Chinese product pages present them. Pipe separators mirror the EN blurbs.
@@ -272,6 +290,13 @@ export function campaignBlurb(name: string, locale: Locale): string | undefined 
   const detail = CAMPAIGN_DETAILS[name];
   if (!detail) return undefined;
   return locale === "zh" ? CAMPAIGN_BLURBS_ZH[name] ?? detail.blurb : detail.blurb;
+}
+
+export function totalRaisedUsd(): number {
+  return Object.values(CAMPAIGN_DETAILS).reduce(
+    (sum, d) => sum + Number(d.stats.raised.replace(/[^0-9.]/g, "")),
+    0,
+  );
 }
 
 export function campaignFeatures(blurb?: string): string[] {

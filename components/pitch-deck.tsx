@@ -34,7 +34,13 @@ import {
 } from "lucide-react";
 import { motion } from "@/components/motion";
 import type { Locale } from "@/lib/i18n/config";
-import { CAMPAIGNS } from "@/lib/campaigns";
+import {
+  formatMoney,
+  formatPct,
+  shortMoney,
+  topRaisedCampaigns,
+  totalRaisedUsd,
+} from "@/lib/campaigns";
 import { cn } from "@/lib/utils";
 
 type Slide = {
@@ -1061,45 +1067,70 @@ const SLIDES: Slide[] = [
   {
     id: "work",
     notes: {
-      en: "Pick 2 that match the prospect's category. Click through if they ask. Don't read every name. Private references on request after fit confirmed.",
-      zh: "挑 2 个和客户品类相近的展开讲。客户问就点进去。不用读所有名字。私密参考在确认匹配后再分享。",
+      en: "Lead with the combined total, then the biggest launches. Pick 2 that match the prospect's category and click through if they ask. Private references on request after fit confirmed.",
+      zh: "先讲累计总额，再讲最大的几个项目。挑 2 个和客户品类相近的展开，客户问就点进去。私密参考在确认匹配后分享。",
     },
-    render: ({ t }) => {
-      const picks = CAMPAIGNS.slice(0, 6);
+    render: ({ t, locale, isZh }) => {
+      const picks = topRaisedCampaigns(6);
+      const total = shortMoney(String(totalRaisedUsd()), locale);
       return (
         <div>
           <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] mb-6">
-            {t("Selected work", "公开作品")}
+            {t("Biggest results", "最高成绩")}
           </p>
           <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-normal leading-[1.05]">
-            {t("Public references.", "公开参考。")}
+            {isZh ? (
+              <>
+                公开上线项目累计筹集{" "}
+                <span className="text-[var(--color-accent-deep)]">{total}+</span>。
+              </>
+            ) : (
+              <>
+                Public launches that raised{" "}
+                <span className="text-[var(--color-accent-deep)]">{total}+</span>{" "}
+                combined.
+              </>
+            )}
           </h2>
           <p className="mt-5 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl">
             {t(
-              "A sample of public product launches in the categories MIMO works in. Private references shared on fit.",
-              "MIMO 工作过的公开产品上线示例。私密参考在确认匹配后分享。",
+              "Real Kickstarter results from launches in the categories MIMO works in, ranked by funds raised. Private references shared on fit.",
+              "MIMO 所在品类的真实 Kickstarter 成绩，按筹资金额排序。私密参考在确认匹配后分享。",
             )}
           </p>
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {picks.map((c) => (
-              <a
+            {picks.map(({ campaign: c, detail }, idx) => (
+              <motion.a
                 key={c.name}
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 + idx * 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="group rounded-lg overflow-hidden bg-[var(--color-paper-soft)] border border-[var(--color-ink-100)] hover:border-[var(--color-accent)] transition-colors"
               >
                 <div className="relative aspect-[16/10]">
                   <Image src={c.image} alt={c.name} fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover" />
+                  <span className="absolute top-2.5 right-2.5 inline-flex items-center rounded-full bg-[var(--color-accent)] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[var(--color-accent-ink)] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)]">
+                    {shortMoney(detail.stats.raised, locale)}
+                  </span>
                 </div>
                 <div className="p-4">
                   <p className="text-[10px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
                     {c.category}
                   </p>
                   <p className="mt-1 font-display text-lg font-semibold">{c.name}</p>
-                  <p className="mt-1 text-[12px] text-[var(--color-ink-500)] line-clamp-2">{c.tagline}</p>
+                  <p className="mt-2 flex items-baseline gap-2">
+                    <span className="font-display text-xl font-semibold tabular-nums text-[var(--color-ink-900)]">
+                      {formatMoney(detail.stats.raised, locale)}
+                    </span>
+                    <span className="text-[12px] font-semibold tabular-nums text-[var(--color-accent-deep)]">
+                      {formatPct(detail.stats.pctFunded)}
+                    </span>
+                  </p>
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
