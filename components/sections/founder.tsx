@@ -45,15 +45,17 @@ export function Founder({ locale }: { locale: Locale }) {
                 <Mail className="h-4 w-4" />
                 hi@mimofb.com
               </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-ink-200)] text-[var(--color-ink-900)] px-4 h-10 text-[13px] font-semibold hover:border-[var(--color-ink-900)] transition-colors"
-              >
-                <Link2 className="h-4 w-4" />
-                {copy.linkedin}
-              </a>
+              {process.env.NEXT_PUBLIC_LINKEDIN_URL ? (
+                <a
+                  href={process.env.NEXT_PUBLIC_LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--color-ink-200)] text-[var(--color-ink-900)] px-4 h-10 text-[13px] font-semibold hover:border-[var(--color-ink-900)] transition-colors"
+                >
+                  <Link2 className="h-4 w-4" />
+                  {copy.linkedin}
+                </a>
+              ) : null}
             </div>
           </FadeIn>
         </div>

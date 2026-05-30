@@ -8,6 +8,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { FadeIn, Stagger, StaggerItem, motion } from "@/components/motion";
 import { buttonClasses } from "@/components/ui/button";
+import { openCalModal } from "@/components/cal-modal";
 import { cn } from "@/lib/utils";
 
 const HERO_CARDS = [
@@ -92,10 +93,14 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
 
           <StaggerItem>
             <div className="mt-8 md:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 px-4 sm:px-0">
-              <a href="#contact" className={cn(buttonClasses("accent", "lg"), "shadow-[var(--shadow-green)]")}>
+              <button
+                type="button"
+                onClick={openCalModal}
+                className={cn(buttonClasses("accent", "lg"), "shadow-[var(--shadow-green)]")}
+              >
                 {dict.hero.primaryCta}
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </button>
               <a href="#work" className={cn(buttonClasses("outline", "lg"))}>
                 {dict.hero.secondaryCta}
               </a>
