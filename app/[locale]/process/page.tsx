@@ -23,12 +23,12 @@ export async function generateMetadata({
   const { locale } = await params;
   return locale === "zh"
     ? {
-        title: "流程 · MIMO 内容制作方法",
-        description: "从 brief、创意方向、拍摄、剪辑到交付与复盘的清晰内容制作流程。",
+        title: "流程 · MIMO Kickstarter 上线制作方法",
+        description: "从产品 brief、campaign 方向、拍摄、剪辑到交付与复盘的清晰 Kickstarter 上线制作流程。",
       }
     : {
-        title: "Process · MIMO Content Production Workflow",
-        description: "A clear content production workflow from brief, creative direction, shoot, and edits to delivery and rollout review.",
+        title: "Process · MIMO Kickstarter Launch Production Workflow",
+        description: "A clear Kickstarter launch workflow from product brief, campaign direction, shoot, and edits to delivery and rollout review.",
       };
 }
 
@@ -51,7 +51,7 @@ export default async function ProcessPage({
         <PledgeDemo locale={locale as Locale} />
         <Comparison locale={locale as Locale} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
       <FloatingDock locale={locale as Locale} />
     </>
   );

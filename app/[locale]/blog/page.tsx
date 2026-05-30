@@ -23,16 +23,16 @@ export async function generateMetadata({
   const { locale } = await params;
   if (locale === "zh") {
     return {
-      title: "洞察 · MIMO 内容、上线与社媒笔记",
+      title: "洞察 · MIMO Kickstarter 上线与产品创意笔记",
       description:
-        "关于高质感视频、社媒内容、双语文案、品牌上线与实际转化的简洁笔记。",
+        "关于高质感 Kickstarter 视频、页面素材、双语上线文案和产品转化创意的简洁笔记。",
     };
   }
 
   return {
-    title: "Insights · MIMO Content, Launch, and Social Notes",
+    title: "Insights · MIMO Kickstarter Launch and Product Creative Notes",
     description:
-      "Practical notes on premium video, social content, bilingual copy, brand launches, and conversion-focused creative.",
+      "Practical notes on premium Kickstarter video, page assets, bilingual launch copy, and conversion-focused product creative.",
   };
 }
 
@@ -87,7 +87,7 @@ export default async function BlogIndex({
           </div>
         </section>
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
     </>
   );
 }

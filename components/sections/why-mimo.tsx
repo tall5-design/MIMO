@@ -29,7 +29,7 @@ export function WhyMimo({ locale }: { locale: Locale }) {
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
             {copy.chip}
           </span>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl font-medium leading-tight tracking-normal text-[var(--color-ink-900)]">
+          <h2 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight tracking-normal text-[var(--color-ink-900)]">
             {copy.title}
           </h2>
           <p className="mt-4 text-[var(--color-ink-500)] text-base md:text-lg leading-relaxed">

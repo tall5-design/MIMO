@@ -123,13 +123,13 @@ export function PledgeDemo({ locale }: { locale: Locale }) {
                     ))}
                   </ul>
                   <a
-                    href={`/${locale}/contact`}
+                    href={`/${locale}/contact?package=${encodeURIComponent(tierCopy[0])}#contact-form`}
                     className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-6 min-h-12 text-[14px] font-semibold hover:bg-[var(--color-ink-700)] transition-colors"
                   >
                     {copy.button}
                     <ArrowRight className="h-4 w-4" />
                   </a>
-                  <p className="mt-3 text-[11px] text-[var(--color-ink-400)] text-center">
+                  <p className="mt-3 text-[11px] text-[var(--color-ink-500)] text-center">
                     {copy.note}
                   </p>
                 </motion.div>

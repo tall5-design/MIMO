@@ -44,7 +44,7 @@ export function QrContact({ locale }: { locale: Locale }) {
             kicker={copy.emailKicker}
             label={copy.emailLabel}
             value={EMAIL}
-            qrSvg={`mailto:${EMAIL}?subject=Content%20project%20inquiry`}
+            qrSvg={`mailto:${EMAIL}?subject=Kickstarter%20launch%20inquiry`}
             icon={<Mail className="h-4 w-4" />}
             mobileHref={`mailto:${EMAIL}`}
             mobileLabel={copy.emailMobile}
@@ -52,7 +52,7 @@ export function QrContact({ locale }: { locale: Locale }) {
           />
         </div>
 
-        <FadeIn className="mt-10 text-center text-[12px] sm:text-sm text-[var(--color-ink-400)]" delay={2}>
+        <FadeIn className="mt-10 text-center text-[12px] sm:text-sm text-[var(--color-ink-500)]" delay={2}>
           <p className="inline-flex items-center gap-2">
             <Smartphone className="h-3.5 w-3.5" />
             {copy.reply}
@@ -137,7 +137,7 @@ function QrCard({
             ) : null}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+            <p className="text-[12px] uppercase tracking-normal text-[var(--color-ink-500)] font-medium">
               {label}
             </p>
             <button
@@ -160,7 +160,7 @@ function QrCard({
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               </span>
             </button>
-            <p className="mt-2 text-[12px] text-[var(--color-ink-400)] hidden md:block">
+            <p className="mt-2 text-[12px] text-[var(--color-ink-500)] hidden md:block">
               {scanHint}
             </p>
             <a

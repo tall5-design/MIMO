@@ -123,7 +123,7 @@ export function SocialProof({ locale }: { locale: Locale }) {
               <p className="mt-0.5 text-[13px] font-semibold text-[var(--color-ink-900)] truncate">
                 {e.brand} · {e.amount}
               </p>
-              <p className="text-[11px] text-[var(--color-ink-400)] truncate">
+              <p className="text-[11px] text-[var(--color-ink-500)] truncate">
                 {e.product}
               </p>
             </div>
@@ -131,7 +131,7 @@ export function SocialProof({ locale }: { locale: Locale }) {
               type="button"
               aria-label={getSiteCopy(locale).common.dismiss}
               onClick={dismiss}
-              className="grid h-6 w-6 place-items-center rounded-full text-[var(--color-ink-400)] hover:text-[var(--color-ink-900)] hover:bg-[var(--color-ink-50)] transition-colors shrink-0"
+              className="grid h-6 w-6 place-items-center rounded-full text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)] hover:bg-[var(--color-ink-50)] transition-colors shrink-0"
             >
               <X className="h-3.5 w-3.5" />
             </button>

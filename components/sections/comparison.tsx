@@ -38,7 +38,7 @@ export function Comparison({ locale }: { locale: Locale }) {
                 <StaggerItem key={category}>
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-0 px-5 md:px-6 py-5 hover:bg-[var(--color-paper-warm)] transition-colors">
                     <div className="md:col-span-4">
-                      <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-semibold md:hidden">
+                      <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-semibold md:hidden">
                         {String(i + 1).padStart(2, "0")}
                       </p>
                       <p className="font-display text-base md:text-lg font-semibold text-[var(--color-ink-900)]">

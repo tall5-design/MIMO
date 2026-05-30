@@ -33,7 +33,7 @@ export function LiveStats({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <div className="mt-4 flex items-center gap-1.5 text-[11px] text-[var(--color-ink-400)]">
+        <div className="mt-4 flex items-center gap-1.5 text-[11px] text-[var(--color-ink-500)]">
           <Activity className="h-3 w-3" />
           {copy.source}
         </div>
@@ -61,11 +61,13 @@ function Card({
           : "border-[var(--color-ink-100)] bg-[var(--color-paper)]"
       }`}
     >
-      <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-400)]">
+      <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">
         {label}
       </p>
       <motion.p
         key={value}
+        aria-live="polite"
+        aria-atomic="true"
         initial={{ opacity: 0.3, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}

@@ -156,7 +156,7 @@ export function ExitIntent({ locale }: { locale: Locale }) {
                       {copy.submit}
                     </button>
                   </form>
-                  <p className="mt-3 text-[11px] text-[var(--color-ink-400)]">
+                  <p className="mt-3 text-[11px] text-[var(--color-ink-500)]">
                     {copy.note}
                   </p>
                 </>

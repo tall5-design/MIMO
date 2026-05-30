@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Presentation, X } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { Logo } from "@/components/ui/logo";
@@ -44,6 +44,26 @@ export function Nav({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (open) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [open]);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    if (open) {
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }
+  }, [open]);
 
   function onItemClick() {
     setOpen(false);
@@ -95,6 +115,14 @@ export function Nav({
           <ThemeToggle />
           <LocaleToggle current={locale} />
           <Link
+            href={`/${locale}/pitch`}
+            aria-label={dict.nav.pitch}
+            className="hidden md:inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-ink-200)] px-3 py-1.5 text-[12px] font-semibold text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)] hover:text-[var(--color-ink-900)] transition-colors"
+          >
+            <Presentation className="h-3.5 w-3.5" />
+            {dict.nav.pitch}
+          </Link>
+          <Link
             href={`/${locale}/contact`}
             className={cn(
               buttonClasses("dark", "sm"),
@@ -142,9 +170,17 @@ export function Nav({
               );
             })}
             <Link
+              href={`/${locale}/pitch`}
+              onClick={() => setOpen(false)}
+              className="mt-3 inline-flex items-center justify-center gap-2 w-full rounded-full border border-[var(--color-ink-200)] px-4 min-h-12 text-[14px] font-semibold text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)] hover:text-[var(--color-ink-900)] transition-colors"
+            >
+              <Presentation className="h-4 w-4" />
+              {dict.nav.pitch}
+            </Link>
+            <Link
               href={`/${locale}/contact`}
               onClick={() => setOpen(false)}
-              className={cn(buttonClasses("dark", "md"), "mt-3 w-full")}
+              className={cn(buttonClasses("dark", "md"), "mt-2 w-full")}
             >
               {dict.nav.cta}
             </Link>

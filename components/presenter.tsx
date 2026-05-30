@@ -162,51 +162,51 @@ function SLIDES(locale: Locale): SlideDef[] {
         { v: "1", l: "Senior creative team" },
       ];
   const examples = [
-    { name: "Launch Kit", tag: t("Hero video + paid social cuts", "主视频 + 广告短片"), img: "/gator/image10.png" },
-    { name: "Social System", tag: t("Short-form edits + captions", "短视频剪辑 + captions"), img: "/gator/image11.png" },
-    { name: "Bilingual Copy", tag: t("English + Simplified Chinese", "英文 + 简体中文"), img: "/gator/image9.png" },
+    { name: "Kickstarter Kit", tag: t("Campaign video + paid social cuts", "Campaign 视频 + 广告短片"), img: "/gator/image10.png" },
+    { name: "Page Assets", tag: t("Campaign page visuals + copy", "Campaign 页面视觉 + 文案"), img: "/gator/image11.png" },
+    { name: "Bilingual Launch", tag: t("English + Simplified Chinese", "英文 + 简体中文"), img: "/gator/image9.png" },
   ];
   const reasons = zh
     ? [
-        "创意方向先于拍摄，避免无效素材",
-        "视频、图片、captions 和发布建议同一团队交付",
+        "Campaign 方向先于拍摄，避免无效素材",
+        "视频、页面素材、captions 和发布建议同一团队交付",
         "简体中文按语气重写，不做直译",
         "8,000 美元全案价格提前讲清楚",
         "不编造数据、评价或奖项",
-        "素材按网站、广告、社媒和销售场景整理",
+        "素材按 Kickstarter、网站、广告、社媒和销售场景整理",
       ]
     : [
-        "Creative direction comes before production",
-        "Video, photos, captions, and rollout notes stay with one team",
+        "Campaign direction comes before production",
+        "Video, page assets, captions, and rollout notes stay with one team",
         "Simplified Chinese is rewritten for native tone",
         "USD $8,000 full-service price is clear upfront",
         "No invented metrics, testimonials, or awards",
-        "Assets are packaged for web, ads, social, and sales use",
+        "Assets are packaged for Kickstarter, web, ads, social, and sales use",
       ];
   const steps = zh
     ? [
-        { n: "01", title: "目标", body: "品牌、受众、渠道和时间线" },
-        { n: "02", title: "方向", body: "信息角度、视觉参考和镜头清单" },
-        { n: "03", title: "制作", body: "拍摄视频、图片、细节和场景" },
-        { n: "04", title: "剪辑", body: "按社媒、网页和广告导出" },
-        { n: "05", title: "交付", body: "素材库、文案、日历与复盘" },
+        { n: "01", title: "目标", body: "产品、支持者、渠道和时间线" },
+        { n: "02", title: "方向", body: "Campaign 角度、视觉参考和镜头清单" },
+        { n: "03", title: "制作", body: "拍摄视频、图片、细节和使用场景" },
+        { n: "04", title: "剪辑", body: "按 Kickstarter、社媒和广告导出" },
+        { n: "05", title: "交付", body: "素材库、页面文案、日历与复盘" },
       ]
     : [
-        { n: "01", title: "Goal", body: "Brand, audience, channels, timeline" },
-        { n: "02", title: "Direction", body: "Message, references, shot list" },
-        { n: "03", title: "Production", body: "Video, photos, details, scenes" },
-        { n: "04", title: "Editing", body: "Social, web, and ad exports" },
-        { n: "05", title: "Delivery", body: "Library, copy, calendar, review" },
+        { n: "01", title: "Goal", body: "Product, backers, channels, timeline" },
+        { n: "02", title: "Direction", body: "Campaign angle, references, shot list" },
+        { n: "03", title: "Production", body: "Video, photos, details, use cases" },
+        { n: "04", title: "Editing", body: "Kickstarter, social, and ad exports" },
+        { n: "05", title: "Delivery", body: "Library, page copy, calendar, review" },
       ];
   const pricing = zh
     ? [
-        { name: "内容诊断", price: "$1,500", body: "当前内容、渠道和下一步优先级。" },
-        { name: "内容冲刺", price: "$3,000", body: "短期内提升一组核心素材。", hot: true },
+        { name: "上线诊断", price: "$1,500", body: "产品故事、渠道和下一步优先级。" },
+        { name: "上线冲刺", price: "$3,000", body: "短期内提升一组核心上线素材。", hot: true },
         { name: "全案服务", price: "$8,000", body: "策略、制作、剪辑、文案与上线支持。" },
       ]
     : [
-        { name: "Content Audit", price: "$1,500", body: "Current content, channels, and priorities." },
-        { name: "Content Sprint", price: "$3,000", body: "A focused set of sharper assets.", hot: true },
+        { name: "Launch Audit", price: "$1,500", body: "Product story, channels, and priorities." },
+        { name: "Launch Sprint", price: "$3,000", body: "A focused set of sharper launch assets.", hot: true },
         { name: "Full Service", price: "$8,000", body: "Strategy, production, editing, copy, rollout." },
       ];
 
@@ -216,29 +216,29 @@ function SLIDES(locale: Locale): SlideDef[] {
       render: () => (
         <div className="text-center">
           <p className="text-[12px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
-            {t("MIMO · Premium content studio · Hong Kong", "MIMO · 高质感内容制作 · 香港")}
+            {t("MIMO · Premium Kickstarter launch studio · Hong Kong", "MIMO · 高质感 Kickstarter 上线制作 · 香港")}
           </p>
           <h1 className="mt-8 font-display text-[54px] sm:text-[68px] md:text-[84px] lg:text-[128px] font-semibold leading-[1] tracking-normal">
             {zh ? (
               <>
-                视频、社媒
+                Kickstarter 视频
                 <br />
-                与双语内容
+                页面素材
                 <br />
-                <span className="text-[var(--color-accent)]">全案制作</span>
+                <span className="text-[var(--color-accent)]">与双语文案</span>
               </>
             ) : (
               <>
                 Premium
                 <br />
-                video, social,
+                Kickstarter video,
                 <br />
-                <span className="text-[var(--color-accent)]">and content.</span>
+                <span className="text-[var(--color-accent)]">page assets, copy.</span>
               </>
             )}
           </h1>
           <p className="mt-10 text-xl md:text-2xl text-[var(--color-ink-500)]">
-            {t("For brands, founders, restaurants, hospitality, and lifestyle businesses.", "服务品牌、创始人、餐饮、酒店与生活方式业务。")}
+            {t("For product teams preparing to launch on Kickstarter.", "服务准备上 Kickstarter 的产品团队。")}
           </p>
         </div>
       ),
@@ -249,7 +249,7 @@ function SLIDES(locale: Locale): SlideDef[] {
       render: () => (
         <div>
           <h2 className="font-display text-5xl md:text-7xl font-semibold tracking-normal leading-[1.05]">
-            {t("Premium work needs fewer claims and better assets.", "高级内容需要更少夸张，更多可用资产。")}
+            {t("A serious launch needs fewer claims and better assets.", "严肃上线需要更少夸张，更多可用资产。")}
           </h2>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((s) => (
@@ -270,7 +270,7 @@ function SLIDES(locale: Locale): SlideDef[] {
       render: () => (
         <div>
           <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-normal">
-            {t("Assets that can move across web, ads, social, and sales.", "能在网站、广告、社媒和销售里复用的素材。")}
+            {t("Assets that can move across Kickstarter, web, ads, social, and sales.", "能在 Kickstarter、网站、广告、社媒和销售里复用的素材。")}
           </h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
             {examples.map((w) => (
@@ -279,7 +279,7 @@ function SLIDES(locale: Locale): SlideDef[] {
                   <Image src={w.img} alt={w.name} fill sizes="33vw" className="object-cover" />
                 </div>
                 <div className="p-5 border-t border-[var(--color-ink-100)]">
-                  <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-semibold">{w.tag}</p>
+                  <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-semibold">{w.tag}</p>
                   <p className="mt-1 font-display text-2xl font-semibold">{w.name}</p>
                 </div>
               </div>
@@ -313,7 +313,7 @@ function SLIDES(locale: Locale): SlideDef[] {
       render: () => (
         <div>
           <h2 className="font-display text-5xl md:text-6xl font-semibold tracking-normal">
-            {t("From brief to publish-ready content.", "从 brief 到可发布素材。")}
+            {t("From product brief to Kickstarter-ready assets.", "从产品 brief 到 Kickstarter-ready 素材。")}
           </h2>
           <ol className="mt-10 grid grid-cols-1 md:grid-cols-5 gap-4">
             {steps.map((s) => (
@@ -366,20 +366,20 @@ function SLIDES(locale: Locale): SlideDef[] {
           <h2 className="mt-6 font-display text-5xl md:text-7xl font-semibold tracking-normal leading-[1.05]">
             {zh ? (
               <>
-                适合需要更高级呈现的
+                适合准备上线的
                 <br />
-                品牌与空间。
+                产品团队。
               </>
             ) : (
               <>
-                Built for brands that
+                Built for product teams
                 <br />
-                need to look considered.
+                launch on Kickstarter.
               </>
             )}
           </h2>
           <p className="mt-8 text-xl text-[var(--color-ink-500)]">
-            {t("Restaurants, hospitality, lifestyle, founders, local services, and product launches.", "餐饮、酒店、生活方式、创始人、本地服务与产品上线。")}
+            {t("Consumer tech, design products, smart home, wearables, and founder-led product campaigns.", "消费科技、设计产品、智能家居、可穿戴和创始人主导的产品 campaign。")}
           </p>
         </div>
       ),

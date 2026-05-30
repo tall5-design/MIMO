@@ -24,12 +24,12 @@ export async function generateMetadata({
   const { locale } = await params;
   return locale === "zh"
     ? {
-        title: "作品 · MIMO 内容制作与公开项目参考",
-        description: "查看 MIMO 的公开视频、产品、创始人和 campaign 内容参考，以及可按品类筛选的作品。",
+        title: "作品 · MIMO Kickstarter 上线内容与公开项目参考",
+        description: "查看 MIMO 的公开视频、产品、创始人和 Kickstarter-style campaign 参考，以及可按品类筛选的作品。",
       }
     : {
-        title: "Work · MIMO Content Production and Public Project References",
-        description: "Browse selected public project references and content systems across video, social, product, founder, and campaign work.",
+        title: "Work · MIMO Kickstarter Launch Content and Public Project References",
+        description: "Browse selected public project references across video, Kickstarter page assets, product, founder, and campaign work.",
       };
 }
 
@@ -53,7 +53,7 @@ export default async function WorkPage({
         <CampaignMarquee locale={locale as Locale} />
         <Compare locale={locale as Locale} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
       <FloatingDock locale={locale as Locale} />
     </>
   );

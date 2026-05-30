@@ -26,12 +26,12 @@ export async function generateMetadata({
   const { locale } = await params;
   return locale === "zh"
     ? {
-        title: "关于 MIMO · 视频、社媒与双语内容团队",
-        description: "MIMO 来自香港，为品牌、创始人、餐饮、酒店和生活方式业务制作高质感内容。",
+        title: "关于 MIMO · Kickstarter 视频与双语上线内容团队",
+        description: "MIMO 来自香港，为准备上 Kickstarter 的产品团队制作高质感视频、页面素材和双语上线文案。",
       }
     : {
-        title: "About MIMO · Video, Social, and Bilingual Content Team",
-        description: "MIMO is a Hong Kong-based creative partner for premium video, social, and bilingual content production.",
+        title: "About MIMO · Kickstarter Video and Bilingual Launch Content Team",
+        description: "MIMO is a Hong Kong-based creative partner for premium Kickstarter video, page assets, and bilingual launch copy.",
       };
 }
 
@@ -57,7 +57,7 @@ export default async function AboutPage({
         <FounderSlack locale={locale as Locale} />
         <Categories dict={dict} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
       <FloatingDock locale={locale as Locale} />
     </>
   );

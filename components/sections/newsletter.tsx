@@ -49,13 +49,13 @@ export function Newsletter() {
         <FadeIn className="text-center">
           <span className="chip chip-green mx-auto">
             <Mail className="h-3 w-3" />
-            Content notes · Free · No fluff
+            Launch notes · Free · No fluff
           </span>
           <h2 className="mt-5 font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight tracking-normal">
-            Practical notes for sharper brand content.
+            Practical notes for sharper Kickstarter launches.
           </h2>
           <p className="mt-4 text-[color-mix(in_oklab,var(--color-paper)_70%,transparent)] text-base md:text-lg">
-            Short notes on video, social creative, bilingual copy, and premium content systems. No inflated case-study numbers.
+            Short notes on campaign video, page assets, social creative, bilingual copy, and premium launch systems. No inflated case-study numbers.
           </p>
         </FadeIn>
 
@@ -88,7 +88,7 @@ export function Newsletter() {
                 <input
                   type="email"
                   required
-                  placeholder="you@yourbrand.com"
+                  placeholder="you@yourproduct.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="flex-1 h-12 rounded-full bg-white/[0.08] border border-white/15 px-5 text-[14px] text-[var(--color-paper)] placeholder:text-[color-mix(in_oklab,var(--color-paper)_40%,transparent)] outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[color-mix(in_oklab,var(--color-accent)_18%,transparent)]"

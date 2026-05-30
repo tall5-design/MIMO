@@ -53,41 +53,6 @@
   to   { transform: translateX(-50%); }
 }
 
-@keyframes logoSweep {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -100% 0; }
-}
-
-@keyframes logoBarPulse {
-  0%, 100% { fill: var(--color-ink-900); }
-  50%      { fill: var(--color-accent); }
-}
-
-.logo-bar {
-  animation: logoBarPulse 3.6s linear infinite;
-}
-
-.logo-wordmark {
-  background: linear-gradient(
-    90deg,
-    var(--color-ink-900) 0%,
-    var(--color-ink-900) 30%,
-    var(--color-accent) 50%,
-    var(--color-ink-900) 70%,
-    var(--color-ink-900) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: logoSweep 3.6s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-bar, .logo-wordmark { animation: none; }
-  .logo-wordmark { color: var(--color-ink-900); background: none; -webkit-text-fill-color: currentColor; }
-}
-
 @media print {
   :root { color-scheme: light; }
   .dark { color-scheme: light; }
@@ -99,6 +64,28 @@
   section { page-break-inside: avoid; padding: 1rem 0 !important; }
   a { color: #000; text-decoration: underline; }
   a::after { content: " (" attr(href) ")"; font-size: 10px; color: #555; }
+
+  .pitch-print {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .pitch-print-slide {
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    min-height: 100vh !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pitch-print-slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));

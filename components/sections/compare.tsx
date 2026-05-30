@@ -15,51 +15,51 @@ type Row = {
 
 const COMPARE_POOL = [
   {
-    name: "Launch Kit",
-    category: "Product",
-    output: "Hero film + paid social cuts",
-    use: "Launch page, ads, sales deck",
-    channel: "Web + social",
+    name: "Kickstarter Launch Kit",
+    category: "Kickstarter",
+    output: "Campaign film + paid social cuts",
+    use: "Campaign page, ads, sales deck",
+    channel: "Kickstarter + social",
     image: "/gator/image10.png",
   },
   {
-    name: "Restaurant Month",
-    category: "Hospitality",
-    output: "Venue reels + menu moments",
-    use: "Awareness, bookings, repeat visits",
-    channel: "Instagram + TikTok",
+    name: "Pre-Launch List Build",
+    category: "Pre-launch",
+    output: "Hook tests + teaser cuts",
+    use: "Email list, ads, waitlist",
+    channel: "Landing page + paid social",
     image: "/gator/image11.png",
   },
   {
     name: "Founder Story",
     category: "Founder",
-    output: "Founder-led clips + proof assets",
-    use: "Trust, education, inquiry",
-    channel: "LinkedIn + short-form",
+    output: "Founder-led clips + proof scenes",
+    use: "Trust, education, backer confidence",
+    channel: "Kickstarter + updates",
     image: "/gator/image9.png",
   },
   {
-    name: "Lifestyle Campaign",
-    category: "Lifestyle",
-    output: "Cinematic product scenes",
-    use: "Brand lift and seasonal push",
+    name: "Product Proof Set",
+    category: "Proof",
+    output: "Use-case scenes + feature modules",
+    use: "Answer objections and explain value",
     channel: "Social + ads",
     image: "/gator/image22.png",
   },
   {
-    name: "Service Explainer",
-    category: "Local service",
-    output: "Offer video + FAQ cuts",
-    use: "Explain value and reduce friction",
-    channel: "Website + paid social",
+    name: "Campaign Page Copy",
+    category: "Page assets",
+    output: "Headlines + section copy",
+    use: "Clarify offer, rewards, proof",
+    channel: "Kickstarter page",
     image: "/gator/image25.png",
   },
   {
-    name: "Bilingual Content Set",
+    name: "Bilingual Launch Set",
     category: "Bilingual",
-    output: "EN + CN captions and cuts",
-    use: "Cross-market consistency",
-    channel: "Social + landing page",
+    output: "EN + CN copy and social cuts",
+    use: "Cross-market campaign consistency",
+    channel: "Kickstarter + social",
     image: "/gator/image33.png",
   },
 ];
@@ -73,19 +73,19 @@ const ROWS: Row[] = [
 
 const CATEGORY_LABELS: Record<Locale, Record<string, string>> = {
   en: {
-    Product: "Product",
-    Hospitality: "Hospitality",
+    Kickstarter: "Kickstarter",
+    "Pre-launch": "Pre-launch",
     Founder: "Founder",
-    Lifestyle: "Lifestyle",
-    "Local service": "Local service",
+    Proof: "Proof",
+    "Page assets": "Page assets",
     Bilingual: "Bilingual",
   },
   zh: {
-    Product: "产品",
-    Hospitality: "餐饮酒店",
+    Kickstarter: "Kickstarter",
+    "Pre-launch": "预热",
     Founder: "创始人",
-    Lifestyle: "生活方式",
-    "Local service": "本地服务",
+    Proof: "证明素材",
+    "Page assets": "页面素材",
     Bilingual: "双语",
   },
 };
@@ -144,7 +144,7 @@ export function Compare({ locale }: { locale: Locale }) {
                 initial={false}
                 className="grid grid-cols-3 items-center px-3 sm:px-5 md:px-6"
               >
-                <p className="min-w-0 py-4 pr-1 text-[10px] sm:text-[11px] uppercase tracking-normal tracking-normal font-semibold text-[var(--color-ink-400)]">
+                <p className="min-w-0 py-4 pr-1 text-[10px] sm:text-[11px] uppercase tracking-normal tracking-normal font-semibold text-[var(--color-ink-500)]">
                   {copy.rows[i]}
                 </p>
                 <CompareCell value={row.key === "category" ? CATEGORY_LABELS[locale][String(left[row.key])] : left[row.key]} />
@@ -194,7 +194,7 @@ function Selector({
 }) {
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-400)] mb-2">
+      <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)] mb-2">
         {label}
       </p>
       <select

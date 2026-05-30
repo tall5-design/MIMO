@@ -61,7 +61,7 @@ export function Origins({ locale }: { locale: Locale }) {
                     <span className="grid h-10 w-10 place-items-center rounded-lg bg-[var(--color-ink-900)] text-[var(--color-paper)]">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <p className="mt-5 text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-semibold">
+                    <p className="mt-5 text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-semibold">
                       {kicker}
                     </p>
                     <h3 className="mt-1 font-display text-lg md:text-xl font-semibold tracking-normal text-[var(--color-ink-900)]">

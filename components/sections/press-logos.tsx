@@ -23,7 +23,7 @@ export function PressLogos({ locale }: { locale: Locale }) {
     <section className="py-14 md:py-20 border-y border-[var(--color-ink-100)] bg-[var(--color-paper)]">
       <div className="container-x">
         <FadeIn className="text-center">
-          <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-400)]">
+          <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">
             {copy.heading}
           </p>
         </FadeIn>

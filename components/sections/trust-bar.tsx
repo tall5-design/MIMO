@@ -1,12 +1,12 @@
 import { FadeIn } from "@/components/motion";
 
 const PLATFORMS = [
-  "Video",
-  "Social",
-  "Restaurants",
-  "Hospitality",
-  "Lifestyle",
-  "Founders",
+  "Campaign video",
+  "Kickstarter page",
+  "Pre-launch",
+  "Paid social",
+  "Product proof",
+  "Founder story",
   "Bilingual copy",
   "Rollout support",
 ];
@@ -16,8 +16,8 @@ export function TrustBar() {
     <section className="border-y border-[var(--color-ink-100)] bg-[var(--color-paper)] py-8 md:py-10">
       <div className="container-x">
         <FadeIn>
-          <p className="text-center text-[11px] sm:text-xs uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
-            Content built for real brand channels
+          <p className="text-center text-[11px] sm:text-xs uppercase tracking-normal text-[var(--color-ink-500)] font-medium">
+            Launch assets built for product campaigns
           </p>
         </FadeIn>
         <div className="mt-6 overflow-hidden">

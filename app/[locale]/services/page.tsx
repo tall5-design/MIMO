@@ -25,12 +25,12 @@ export async function generateMetadata({
   const { locale } = await params;
   return locale === "zh"
     ? {
-        title: "服务 · MIMO 视频、社媒与内容制作",
-        description: "MIMO 覆盖创意策略、视频制作、社媒剪辑、双语文案、本地化和上线支持。",
+        title: "服务 · MIMO Kickstarter 视频、页面素材与上线内容",
+        description: "MIMO 覆盖 Kickstarter 策略、campaign 视频、页面素材、社媒剪辑、双语文案、本地化和上线支持。",
       }
     : {
-        title: "Services · MIMO Video, Social, and Content Production",
-        description: "Creative strategy, video production, social edits, bilingual copy, localization, and rollout support under one team.",
+        title: "Services · MIMO Kickstarter Video, Page Assets, and Launch Content",
+        description: "Kickstarter strategy, campaign video, page assets, social edits, bilingual copy, localization, and rollout support under one team.",
       };
 }
 
@@ -55,7 +55,7 @@ export default async function ServicesPage({
         <DesignSystem locale={locale as Locale} />
         <Network locale={locale as Locale} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
       <FloatingDock locale={locale as Locale} />
     </>
   );

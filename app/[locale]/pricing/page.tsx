@@ -26,12 +26,12 @@ export async function generateMetadata({
   const { locale } = await params;
   return locale === "zh"
     ? {
-        title: "价格 · MIMO 内容诊断、冲刺与全案服务",
-        description: "选择内容诊断、内容冲刺或 8,000 美元全案服务。范围、交付物和硬成本提前确认。",
+        title: "价格 · MIMO Kickstarter 上线诊断、冲刺与全案服务",
+        description: "选择 Kickstarter 上线诊断、上线冲刺或 8,000 美元全案服务。范围、交付物和硬成本提前确认。",
       }
     : {
-        title: "Pricing · MIMO Content Audit, Sprint, and Full-Service Package",
-        description: "Content audit, focused sprint, and USD $8,000 full-service content production package with clear scope and deliverables.",
+        title: "Pricing · MIMO Kickstarter Launch Audit, Sprint, and Full-Service Package",
+        description: "Kickstarter launch audit, focused sprint, and USD $8,000 full-service launch package with clear scope and deliverables.",
       };
 }
 
@@ -57,7 +57,7 @@ export default async function PricingPage({
         <Quiz locale={locale as Locale} />
         <FAQ locale={locale as Locale} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
       <FloatingDock locale={locale as Locale} />
     </>
   );

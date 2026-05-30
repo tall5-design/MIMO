@@ -21,7 +21,7 @@ export async function GET() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "12px",
+            gap: "14px",
             fontSize: 24,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
@@ -29,8 +29,23 @@ export async function GET() {
             fontWeight: 600,
           }}
         >
-          <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#05ce78", display: "block" }} />
-          MIMO · Premium content studio
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+            <path
+              d="M7 24 L7 11 L16 18.5 L25 11 L25 24"
+              stroke="#fafafa"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M16 16 L16 6 M12.5 9.5 L16 6 L19.5 9.5"
+              stroke="#05ce78"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          MIMO · Premium Kickstarter launch partner
         </div>
         <div
           style={{
@@ -43,8 +58,8 @@ export async function GET() {
             flexWrap: "wrap",
           }}
         >
-          Video, social, and content that{" "}
-          <span style={{ color: "#05ce78", marginLeft: 16 }}>feels premium.</span>
+          Win backers before{" "}
+          <span style={{ color: "#05ce78", marginLeft: 16 }}>they scroll past.</span>
         </div>
         <div
           style={{

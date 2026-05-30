@@ -45,7 +45,7 @@ export function FloatingDock({ locale }: { locale: Locale }) {
                 <Mail className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+                <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-medium">
                   {common.email}
                 </p>
                 <p className="text-[13px] font-medium text-[var(--color-ink-900)] truncate">
@@ -61,7 +61,7 @@ export function FloatingDock({ locale }: { locale: Locale }) {
                 <MessageCircle className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+                <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-medium">
                   {common.wechat}
                 </p>
                 <p className="text-[13px] font-medium text-[var(--color-ink-900)] truncate">

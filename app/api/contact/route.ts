@@ -3,6 +3,9 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const RECIPIENT = "hi@mimofb.com";
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const UPSTREAM_TIMEOUT_MS = 8_000;
 
 type Payload = {
   name?: string;
@@ -15,7 +18,37 @@ type Payload = {
   honeypot?: string;
 };
 
+const hits = new Map<string, { count: number; resetAt: number }>();
+
+function rateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || entry.resetAt < now) {
+    hits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= RATE_LIMIT_MAX) return false;
+  entry.count += 1;
+  return true;
+}
+
+function getClientIp(req: Request): string {
+  const fwd = req.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0].trim();
+  return req.headers.get("x-real-ip") ?? "unknown";
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  if (!rateLimit(ip)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Try again in a minute." },
+      { status: 429 },
+    );
+  }
+
   let body: Payload;
   try {
     body = await req.json();
@@ -30,6 +63,20 @@ export async function POST(req: Request) {
   if (!body.name || !body.email || !body.message) {
     return NextResponse.json(
       { ok: false, error: "Missing required fields" },
+      { status: 400 },
+    );
+  }
+
+  if (!EMAIL_RE.test(body.email)) {
+    return NextResponse.json(
+      { ok: false, error: "Invalid email address" },
+      { status: 400 },
+    );
+  }
+
+  if (body.message.length > 5000) {
+    return NextResponse.json(
+      { ok: false, error: "Message too long" },
       { status: 400 },
     );
   }
@@ -51,39 +98,59 @@ export async function POST(req: Request) {
     );
   }
 
-  const subject = `New content inquiry · ${body.name}${body.company ? ` · ${body.company}` : ""}`;
+  const subject = `New Kickstarter launch inquiry · ${body.name}${body.company ? ` · ${body.company}` : ""}`;
 
-  const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      access_key: accessKey,
-      subject,
-      from_name: "MIMO content website",
-      to: RECIPIENT,
-      replyto: body.email,
-      name: body.name,
-      email: body.email,
-      company: body.company ?? "—",
-      stage: body.stage ?? "—",
-      category: body.category ?? "—",
-      budget: body.budget ?? "—",
-      message: body.message,
-      botcheck: "",
-    }),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
-  if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    console.error("[contact] Web3Forms error", res.status, text);
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject,
+        from_name: "MIMO launch website",
+        to: RECIPIENT,
+        replyto: body.email,
+        name: body.name,
+        email: body.email,
+        company: body.company ?? "—",
+        stage: body.stage ?? "—",
+        category: body.category ?? "—",
+        budget: body.budget ?? "—",
+        message: body.message,
+        botcheck: "",
+      }),
+    });
+
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      console.error("[contact] Web3Forms error", res.status, text);
+      return NextResponse.json(
+        { ok: false, error: "Upstream rejected the submission." },
+        { status: 502 },
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    const aborted = err instanceof Error && err.name === "AbortError";
+    console.error("[contact] Upstream fetch failed", err);
     return NextResponse.json(
-      { ok: false, error: "Upstream rejected the submission." },
-      { status: 502 },
+      {
+        ok: false,
+        error: aborted
+          ? "Email service timed out. Email hi@mimofb.com directly."
+          : "Could not deliver the message. Email hi@mimofb.com directly.",
+      },
+      { status: aborted ? 504 : 502 },
     );
+  } finally {
+    clearTimeout(timer);
   }
-
-  return NextResponse.json({ ok: true });
 }

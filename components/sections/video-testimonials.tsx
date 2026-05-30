@@ -25,8 +25,8 @@ const ITEMS: VideoT[] = [
   {
     poster: "/gator/image11.png",
     brand: "Lofree",
-    product: "Lifestyle product content",
-    scope: "Short-form content system",
+    product: "Lifestyle product launch",
+    scope: "Short-form launch system",
     note: "A reference for polished product scenes, social hooks, and visual consistency.",
   },
   {
@@ -77,7 +77,7 @@ export function VideoTestimonials({ locale }: { locale: Locale }) {
                   </span>
                 </div>
                 <div className="p-5">
-                  <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-400)]">
+                  <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">
                     {it.brand} · {it.product}
                   </p>
                   <p className="mt-1 font-display text-lg font-semibold text-[var(--color-ink-900)]">

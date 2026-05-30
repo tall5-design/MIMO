@@ -32,12 +32,12 @@ export function FounderSlack({ locale }: { locale: Locale }) {
                 {copy.cta}
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <p className="mt-3 text-[12px] text-[var(--color-ink-400)]">
+              <p className="mt-3 text-[12px] text-[var(--color-ink-500)]">
                 {copy.note}
               </p>
             </div>
             <div className="lg:col-span-5 bg-[var(--color-paper-warm)] border-t lg:border-t-0 lg:border-l border-[var(--color-ink-100)] p-8 md:p-10">
-              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-400)]">
+              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">
                 {copy.channelLabel}
               </p>
               <ul className="mt-4 space-y-3">
@@ -54,11 +54,11 @@ export function FounderSlack({ locale }: { locale: Locale }) {
                     </span>
                     <div>
                       <p className="text-[13px] font-semibold text-[var(--color-ink-900)]">{m.brand}</p>
-                      <p className="text-[11px] text-[var(--color-ink-400)] number-display">{m.note}</p>
+                      <p className="text-[11px] text-[var(--color-ink-500)] number-display">{m.note}</p>
                     </div>
                   </li>
                 ))}
-                <li className="text-[12px] text-[var(--color-ink-400)] pt-2 border-t border-[var(--color-ink-100)]">
+                <li className="text-[12px] text-[var(--color-ink-500)] pt-2 border-t border-[var(--color-ink-100)]">
                   {copy.more}
                 </li>
               </ul>

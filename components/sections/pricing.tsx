@@ -59,7 +59,7 @@ export function Pricing({ dict }: { dict: Dictionary }) {
                     <span
                       className={cn(
                         "min-w-0 break-words text-[12px] sm:text-sm",
-                        featured ? "text-[var(--color-ink-200)]" : "text-[var(--color-ink-400)]",
+                        featured ? "text-[var(--color-ink-200)]" : "text-[var(--color-ink-500)]",
                       )}
                     >
                       {t.period}

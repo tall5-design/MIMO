@@ -29,24 +29,24 @@ export function JsonLd({ locale }: { locale: string }) {
       {
         "@type": "ProfessionalService",
         "@id": `${BASE}#service`,
-        name: "Premium Video, Social, and Content Production",
+        name: "Premium Kickstarter Video and Launch Content",
         description:
-          "MIMO creates cinematic video, social campaigns, bilingual copy, and full-service content systems for brands, founders, restaurants, hospitality, and lifestyle businesses.",
+          "MIMO creates campaign videos, Kickstarter page assets, social cuts, ad variants, and bilingual launch copy for product teams.",
         provider: { "@id": `${BASE}#organization` },
         areaServed: "Worldwide",
         serviceType: [
-          "Video production",
-          "Social media content production",
-          "Restaurant and hospitality content",
-          "Lifestyle campaign assets",
+          "Kickstarter campaign video",
+          "Campaign page visuals",
+          "Paid social launch assets",
+          "Product launch copy",
           "Bilingual English and Simplified Chinese copy",
-          "Content strategy and rollout support",
+          "Kickstarter strategy and rollout support",
         ],
         offers: {
           "@type": "Offer",
           price: "8000",
           priceCurrency: "USD",
-          name: "Full-service content package",
+          name: "Full-service Kickstarter launch package",
         },
       },
       {
@@ -66,8 +66,8 @@ export function JsonLd({ locale }: { locale: string }) {
             acceptedAnswer: {
               "@type": "Answer",
               text: locale === "zh"
-                ? "包含创意策略、制作计划、拍摄执行、剪辑、字幕、图片选择、英文文案、需要时的简体中文文案、内容日历建议和上线复盘。"
-                : "It includes creative strategy, production planning, shoot execution, editing, subtitles, photo selects, English copy, Simplified Chinese copy when needed, content calendar support, and rollout review.",
+                ? "包含 Kickstarter 策略、制作计划、拍摄执行、剪辑、字幕、图片选择、英文文案、需要时的简体中文文案、上线日历建议和复盘。"
+                : "It includes Kickstarter strategy, production planning, shoot execution, editing, subtitles, photo selects, English copy, Simplified Chinese copy when needed, launch calendar support, and rollout review.",
             },
           },
           {
@@ -76,8 +76,8 @@ export function JsonLd({ locale }: { locale: string }) {
             acceptedAnswer: {
               "@type": "Answer",
               text: locale === "zh"
-                ? "不保证。MIMO 不编造确定性，而是提供高质量素材、清晰表达和可执行的上线系统。"
-                : "No. MIMO does not promise results it cannot control. We provide high-quality assets, clear messaging, and a practical rollout system.",
+                ? "不保证。MIMO 不编造确定性，而是提供高质量素材、清晰表达和可执行的 Kickstarter 上线系统。"
+                : "No. MIMO does not promise results it cannot control. We provide high-quality assets, clear messaging, and a practical Kickstarter rollout system.",
             },
           },
           {

@@ -79,7 +79,7 @@ export function PushJourney({ locale }: { locale: Locale }) {
                     <span className="grid h-10 w-10 place-items-center rounded-xl border border-[var(--color-ink-200)] text-[var(--color-ink-900)]">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-semibold tabular-nums">
+                    <span className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-semibold tabular-nums">
                       {s.n} · {stage.weeks}
                     </span>
                   </div>

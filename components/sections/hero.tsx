@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { useMotionValue, useSpring } from "framer-motion";
+import { useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { FadeIn, Stagger, StaggerItem, motion } from "@/components/motion";
@@ -12,35 +12,35 @@ import { cn } from "@/lib/utils";
 
 const HERO_CARDS = [
   {
-    title: "Launch Kit",
-    tag: { en: "Hero video", zh: "上线主视频" },
-    amount: { en: "Video", zh: "视频" },
-    meta: { en: "web, ads, social", zh: "网站、广告、社媒" },
+    title: "Kickstarter Kit",
+    tag: { en: "Campaign video", zh: "上线视频" },
+    amount: { en: "Page + ads", zh: "页面 + 广告" },
+    meta: { en: "video, page, social", zh: "视频、页面、社媒" },
     image: "/gator/image10.png",
   },
   {
-    title: "Social System",
+    title: "Launch Cuts",
     tag: { en: "Short-form edits", zh: "短视频剪辑" },
-    amount: { en: "Social", zh: "社媒" },
-    meta: { en: "captions, hooks, calendar", zh: "文案、hook、日历" },
+    amount: { en: "Pre-launch", zh: "预热" },
+    meta: { en: "hooks, ads, updates", zh: "钩子、广告、更新" },
     image: "/gator/image11.png",
   },
   {
-    title: "Bilingual Copy",
+    title: "Bilingual Page Copy",
     tag: { en: "Native localization", zh: "自然本地化" },
     amount: { en: "EN + CN", zh: "英 + 中" },
-    meta: { en: "rewritten for tone", zh: "按语感重写" },
+    meta: { en: "page, captions, CTAs", zh: "页面、字幕、号召行动" },
     image: "/gator/image9.png",
   },
 ];
 
 export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
-  const specialization = locale === "zh" ? "重点服务" : "Built for";
-  const cardLabel = locale === "zh" ? "内容系统" : "Content system";
+  const specialization = locale === "zh" ? "重点服务：" : "Built for:";
+  const cardLabel = locale === "zh" ? "上线系统" : "Launch system";
   const audience =
     locale === "zh"
-      ? "餐饮、酒店、创始人品牌"
-      : "restaurants, hospitality, and founder-led brands";
+      ? "Kickstarter 产品上线"
+      : "products launching on Kickstarter";
 
   return (
     <section className="relative bg-[var(--color-paper)] border-b border-[var(--color-ink-100)] overflow-hidden">
@@ -64,7 +64,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               className={cn(
                 "mt-7 font-display font-semibold text-[var(--color-ink-900)]",
                 locale === "zh"
-                  ? "text-[38px] sm:text-5xl md:text-6xl lg:text-[68px] leading-[1.08] tracking-normal"
+                  ? "text-[34px] sm:text-[44px] md:text-[56px] lg:text-[64px] leading-[1.15] tracking-normal"
                   : "text-[40px] sm:text-5xl md:text-6xl lg:text-[72px] leading-[1.04] tracking-normal",
               )}
             >
@@ -82,7 +82,8 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
 
           <StaggerItem>
             <p className="mt-4 sm:mt-5 text-[12px] sm:text-sm font-medium text-[var(--color-ink-500)] inline-flex flex-wrap items-center justify-center gap-x-1.5 px-4">
-              <span className="text-[var(--color-ink-400)]">{specialization}</span>
+              <span className="text-[var(--color-ink-500)]">{specialization}</span>
+              {" "}
               <span className="text-[var(--color-accent-deep)] font-semibold">
                 {audience}
               </span>
@@ -129,7 +130,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                     </span>
                   </div>
                   <div className="p-4 sm:p-5 border-t border-[var(--color-ink-100)]">
-                    <p className="text-[10px] uppercase tracking-normal text-[var(--color-ink-400)] font-semibold">
+                    <p className="text-[10px] uppercase tracking-normal text-[var(--color-ink-500)] font-semibold">
                       {c.tag[locale]}
                     </p>
                     <p className="mt-1.5 font-display text-lg sm:text-xl font-semibold tracking-normal text-[var(--color-ink-900)]">
@@ -139,7 +140,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                       <p className="font-display text-2xl sm:text-3xl font-semibold number-display text-[var(--color-ink-900)]">
                         {c.amount[locale]}
                       </p>
-                      <p className="text-[11px] text-[var(--color-ink-400)] number-display">
+                      <p className="text-[11px] text-[var(--color-ink-500)] number-display">
                         {c.meta[locale]}
                       </p>
                     </div>
@@ -207,7 +208,7 @@ function Stat({
         {value}
         {suffix ?? ""}
       </span>
-      <span className="text-[11px] sm:text-[12px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+      <span className="text-[11px] sm:text-[12px] uppercase tracking-normal text-[var(--color-ink-500)] font-medium">
         {label}
       </span>
     </div>
@@ -257,12 +258,14 @@ function TiltCard({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const sx = useSpring(rx, { stiffness: 180, damping: 20 });
   const sy = useSpring(ry, { stiffness: 180, damping: 20 });
 
   function onMove(e: React.MouseEvent) {
+    if (reduce) return;
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();

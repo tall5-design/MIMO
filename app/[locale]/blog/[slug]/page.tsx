@@ -113,7 +113,7 @@ export default async function PostPage({
           </div>
         </article>
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
     </>
   );
 }

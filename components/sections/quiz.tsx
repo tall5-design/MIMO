@@ -211,7 +211,7 @@ function QuizStep({
                 )}
               >
                 {o}
-                <ArrowRight className="h-4 w-4 text-[var(--color-ink-400)]" />
+                <ArrowRight className="h-4 w-4 text-[var(--color-ink-500)]" />
               </button>
             </li>
           );

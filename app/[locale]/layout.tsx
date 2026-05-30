@@ -32,6 +32,9 @@ export async function generateMetadata({
         zh: "/zh",
         "x-default": "/en",
       },
+      types: {
+        "application/rss+xml": `/${locale}/blog/rss.xml`,
+      },
     },
     openGraph: {
       title: dict.meta.title,
@@ -45,7 +48,7 @@ export async function generateMetadata({
           url: `/og`,
           width: 1200,
           height: 630,
-          alt: "MIMO - premium video, social, and content production",
+          alt: "MIMO - premium Kickstarter video and launch content",
         },
       ],
     },
@@ -67,14 +70,14 @@ export async function generateMetadata({
       },
     },
     keywords: [
-      "video production Hong Kong",
-      "social media content production",
-      "restaurant content production",
-      "hospitality video production",
-      "lifestyle brand content",
-      "bilingual content agency",
+      "Kickstarter video production",
+      "Kickstarter campaign page assets",
+      "product launch video",
+      "crowdfunding launch content",
+      "Kickstarter copywriting",
+      "bilingual launch agency",
       "Simplified Chinese copywriting",
-      "premium content studio",
+      "premium product launch studio",
     ],
   };
 }

@@ -32,8 +32,8 @@ export async function generateMetadata({
   return {
     title: `${c.name} — ${tagline} · MIMO`,
     description: activeLocale === "zh"
-      ? `${c.name} 公开项目参考。${tagline}。MIMO 可围绕类似项目搭建视频、社媒和上线内容。`
-      : `${c.name} public project reference. ${tagline}. MIMO can build video, social, and launch content around similar work.`,
+      ? `${c.name} 公开项目参考。${tagline}。MIMO 可围绕类似项目搭建 Kickstarter 视频、社媒短片和上线素材。`
+      : `${c.name} public project reference. ${tagline}. MIMO can build Kickstarter video, social cuts, and launch assets around similar work.`,
     openGraph: {
       title: `${c.name} · MIMO case study`,
       description: tagline,
@@ -185,7 +185,7 @@ export default async function CampaignPage({
           </section>
         ) : null}
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
     </>
   );
 }

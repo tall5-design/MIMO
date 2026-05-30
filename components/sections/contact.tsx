@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, Mail, MessageCircle, Send } from "lucide-react";
 import { toast } from "sonner";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -11,7 +12,22 @@ import { FieldLabel, Input, Select, Textarea } from "@/components/ui/input";
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function Contact({ dict }: { dict: Dictionary }) {
+  return (
+    <Suspense fallback={null}>
+      <ContactInner dict={dict} />
+    </Suspense>
+  );
+}
+
+function ContactInner({ dict }: { dict: Dictionary }) {
   const isZh = (dict.nav.work as string) === "案例";
+  const search = useSearchParams();
+  const presetPackage = search?.get("package") ?? "";
+  const messageDefault = presetPackage
+    ? isZh
+      ? `想了解：${presetPackage}\n\n`
+      : `Interested in: ${presetPackage}\n\n`
+    : "";
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -88,7 +104,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
                   <Mail className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[12px] text-[var(--color-ink-400)] font-medium uppercase tracking-normal">
+                  <p className="text-[12px] text-[var(--color-ink-500)] font-medium uppercase tracking-normal">
                     {dict.contact.emailUs}
                   </p>
                   <p className="text-[15px] font-medium text-[var(--color-ink-900)]">
@@ -101,7 +117,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
                   <MessageCircle className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[12px] text-[var(--color-ink-400)] font-medium uppercase tracking-normal">
+                  <p className="text-[12px] text-[var(--color-ink-500)] font-medium uppercase tracking-normal">
                     {isZh ? "微信" : "WeChat"}
                   </p>
                   <p className="text-[15px] font-medium text-[var(--color-ink-900)]">
@@ -194,7 +210,13 @@ export function Contact({ dict }: { dict: Dictionary }) {
                   <FieldLabel htmlFor="message" required>
                     {dict.contact.message}
                   </FieldLabel>
-                  <Textarea id="message" name="message" required rows={5} />
+                  <Textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={5}
+                    defaultValue={messageDefault}
+                  />
                 </div>
 
                 {/* Honeypot */}
@@ -211,7 +233,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
               </div>
 
               <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                <p className="text-[12px] text-[var(--color-ink-400)]">
+                <p className="text-[12px] text-[var(--color-ink-500)]">
                   {isZh ? "提交后,信息会发送至" : "By submitting, your message goes to"} <span className="text-[var(--color-ink-700)] font-medium">hi@mimofb.com</span>.
                 </p>
                 <Button

@@ -1,12 +1,12 @@
 # MIMO website
 
-Premium video, social, and bilingual content production website. Next.js 16 App Router, React 19, Tailwind v4, Framer Motion, and bilingual English / Simplified Chinese content.
+Premium Kickstarter video, campaign page assets, social cuts, and bilingual launch copy website. Next.js 16 App Router, React 19, Tailwind v4, Framer Motion, and bilingual English / Simplified Chinese content.
 
 ## What this site is
 
-MIMO is positioned as a premium creative partner for brands, founders, restaurants, hospitality, lifestyle businesses, and local services that need polished video, social content, launch assets, and native bilingual copy.
+MIMO is positioned as a premium creative partner for product teams preparing to launch on Kickstarter. The site focuses on campaign video, page visuals, paid social cuts, launch assets, and native bilingual copy.
 
-The full-service content package is USD $8,000. The site avoids invented metrics, fabricated testimonials, and unverifiable performance claims.
+The full-service Kickstarter launch package is USD $8,000. The site avoids invented metrics, fabricated testimonials, and unverifiable performance claims.
 
 ## Stack
 

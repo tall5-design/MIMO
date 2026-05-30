@@ -9,35 +9,35 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n/config";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 
-type Category = "Hospitality" | "Lifestyle" | "Founder" | "Product" | "Service";
+type Category = "ConsumerTech" | "DesignProduct" | "SmartHome" | "Wearable" | "LifestyleProduct";
 
 const CATEGORY_LABELS: Record<Locale, Record<Category, string>> = {
   en: {
-    Hospitality: "Restaurant / hospitality",
-    Lifestyle: "Lifestyle brand",
-    Founder: "Founder-led business",
-    Product: "Product launch",
-    Service: "Local service",
+    ConsumerTech: "Consumer tech",
+    DesignProduct: "Design product",
+    SmartHome: "Smart home",
+    Wearable: "Wearable",
+    LifestyleProduct: "Lifestyle product",
   },
   zh: {
-    Hospitality: "餐饮 / 酒店",
-    Lifestyle: "生活方式品牌",
-    Founder: "创始人品牌",
-    Product: "产品上线",
-    Service: "本地服务",
+    ConsumerTech: "消费科技",
+    DesignProduct: "设计产品",
+    SmartHome: "智能家居",
+    Wearable: "可穿戴",
+    LifestyleProduct: "生活方式产品",
   },
 };
 
 function recommend(pieces: number, channels: number, localized: boolean) {
   const score = pieces + channels * 2 + (localized ? 4 : 0);
   if (score >= 22) return "Full Service · $8K";
-  if (score >= 13) return "Content Sprint · $3K+";
-  return "Content Audit · $1.5K";
+  if (score >= 13) return "Launch Sprint · $3K+";
+  return "Launch Audit · $1.5K";
 }
 
 export function RoiCalculator({ locale }: { locale: Locale }) {
   const copy = getSiteCopy(locale).roi;
-  const [category, setCategory] = useState<Category>("Hospitality");
+  const [category, setCategory] = useState<Category>("ConsumerTech");
   const [pieces, setPieces] = useState(12);
   const [channels, setChannels] = useState(3);
   const [localized, setLocalized] = useState(true);
@@ -60,10 +60,10 @@ export function RoiCalculator({ locale }: { locale: Locale }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: "Content scope lead",
+          name: "Kickstarter scope lead",
           email,
           category,
-          message: `Content scope: ${category} · pieces ${pieces} · channels ${channels} · localized ${localized ? "yes" : "no"} · recommendation ${scope}`,
+          message: `Kickstarter launch scope: ${category} · assets ${pieces} · channels ${channels} · localized ${localized ? "yes" : "no"} · recommendation ${scope}`,
         }),
       });
     } catch {
@@ -113,7 +113,7 @@ export function RoiCalculator({ locale }: { locale: Locale }) {
                 onChange={(e) => setPieces(Number(e.target.value))}
                 className="w-full accent-[var(--color-accent)]"
               />
-              <div className="flex justify-between text-[11px] text-[var(--color-ink-400)] mt-1 number-display">
+              <div className="flex justify-between text-[11px] text-[var(--color-ink-500)] mt-1 number-display">
                 <span>4</span>
                 <span>36+</span>
               </div>
@@ -129,7 +129,7 @@ export function RoiCalculator({ locale }: { locale: Locale }) {
                 onChange={(e) => setChannels(Number(e.target.value))}
                 className="w-full accent-[var(--color-accent)]"
               />
-              <div className="flex justify-between text-[11px] text-[var(--color-ink-400)] mt-1 number-display">
+              <div className="flex justify-between text-[11px] text-[var(--color-ink-500)] mt-1 number-display">
                 <span>1</span>
                 <span>6</span>
               </div>

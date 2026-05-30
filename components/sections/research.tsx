@@ -49,7 +49,7 @@ export function Research({ locale }: { locale: Locale }) {
                     {step.body}
                   </p>
                   <div className="mt-5 pt-5 border-t border-[var(--color-ink-100)]">
-                    <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-semibold">
+                    <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-semibold">
                       {copy.deliverablesLabel}
                     </p>
                     <ul className="mt-2 flex flex-wrap gap-1.5">

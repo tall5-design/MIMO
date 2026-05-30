@@ -6,12 +6,9 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { LiveTicker } from "@/components/live-ticker";
 import { Hero } from "@/components/sections/hero";
 import { LiveStats } from "@/components/sections/live-stats";
-import { PressLogos } from "@/components/sections/press-logos";
 import { WhyMimo } from "@/components/sections/why-mimo";
 import { Featured } from "@/components/sections/featured";
-import { Awards } from "@/components/sections/awards";
 import { CapacityStrip } from "@/components/sections/capacity-strip";
-import { Testimonials } from "@/components/sections/testimonials";
 import { QrContact } from "@/components/sections/qr-contact";
 import { Footer } from "@/components/sections/footer";
 import { FloatingDock } from "@/components/floating-dock";
@@ -36,16 +33,13 @@ export default async function Page({
       <LiveTicker locale={locale as Locale} />
       <main id="main" className="flex-1">
         <Hero dict={dict} locale={locale as Locale} />
-        <PressLogos locale={locale as Locale} />
         <LiveStats locale={locale as Locale} />
         <WhyMimo locale={locale as Locale} />
         <Featured dict={dict} />
-        <Awards dict={dict} />
-        <Testimonials dict={dict} />
         <CapacityStrip locale={locale as Locale} />
         <QrContact locale={locale as Locale} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
       <FloatingDock locale={locale as Locale} />
       <SocialProof locale={locale as Locale} />
       <MobileCta locale={locale as Locale} />

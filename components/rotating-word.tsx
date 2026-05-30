@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import { motion } from "@/components/motion";
 
 export function RotatingWord({
@@ -14,12 +14,21 @@ export function RotatingWord({
   className?: string;
 }) {
   const [i, setI] = useState(0);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (words.length <= 1) return;
+    if (reduce || words.length <= 1) return;
     const t = setInterval(() => setI((p) => (p + 1) % words.length), intervalMs);
     return () => clearInterval(t);
-  }, [words.length, intervalMs]);
+  }, [reduce, words.length, intervalMs]);
+
+  if (reduce) {
+    return (
+      <span className={`inline-block align-baseline text-[var(--color-accent-deep)] ${className ?? ""}`}>
+        {words[0]}
+      </span>
+    );
+  }
 
   return (
     <span className={`relative inline-block align-baseline ${className ?? ""}`}>

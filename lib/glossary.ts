@@ -1,10 +1,10 @@
 export const GLOSSARY: Record<string, string> = {
   "content pillar":
-    "A repeatable content theme that helps a brand show up consistently without posting the same idea every week.",
+    "A repeatable launch theme that helps a product campaign stay consistent without posting the same idea every week.",
   hook:
     "The first line, frame, or moment designed to make someone keep watching or reading.",
   "hero video":
-    "The main video asset that explains the brand, place, product, offer, or founder story in its clearest form.",
+    "The main video asset that explains the product, offer, proof, or founder story in its clearest form.",
   broll:
     "Supporting footage used to show details, atmosphere, process, texture, and context around the main story.",
   localization:
@@ -12,7 +12,7 @@ export const GLOSSARY: Record<string, string> = {
   "paid social":
     "Creative built for advertising placements on platforms such as Instagram, TikTok, YouTube, Meta, or Google.",
   "content calendar":
-    "A simple plan that maps which assets should publish, where they belong, and what role each post serves.",
+    "A simple plan that maps which launch assets should publish, where they belong, and what role each post serves.",
   "asset library":
     "The organized folder of final videos, images, captions, exports, and notes a team can use after production.",
 };

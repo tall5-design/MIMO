@@ -5,7 +5,7 @@ import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
 export function Featured({ dict }: { dict: Dictionary }) {
   const isZh = (dict.nav.work as string) === "作品";
   return (
-    <section className="py-20 md:py-28 bg-[var(--color-paper-warm)]">
+    <section id="work" className="py-20 md:py-28 bg-[var(--color-paper-warm)]">
       <div className="container-x">
         <FadeIn className="max-w-3xl">
           <p className="text-[11px] uppercase tracking-normal text-[var(--color-accent-hover)] font-medium">
@@ -24,11 +24,11 @@ export function Featured({ dict }: { dict: Dictionary }) {
             <StaggerItem key={it.name}>
               <a
                 href={it.url}
-                className="group relative block overflow-hidden rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] p-7 md:p-9 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-[var(--color-ink-300)]"
+                className="group relative block overflow-hidden rounded-lg bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-100)] shadow-[var(--shadow-soft)] p-7 md:p-9 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-[var(--color-ink-300)]"
               >
                 <div className="relative flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-400)] font-medium">
+                    <p className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-medium">
                       {it.category}
                     </p>
                     <h3 className="mt-1.5 font-display text-2xl md:text-3xl font-semibold tracking-normal text-[var(--color-ink-900)]">
@@ -42,7 +42,7 @@ export function Featured({ dict }: { dict: Dictionary }) {
                 <p className="relative mt-8 md:mt-12 font-display text-4xl md:text-5xl font-semibold tracking-normal text-[var(--color-ink-900)]">
                   {it.amount}
                 </p>
-                <p className="relative mt-1 text-[12px] sm:text-sm text-[var(--color-ink-400)]">
+                <p className="relative mt-1 text-[12px] sm:text-sm text-[var(--color-ink-500)]">
                   {isZh ? "按项目范围确认交付" : "Scoped before production"}
                 </p>
               </a>

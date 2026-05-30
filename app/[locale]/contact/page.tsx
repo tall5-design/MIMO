@@ -24,11 +24,11 @@ export async function generateMetadata({
   return locale === "zh"
     ? {
         title: "联系 MIMO · hi@mimofb.com · 微信 alligator003",
-        description: "告诉我们你的内容需求。MIMO 从香港在 1 个工作日内回复。",
+        description: "告诉我们你的 Kickstarter 产品上线需求。MIMO 从香港在 1 个工作日内回复。",
       }
     : {
         title: "Contact MIMO · hi@mimofb.com · WeChat alligator003",
-        description: "Tell us about your content project. MIMO replies within one business day from Hong Kong.",
+        description: "Tell us about your Kickstarter product launch. MIMO replies within one business day from Hong Kong.",
       };
 }
 
@@ -50,7 +50,7 @@ export default async function ContactPage({
         <QrContact locale={locale as Locale} />
         <Contact dict={dict} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale as Locale} />
       <FloatingDock locale={locale as Locale} />
       <CalModal locale={locale as Locale} />
     </>

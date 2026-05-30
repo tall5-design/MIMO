@@ -167,7 +167,7 @@ export function Work({ dict }: { dict: Dictionary }) {
               className="inline-flex items-center gap-2 rounded-full bg-[var(--color-paper)] ring-1 ring-[var(--color-ink-200)] px-6 py-3 text-[14px] font-medium text-[var(--color-ink-900)] hover:ring-[var(--color-ink-900)] hover:-translate-y-0.5 transition-all"
             >
               {copy.common.loadMore}
-              <span className="text-[12px] text-[var(--color-ink-400)] tabular-nums">
+              <span className="text-[12px] text-[var(--color-ink-500)] tabular-nums">
                 {visible} / {filtered.length}
               </span>
             </button>
@@ -175,7 +175,7 @@ export function Work({ dict }: { dict: Dictionary }) {
         ) : null}
 
         <FadeIn className="mt-10 text-center" delay={2}>
-          <p className="text-[13px] text-[var(--color-ink-400)]">
+          <p className="text-[13px] text-[var(--color-ink-500)]">
             {locale === "zh"
               ? `当前显示 ${shown.length} / ${CAMPAIGNS.length} 个公开项目参考。${dict.work.viewLabel}。`
               : `Showing ${shown.length} of ${CAMPAIGNS.length} public project references. ${dict.work.viewLabel}.`}
