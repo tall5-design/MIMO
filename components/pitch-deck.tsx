@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Camera,
@@ -21,10 +21,12 @@ import {
   Maximize2,
   MessageCircle,
   Minimize2,
+  Moon,
   PenLine,
   Play,
   RotateCw,
   StickyNote,
+  Sun,
   Target,
   Timer,
   Users,
@@ -38,7 +40,6 @@ import { cn } from "@/lib/utils";
 type Slide = {
   id: string;
   kicker?: string;
-  dark?: boolean;
   render: (ctx: PitchCtx) => React.ReactNode;
   notes?: { en: string; zh: string };
 };
@@ -50,32 +51,63 @@ type PitchCtx = {
   prospect: { company: string; product: string; contact: string };
 };
 
+type ThemeMode = "light" | "dark";
+
+const slideVariants = {
+  enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 64 : -64 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -64 : 64 }),
+};
+
+const fadeVariants = {
+  enter: { opacity: 0 },
+  center: { opacity: 1 },
+  exit: { opacity: 0 },
+};
+
+function applyTheme(mode: ThemeMode) {
+  const root = document.documentElement;
+  if (mode === "dark") root.classList.add("dark");
+  else root.classList.remove("dark");
+  root.style.colorScheme = mode;
+  try {
+    localStorage.setItem("mimo-theme", mode);
+  } catch {
+    // noop
+  }
+}
+
 export function PitchDeck({ locale }: { locale: Locale }) {
-  const isZh = locale === "zh";
-  const t = (en: string, zh: string) => (isZh ? zh : en);
   const search = useSearchParams();
+  const [lang, setLang] = useState<Locale>(locale);
+  const isZh = lang === "zh";
+  const t = useCallback((en: string, zh: string) => (isZh ? zh : en), [isZh]);
+
   const prospect = {
     company: search?.get("for") ?? "",
     product: search?.get("product") ?? "",
     contact: search?.get("contact") ?? "",
   };
-  const ctx: PitchCtx = { locale, isZh, t, prospect };
+  const ctx: PitchCtx = { locale: lang, isZh, t, prospect };
 
   const slides = useMemo(() => SLIDES, []);
   const slideParam = search?.get("slide") ?? "";
+  // Initial index must be derived only from server-available data (the slide
+  // query param) so SSR and the first client render match. A hash deep-link is
+  // applied after mount in an effect below.
   const initialIndex = useMemo(() => {
-    if (!slideParam) {
-      if (typeof window !== "undefined" && window.location.hash) {
-        const id = window.location.hash.slice(1);
-        const idx = slides.findIndex((s) => s.id === id);
-        if (idx >= 0) return idx;
-      }
-      return 0;
-    }
+    if (!slideParam) return 0;
     const idx = slides.findIndex((s) => s.id === slideParam);
     return idx >= 0 ? idx : 0;
   }, [slideParam, slides]);
+
   const [i, setI] = useState(initialIndex);
+  const [dir, setDir] = useState(1);
+  const iRef = useRef(i);
+  useEffect(() => {
+    iRef.current = i;
+  }, [i]);
+
   const [fs, setFs] = useState(false);
   const showNotes = (search?.get("notes") ?? "") === "1";
   const printMode = (search?.get("print") ?? "") === "1";
@@ -83,8 +115,25 @@ export function PitchDeck({ locale }: { locale: Locale }) {
   const [running, setRunning] = useState(false);
   const [help, setHelp] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [themeMode, setThemeMode] = useState<ThemeMode>("dark");
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setThemeMode(
+        document.documentElement.classList.contains("dark") ? "dark" : "light",
+      );
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  function toggleTheme() {
+    const next: ThemeMode = themeMode === "dark" ? "light" : "dark";
+    applyTheme(next);
+    setThemeMode(next);
+  }
 
   async function copyShareLink() {
     if (typeof window === "undefined") return;
@@ -97,12 +146,36 @@ export function PitchDeck({ locale }: { locale: Locale }) {
     }
   }
 
-  const next = useCallback(
-    () => setI((p) => Math.min(p + 1, slides.length - 1)),
-    [slides.length],
-  );
-  const prev = useCallback(() => setI((p) => Math.max(p - 1, 0)), []);
+  const next = useCallback(() => {
+    setDir(1);
+    setI((p) => Math.min(p + 1, slides.length - 1));
+  }, [slides.length]);
+  const prev = useCallback(() => {
+    setDir(-1);
+    setI((p) => Math.max(p - 1, 0));
+  }, []);
+  const goTo = useCallback((idx: number) => {
+    setDir(idx > iRef.current ? 1 : -1);
+    setI(idx);
+  }, []);
 
+  // Honor a hash deep-link (e.g. a shared "#price" link) after mount, so the
+  // first render still matches the server. Deferred to avoid a synchronous
+  // setState during the effect.
+  useEffect(() => {
+    if (slideParam || typeof window === "undefined" || !window.location.hash) {
+      return;
+    }
+    const id = window.location.hash.slice(1);
+    const idx = slides.findIndex((s) => s.id === id);
+    if (idx < 0) return;
+    const timer = window.setTimeout(() => goTo(idx), 0);
+    return () => window.clearTimeout(timer);
+    // Run once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep the hash in sync with the active slide for deep-linking.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const id = slides[i]?.id;
@@ -112,15 +185,28 @@ export function PitchDeck({ locale }: { locale: Locale }) {
     window.history.replaceState(null, "", url.toString());
   }, [i, slides]);
 
+  // Keep the path locale in sync with the chosen language so shared links open
+  // in the same language.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    const nextPath = url.pathname.replace(/^\/(en|zh)(?=\/|$)/, `/${lang}`);
+    if (nextPath !== url.pathname) {
+      url.pathname = nextPath;
+      window.history.replaceState(null, "", url.toString());
+    }
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  }, [lang]);
+
   useEffect(() => {
     function onHash() {
       const id = window.location.hash.slice(1);
       const idx = slides.findIndex((s) => s.id === id);
-      if (idx >= 0) setI(idx);
+      if (idx >= 0) goTo(idx);
     }
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [slides]);
+  }, [slides, goTo]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -131,9 +217,9 @@ export function PitchDeck({ locale }: { locale: Locale }) {
         e.preventDefault();
         prev();
       } else if (e.key === "Home") {
-        setI(0);
+        goTo(0);
       } else if (e.key === "End") {
-        setI(slides.length - 1);
+        goTo(slides.length - 1);
       } else if (e.key === "Escape") {
         if (help) {
           setHelp(false);
@@ -143,7 +229,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
           document.exitFullscreen?.();
           return;
         }
-        window.location.href = `/${locale}`;
+        window.location.href = `/${lang}`;
       } else if (e.key === "f" || e.key === "F") {
         toggleFs();
       } else if (e.key === "t" || e.key === "T") {
@@ -151,6 +237,8 @@ export function PitchDeck({ locale }: { locale: Locale }) {
       } else if (e.key === "r" || e.key === "R") {
         setElapsed(0);
         setRunning(false);
+      } else if (e.key === "l" || e.key === "L") {
+        setLang((p) => (p === "en" ? "zh" : "en"));
       } else if (e.key === "?" || (e.shiftKey && e.key === "/")) {
         e.preventDefault();
         setHelp((p) => !p);
@@ -160,12 +248,12 @@ export function PitchDeck({ locale }: { locale: Locale }) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, prev, slides.length, locale, help]);
+  }, [next, prev, goTo, slides.length, lang, help]);
 
   useEffect(() => {
     if (!running) return;
-    const t = setInterval(() => setElapsed((p) => p + 1), 1000);
-    return () => clearInterval(t);
+    const id = setInterval(() => setElapsed((p) => p + 1), 1000);
+    return () => clearInterval(id);
   }, [running]);
 
   useEffect(() => {
@@ -182,7 +270,6 @@ export function PitchDeck({ locale }: { locale: Locale }) {
   }
 
   const slide = slides[i];
-  const dark = slide.dark ?? false;
 
   if (printMode) {
     return (
@@ -190,28 +277,18 @@ export function PitchDeck({ locale }: { locale: Locale }) {
         {slides.map((s, idx) => (
           <section
             key={s.id}
-            className={cn(
-              "pitch-print-slide px-10 py-16 min-h-screen flex flex-col justify-center",
-              s.dark ? "bg-[var(--color-ink-900)] text-[var(--color-paper)]" : "bg-[var(--color-paper)]",
-            )}
-            style={{ pageBreakAfter: idx === slides.length - 1 ? "auto" : "always", breakAfter: idx === slides.length - 1 ? "auto" : "page" }}
+            className="pitch-print-slide px-10 py-16 min-h-screen flex flex-col justify-center bg-[var(--color-paper)]"
+            style={{
+              pageBreakAfter: idx === slides.length - 1 ? "auto" : "always",
+              breakAfter: idx === slides.length - 1 ? "auto" : "page",
+            }}
           >
-            <p
-              className={cn(
-                "text-[10px] uppercase tracking-normal font-semibold mb-2",
-                s.dark ? "text-[var(--color-accent)]" : "text-[var(--color-accent-deep)]",
-              )}
-            >
+            <p className="text-[10px] uppercase tracking-normal font-semibold mb-2 text-[var(--color-accent-deep)]">
               {String(idx + 1).padStart(2, "0")} {s.kicker ? `· ${s.kicker}` : ""}
             </p>
             <div className="w-full max-w-6xl mx-auto">{s.render(ctx)}</div>
             {s.notes ? (
-              <p
-                className={cn(
-                  "mt-10 text-[12px] italic max-w-3xl mx-auto",
-                  s.dark ? "text-[var(--color-ink-300)]" : "text-[var(--color-ink-500)]",
-                )}
-              >
+              <p className="mt-10 text-[12px] italic max-w-3xl mx-auto text-[var(--color-ink-500)]">
                 {t("Notes: ", "备注：")}
                 {isZh ? s.notes.zh : s.notes.en}
               </p>
@@ -223,27 +300,15 @@ export function PitchDeck({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div
-      className={cn(
-        "presenter-deck fixed inset-0 z-50 flex flex-col transition-colors duration-300",
-        dark
-          ? "bg-[var(--color-ink-900)] text-[var(--color-paper)]"
-          : "bg-[var(--color-paper)] text-[var(--color-ink-900)]",
-      )}
-    >
-      <header className="absolute top-0 inset-x-0 z-10 flex items-center justify-between px-6 py-4">
+    <div className="presenter-deck fixed inset-0 z-50 flex flex-col bg-[var(--color-paper)] text-[var(--color-ink-900)] transition-colors duration-300">
+      <header className="absolute top-0 inset-x-0 z-10 flex items-center justify-between px-4 sm:px-6 py-4">
         <Link
-          href={`/${locale}`}
-          className={cn(
-            "inline-flex min-h-11 items-center gap-2 text-[12px] uppercase tracking-normal font-semibold transition-colors",
-            dark
-              ? "text-[var(--color-ink-500)] hover:text-[var(--color-paper)]"
-              : "text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)]",
-          )}
+          href={`/${lang}`}
+          className="inline-flex min-h-11 items-center gap-2 text-[12px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)] transition-colors"
         >
-          <X className="h-4 w-4" /> {t("Exit (Esc)", "退出 (Esc)")}
+          <X className="h-4 w-4" /> <span className="hidden sm:inline">{t("Exit (Esc)", "退出 (Esc)")}</span>
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setRunning((p) => !p)}
@@ -254,12 +319,10 @@ export function PitchDeck({ locale }: { locale: Locale }) {
             aria-label={t("Toggle timer (T) · double-click reset", "切换计时（T）· 双击重置")}
             title={t("T: toggle · R: reset", "T: 切换 · R: 重置")}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 h-9 text-[12px] tabular-nums font-semibold transition-colors",
+              "hidden sm:inline-flex items-center gap-1.5 rounded-full px-2.5 h-9 text-[12px] tabular-nums font-semibold transition-colors",
               running
                 ? "bg-[var(--color-accent)] text-[var(--color-accent-ink)]"
-                : dark
-                  ? "bg-white/10 text-[var(--color-paper)] hover:bg-white/20"
-                  : "bg-[var(--color-ink-50)] text-[var(--color-ink-700)] hover:bg-[var(--color-ink-100)]",
+                : "bg-[var(--color-ink-50)] text-[var(--color-ink-700)] hover:bg-[var(--color-ink-100)]",
             )}
           >
             {elapsed === 0 && !running ? <Timer className="h-3.5 w-3.5" /> : null}
@@ -275,21 +338,55 @@ export function PitchDeck({ locale }: { locale: Locale }) {
               />
             ) : null}
           </button>
-          <p className={cn("text-[12px] tabular-nums", dark ? "text-[var(--color-ink-300)]" : "text-[var(--color-ink-500)]")}>
+
+          <div
+            role="group"
+            aria-label={t("Language", "语言")}
+            className="inline-flex items-center rounded-full border border-[var(--color-ink-100)] p-0.5"
+          >
+            {(["en", "zh"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                aria-pressed={lang === code}
+                aria-label={code === "en" ? "English" : "中文"}
+                className={cn(
+                  "grid h-8 min-w-9 place-items-center rounded-full px-2 text-[12px] font-semibold transition-colors",
+                  lang === code
+                    ? "bg-[var(--color-accent)] text-[var(--color-accent-ink)]"
+                    : "text-[var(--color-ink-500)] hover:text-[var(--color-ink-900)]",
+                )}
+              >
+                {code === "en" ? "EN" : "中"}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeMode === "dark" ? t("Light mode", "浅色模式") : t("Dark mode", "深色模式")}
+            title={themeMode === "dark" ? t("Light mode", "浅色模式") : t("Dark mode", "深色模式")}
+            className="grid h-9 w-9 place-items-center rounded-full text-[var(--color-ink-500)] hover:bg-[var(--color-ink-50)] hover:text-[var(--color-ink-900)] transition-colors"
+          >
+            {themeMode === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <p className="text-[12px] tabular-nums text-[var(--color-ink-500)]">
             {String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </p>
+
           <button
             type="button"
             onClick={copyShareLink}
             aria-label={t("Copy share link (C)", "复制分享链接 (C)")}
             title={t("Copy share link", "复制分享链接")}
             className={cn(
-              "grid h-9 w-9 place-items-center rounded-full transition-colors",
+              "hidden sm:grid h-9 w-9 place-items-center rounded-full transition-colors",
               copied
                 ? "bg-[var(--color-accent)] text-[var(--color-accent-ink)]"
-                : dark
-                  ? "text-[var(--color-ink-300)] hover:bg-white/10"
-                  : "text-[var(--color-ink-500)] hover:bg-[var(--color-ink-50)]",
+                : "text-[var(--color-ink-500)] hover:bg-[var(--color-ink-50)]",
             )}
           >
             {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
@@ -299,12 +396,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
             onClick={() => setHelp((p) => !p)}
             aria-label={t("Keyboard shortcuts (?)", "键盘快捷键 (?)")}
             title={t("Shortcuts", "快捷键")}
-            className={cn(
-              "grid h-9 w-9 place-items-center rounded-full transition-colors",
-              dark
-                ? "text-[var(--color-ink-300)] hover:bg-white/10"
-                : "text-[var(--color-ink-500)] hover:bg-[var(--color-ink-50)]",
-            )}
+            className="hidden sm:grid h-9 w-9 place-items-center rounded-full text-[var(--color-ink-500)] hover:bg-[var(--color-ink-50)] transition-colors"
           >
             <HelpCircle className="h-4 w-4" />
           </button>
@@ -312,12 +404,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
             type="button"
             onClick={toggleFs}
             aria-label={fs ? t("Exit fullscreen", "退出全屏") : t("Fullscreen", "全屏")}
-            className={cn(
-              "grid h-9 w-9 place-items-center rounded-full transition-colors",
-              dark
-                ? "text-[var(--color-ink-300)] hover:bg-white/10"
-                : "text-[var(--color-ink-500)] hover:bg-[var(--color-ink-50)]",
-            )}
+            className="grid h-9 w-9 place-items-center rounded-full text-[var(--color-ink-500)] hover:bg-[var(--color-ink-50)] transition-colors"
           >
             {fs ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </button>
@@ -355,6 +442,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
                 ["→ / Space / PageDown", t("Next slide", "下一页")],
                 ["← / PageUp", t("Previous slide", "上一页")],
                 ["Home / End", t("Jump to first / last", "跳到首页 / 末页")],
+                ["L", t("Switch language", "切换语言")],
                 ["F", t("Toggle fullscreen", "切换全屏")],
                 ["T", t("Start / pause timer", "启动 / 暂停计时")],
                 ["R", t("Reset timer", "重置计时")],
@@ -379,6 +467,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
       ) : null}
 
       <main
+        id="main"
         className="flex-1 grid place-items-center overflow-y-auto px-4 sm:px-6 md:px-16 py-20 touch-pan-y"
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -397,22 +486,19 @@ export function PitchDeck({ locale }: { locale: Locale }) {
           else prev();
         }}
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" custom={dir}>
           <motion.div
             key={slide.id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
+            custom={dir}
+            variants={reduce ? fadeVariants : slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: reduce ? 0.2 : 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-6xl"
           >
             {slide.kicker ? (
-              <p
-                className={cn(
-                  "text-[11px] uppercase tracking-normal font-semibold mb-6",
-                  dark ? "text-[var(--color-accent)]" : "text-[var(--color-accent-deep)]",
-                )}
-              >
+              <p className="text-[11px] uppercase tracking-normal font-semibold mb-6 text-[var(--color-accent-deep)]">
                 {slide.kicker}
               </p>
             ) : null}
@@ -424,23 +510,13 @@ export function PitchDeck({ locale }: { locale: Locale }) {
       {showNotes && slide.notes ? (
         <aside
           aria-label={t("Speaker notes", "演讲备注")}
-          className={cn(
-            "absolute right-4 bottom-20 z-20 max-w-sm rounded-lg shadow-lg border p-4",
-            dark
-              ? "bg-[var(--color-ink-800)] border-white/10 text-[var(--color-paper)]"
-              : "bg-[var(--color-paper)] border-[var(--color-ink-100)] text-[var(--color-ink-900)]",
-          )}
+          className="absolute right-4 bottom-20 z-20 max-w-sm rounded-lg shadow-lg border p-4 bg-[var(--color-paper)] border-[var(--color-ink-100)] text-[var(--color-ink-900)]"
         >
-          <p
-            className={cn(
-              "text-[10px] uppercase tracking-normal font-semibold mb-2 inline-flex items-center gap-1.5",
-              dark ? "text-[var(--color-accent)]" : "text-[var(--color-accent-deep)]",
-            )}
-          >
+          <p className="text-[10px] uppercase tracking-normal font-semibold mb-2 inline-flex items-center gap-1.5 text-[var(--color-accent-deep)]">
             <StickyNote className="h-3 w-3" />
             {t("Speaker notes", "演讲备注")}
           </p>
-          <p className={cn("text-[13px] leading-relaxed", dark ? "text-[var(--color-paper)]/85" : "text-[var(--color-ink-700)]")}>
+          <p className="text-[13px] leading-relaxed text-[var(--color-ink-700)]">
             {isZh ? slide.notes.zh : slide.notes.en}
           </p>
         </aside>
@@ -452,8 +528,9 @@ export function PitchDeck({ locale }: { locale: Locale }) {
             <button
               key={s.id}
               type="button"
-              onClick={() => setI(idx)}
+              onClick={() => goTo(idx)}
               aria-label={t(`Slide ${idx + 1}`, `第 ${idx + 1} 页`)}
+              aria-current={idx === i ? "true" : undefined}
               className="inline-flex h-11 w-7 items-center justify-center rounded-full transition-colors"
             >
               <span
@@ -461,9 +538,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
                   "h-1.5 rounded-full transition-all",
                   idx === i
                     ? "w-8 bg-[var(--color-accent)]"
-                    : dark
-                      ? "w-1.5 bg-white/20"
-                      : "w-1.5 bg-[var(--color-ink-200)]",
+                    : "w-1.5 bg-[var(--color-ink-200)]",
                 )}
               />
             </button>
@@ -475,12 +550,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
             onClick={prev}
             aria-label={t("Previous", "上一页")}
             disabled={i === 0}
-            className={cn(
-              "grid h-11 w-11 place-items-center rounded-full border disabled:opacity-40 transition-colors",
-              dark
-                ? "border-white/20 text-[var(--color-paper)] hover:border-white"
-                : "border-[var(--color-ink-200)] text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)]",
-            )}
+            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--color-ink-200)] text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)] disabled:opacity-40 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -509,34 +579,33 @@ const SLIDES: Slide[] = [
   // 01 · Cover
   {
     id: "cover",
-    dark: true,
     notes: {
       en: "Open with the prospect's name. State why you are here in one sentence. Then move on, don't read the slide. Set a 30-minute frame for the conversation.",
       zh: "用客户名字开场。一句话说明目的。不要照念标题。把对话框定在 30 分钟内。",
     },
     render: ({ t, prospect }) => (
       <div className="text-center">
-        <p className="text-[12px] uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
+        <p className="text-[12px] uppercase tracking-[0.2em] font-semibold text-[var(--color-accent-deep)]">
           {t(
             "MIMO · Premium Kickstarter Launch Partner · Hong Kong",
             "MIMO · 高质感 Kickstarter 上线制作 · 香港",
           )}
         </p>
         {prospect.contact || prospect.company ? (
-          <p className="mt-10 text-lg md:text-2xl text-[var(--color-ink-300)]">
+          <p className="mt-10 text-lg md:text-2xl text-[var(--color-ink-500)]">
             {t("Prepared for", "为")}{" "}
-            <span className="text-[var(--color-paper)] font-semibold">
+            <span className="text-[var(--color-ink-900)] font-semibold">
               {prospect.contact || prospect.company}
               {prospect.contact && prospect.company ? ` · ${prospect.company}` : ""}
             </span>
           </p>
         ) : null}
-        <h1 className="mt-8 font-display text-[44px] sm:text-[60px] md:text-[88px] lg:text-[112px] font-semibold leading-[1.02] tracking-normal text-[var(--color-paper)]">
+        <h1 className="mt-8 font-display text-[44px] sm:text-[60px] md:text-[88px] lg:text-[112px] font-semibold leading-[1.02] tracking-normal text-[var(--color-ink-900)]">
           {prospect.product ? (
             <>
               {t("How we take", "我们如何把")}
               <br />
-              <span className="text-[var(--color-accent)]">{prospect.product}</span>
+              <span className="text-[var(--color-accent-deep)]">{prospect.product}</span>
               <br />
               {t("to Kickstarter.", "带上 Kickstarter。")}
             </>
@@ -546,11 +615,11 @@ const SLIDES: Slide[] = [
               <br />
               {t("Kickstarter", "Kickstarter")}
               <br />
-              <span className="text-[var(--color-accent)]">{t("launches.", "上线制作。")}</span>
+              <span className="text-[var(--color-accent-deep)]">{t("launches.", "上线制作。")}</span>
             </>
           )}
         </h1>
-        <p className="mt-10 text-base md:text-xl text-[var(--color-ink-300)] max-w-2xl mx-auto">
+        <p className="mt-10 text-base md:text-xl text-[var(--color-ink-500)] max-w-2xl mx-auto">
           {t(
             "Strategy, video, page assets, ads, and bilingual copy, all under one team.",
             "策略、视频、页面素材、广告与双语文案，一支团队完成。",
@@ -563,7 +632,6 @@ const SLIDES: Slide[] = [
   // 02 · The stake
   {
     id: "stake",
-    kicker: undefined,
     notes: {
       en: "Hammer the 48-hour window. Most failed campaigns fail in day one. Premium video correlates with 3× pledges across our category. Don't oversell. Ask if they've seen this play out themselves.",
       zh: "强调 48 小时窗口。大多数失败的项目败在第一天。优质视频和 3 倍支持高度相关。不要夸大，反问对方是否亲眼见过这种情况。",
@@ -613,7 +681,6 @@ const SLIDES: Slide[] = [
   // 03 · Four pillars
   {
     id: "pillars",
-    kicker: undefined,
     notes: {
       en: "Quick map. Don't drill in yet, you have a slide per pillar. 30 seconds total. If they ask about one specifically, jump to its slide via the dots.",
       zh: "快速概览。不要展开，每个模块有独立页面。30 秒讲完。客户问起就用下方圆点跳到对应页。",
@@ -665,7 +732,6 @@ const SLIDES: Slide[] = [
   // 04 · System
   {
     id: "system",
-    kicker: undefined,
     notes: {
       en: "Walk through 1→6. Emphasize: positioning before shooting. Reuse footage across channels, don't re-shoot. End with the 2-4 week timeline so they know pace.",
       zh: "从 1 走到 6。强调：先定位，再拍摄。一次拍摄复用于多渠道，不补拍。结尾点出 2-4 周节奏。",
@@ -707,7 +773,6 @@ const SLIDES: Slide[] = [
   // 05 · Design
   {
     id: "design",
-    dark: true,
     notes: {
       en: "Lead with: architecture beats pixels. Show that every block earns its place. If they push back on cost, this is where you show the system saves time downstream.",
       zh: "核心：架构胜于像素。每个模块都为决策服务。客户对成本有顾虑时，用这页说明系统会节省后续时间。",
@@ -715,13 +780,13 @@ const SLIDES: Slide[] = [
     render: ({ t }) => (
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
         <div className="lg:col-span-2">
-          <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)] mb-6">
+          <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] mb-6">
             {t("01 · Design", "01 · 设计")}
           </p>
-          <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-normal leading-[1.05] text-[var(--color-paper)]">
+          <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-normal leading-[1.05]">
             {t("Page architecture before pixels.", "先有页面架构，再做视觉。")}
           </h2>
-          <p className="mt-6 text-base md:text-lg text-[var(--color-ink-300)] leading-relaxed">
+          <p className="mt-6 text-base md:text-lg text-[var(--color-ink-500)] leading-relaxed">
             {t(
               "We map the page sections, the order of proof, and the visual hierarchy before any design happens. Every block earns its place against a backer decision.",
               "在出视觉前，先规划页面结构、证明顺序和视觉层级。每个模块都需要对支持者决策负责。",
@@ -734,8 +799,8 @@ const SLIDES: Slide[] = [
               t("Photo selects mapped to each section", "图片选择按模块映射"),
               t("Reward visual cards + comparison tables", "回报视觉卡 + 对比表格"),
             ].map((l) => (
-              <li key={l} className="flex items-start gap-2.5 text-[14px] text-[var(--color-paper)]/85">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
+              <li key={l} className="flex items-start gap-2.5 text-[14px] text-[var(--color-ink-700)]">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-deep)]" />
                 <span>{l}</span>
               </li>
             ))}
@@ -743,7 +808,7 @@ const SLIDES: Slide[] = [
         </div>
         <div className="lg:col-span-3 grid grid-cols-2 gap-3">
           {["/gator/image10.png", "/gator/image11.png", "/gator/image22.png", "/gator/image25.png"].map((src) => (
-            <div key={src} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-white/5 border border-white/10">
+            <div key={src} className="relative aspect-[4/3] rounded-lg overflow-hidden bg-[var(--color-paper-soft)] border border-[var(--color-ink-100)]">
               <Image src={src} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
             </div>
           ))}
@@ -774,14 +839,14 @@ const SLIDES: Slide[] = [
           )}
         </p>
         <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4">
-          <div className="md:col-span-7 relative aspect-video rounded-lg overflow-hidden bg-[var(--color-ink-900)]">
+          <div className="md:col-span-7 relative aspect-video rounded-lg overflow-hidden bg-black">
             <Image src="/gator/image9.png" alt="" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover opacity-60" />
             <div className="absolute inset-0 grid place-items-center">
               <span className="grid h-20 w-20 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
                 <Play className="h-8 w-8 ml-1" />
               </span>
             </div>
-            <p className="absolute bottom-4 left-4 text-[12px] uppercase tracking-normal font-semibold text-[var(--color-paper)]">
+            <p className="absolute bottom-4 left-4 text-[12px] uppercase tracking-normal font-semibold text-white">
               {t("Campaign film · 90-120s", "主视频 · 90-120 秒")}
             </p>
           </div>
@@ -862,31 +927,30 @@ const SLIDES: Slide[] = [
   // 08 · Ads & Rollout
   {
     id: "ads",
-    dark: true,
     notes: {
       en: "Pre-launch list is the unlock. T-21 is when most teams panic; we start then. Ad spend is approved separately. Make that clear so price isn't ambiguous.",
       zh: "预热名单是关键。T-21 时大多数团队开始慌，我们在那个时间点就启动。广告预算另行确认，让价格清楚。",
     },
     render: ({ t }) => (
       <div>
-        <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)] mb-6">
+        <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] mb-6">
           {t("04 · Ads & Rollout", "04 · 广告与上线")}
         </p>
-        <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-normal leading-[1.05] text-[var(--color-paper)]">
+        <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-normal leading-[1.05]">
           {t("Hooks tested before launch day.", "上线前先测钩子。")}
         </h2>
-        <p className="mt-5 text-base md:text-lg text-[var(--color-ink-300)] max-w-3xl">
+        <p className="mt-5 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl">
           {t(
             "We build a hook × audience matrix, ship pre-launch ads to gather a list, and warm Kickstarter's algorithm with day-one volume.",
             "建立钩子 × 受众矩阵，预热广告积累名单，上线日用早期支持唤醒 Kickstarter 算法。",
           )}
         </p>
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6">
-            <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)]">
+          <div className="rounded-lg border border-[var(--color-ink-100)] bg-[var(--color-paper-soft)] p-6">
+            <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
               {t("Hook matrix", "钩子矩阵")}
             </p>
-            <ul className="mt-4 space-y-2 text-[14px] text-[var(--color-paper)]/85">
+            <ul className="mt-4 space-y-2 text-[14px] text-[var(--color-ink-700)]">
               {[
                 t("Problem-first hook", "问题切入"),
                 t("Demo-first hook", "演示切入"),
@@ -900,11 +964,11 @@ const SLIDES: Slide[] = [
               ))}
             </ul>
           </div>
-          <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6">
-            <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)]">
+          <div className="rounded-lg border border-[var(--color-ink-100)] bg-[var(--color-paper-soft)] p-6">
+            <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
               {t("Audiences", "受众")}
             </p>
-            <ul className="mt-4 space-y-2 text-[14px] text-[var(--color-paper)]/85">
+            <ul className="mt-4 space-y-2 text-[14px] text-[var(--color-ink-700)]">
               {[
                 t("Kickstarter backer lookalikes", "Kickstarter 支持者相似人群"),
                 t("Category enthusiasts", "品类爱好者"),
@@ -918,11 +982,11 @@ const SLIDES: Slide[] = [
               ))}
             </ul>
           </div>
-          <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6">
-            <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)]">
+          <div className="rounded-lg border border-[var(--color-ink-100)] bg-[var(--color-paper-soft)] p-6">
+            <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
               {t("Calendar", "日历")}
             </p>
-            <ul className="mt-4 space-y-2 text-[14px] text-[var(--color-paper)]/85">
+            <ul className="mt-4 space-y-2 text-[14px] text-[var(--color-ink-700)]">
               {[
                 t("T-21 · Teasers + list build", "T-21 · 预告 + 收集名单"),
                 t("T-7 · Founder posts + AMA", "T-7 · 创始人内容 + AMA"),
@@ -996,7 +1060,6 @@ const SLIDES: Slide[] = [
   // 10 · Work
   {
     id: "work",
-    dark: true,
     notes: {
       en: "Pick 2 that match the prospect's category. Click through if they ask. Don't read every name. Private references on request after fit confirmed.",
       zh: "挑 2 个和客户品类相近的展开讲。客户问就点进去。不用读所有名字。私密参考在确认匹配后再分享。",
@@ -1005,13 +1068,13 @@ const SLIDES: Slide[] = [
       const picks = CAMPAIGNS.slice(0, 6);
       return (
         <div>
-          <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)] mb-6">
+          <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] mb-6">
             {t("Selected work", "公开作品")}
           </p>
-          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-normal leading-[1.05] text-[var(--color-paper)]">
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-normal leading-[1.05]">
             {t("Public references.", "公开参考。")}
           </h2>
-          <p className="mt-5 text-base md:text-lg text-[var(--color-ink-300)] max-w-3xl">
+          <p className="mt-5 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl">
             {t(
               "A sample of public product launches in the categories MIMO works in. Private references shared on fit.",
               "MIMO 工作过的公开产品上线示例。私密参考在确认匹配后分享。",
@@ -1024,17 +1087,17 @@ const SLIDES: Slide[] = [
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-lg overflow-hidden bg-white/[0.04] border border-white/10 hover:border-[var(--color-accent)] transition-colors"
+                className="group rounded-lg overflow-hidden bg-[var(--color-paper-soft)] border border-[var(--color-ink-100)] hover:border-[var(--color-accent)] transition-colors"
               >
                 <div className="relative aspect-[16/10]">
                   <Image src={c.image} alt={c.name} fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover" />
                 </div>
                 <div className="p-4">
-                  <p className="text-[10px] uppercase tracking-normal font-semibold text-[var(--color-accent)]">
+                  <p className="text-[10px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
                     {c.category}
                   </p>
-                  <p className="mt-1 font-display text-lg font-semibold text-[var(--color-paper)]">{c.name}</p>
-                  <p className="mt-1 text-[12px] text-[var(--color-ink-300)] line-clamp-2">{c.tagline}</p>
+                  <p className="mt-1 font-display text-lg font-semibold">{c.name}</p>
+                  <p className="mt-1 text-[12px] text-[var(--color-ink-500)] line-clamp-2">{c.tagline}</p>
                 </div>
               </a>
             ))}
@@ -1120,58 +1183,57 @@ const SLIDES: Slide[] = [
   // 12 · Next step
   {
     id: "next",
-    dark: true,
     notes: {
       en: "Ask: 'What's the timeline you have in mind?' Set a follow-up date before leaving the call. Send the deck link + brief template within 1 hour.",
       zh: "提问：'你心里大概什么时间线？' 在结束前定下次跟进时间。1 小时内发出演示链接与简述模板。",
     },
     render: ({ t, locale, prospect }) => (
       <div className="text-center max-w-4xl mx-auto">
-        <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
+        <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[var(--color-accent-deep)]">
           {t("Next step", "下一步")}
         </p>
-        <h2 className="mt-8 font-display text-5xl md:text-7xl lg:text-8xl font-semibold tracking-normal leading-[1.02] text-[var(--color-paper)]">
+        <h2 className="mt-8 font-display text-5xl md:text-7xl lg:text-8xl font-semibold tracking-normal leading-[1.02]">
           {prospect.product ? (
             <>
               {t("Let's plan", "一起规划")}
               <br />
-              <span className="text-[var(--color-accent)]">{prospect.product}.</span>
+              <span className="text-[var(--color-accent-deep)]">{prospect.product}.</span>
             </>
           ) : (
             <>
               {t("Send the", "把项目")}
               <br />
-              <span className="text-[var(--color-accent)]">{t("brief.", "简述发来。")}</span>
+              <span className="text-[var(--color-accent-deep)]">{t("brief.", "简述发来。")}</span>
             </>
           )}
         </h2>
-        <p className="mt-8 text-lg text-[var(--color-ink-300)]">
+        <p className="mt-8 text-lg text-[var(--color-ink-500)]">
           {t("Reply within one business day · Hong Kong UTC+8.", "1 个工作日内回复 · 香港 UTC+8。")}
         </p>
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
           <a
             href="mailto:hi@mimofb.com"
-            className="rounded-lg bg-white/[0.06] border border-white/10 hover:bg-white/[0.1] transition-colors p-5 flex items-center gap-4"
+            className="rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-ink-100)] hover:border-[var(--color-accent)] transition-colors p-5 flex items-center gap-4"
           >
             <span className="grid h-12 w-12 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
               <Mail className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)]">
+              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
                 {t("Email", "邮箱")}
               </p>
-              <p className="font-display text-lg font-semibold text-[var(--color-paper)] truncate">hi@mimofb.com</p>
+              <p className="font-display text-lg font-semibold truncate">hi@mimofb.com</p>
             </div>
           </a>
-          <div className="rounded-lg bg-white/[0.06] border border-white/10 p-5 flex items-center gap-4">
+          <div className="rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-ink-100)] p-5 flex items-center gap-4">
             <span className="grid h-12 w-12 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
               <MessageCircle className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent)]">
+              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
                 {t("WeChat", "微信")}
               </p>
-              <p className="font-display text-lg font-semibold text-[var(--color-paper)]">alligator003</p>
+              <p className="font-display text-lg font-semibold">alligator003</p>
             </div>
           </div>
           <Link
