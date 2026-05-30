@@ -2,7 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/lib/i18n/config";
 
 export const config = {
-  matcher: ["/((?!_next|api|og|sitemap.xml|robots.txt|favicon.ico|.*\\..*).*)"],
+  matcher: [
+    "/((?!_next|api|og|apple-icon|icon|manifest.webmanifest|sitemap.xml|robots.txt|favicon.ico|.*\\..*).*)",
+  ],
 };
 
 const PUBLIC_FILE = /\.(.*)$/;
@@ -14,6 +16,9 @@ export function proxy(req: NextRequest) {
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/og") ||
+    pathname.startsWith("/apple-icon") ||
+    pathname.startsWith("/icon") ||
+    pathname === "/manifest.webmanifest" ||
     pathname === "/sitemap.xml" ||
     pathname === "/robots.txt" ||
     pathname.startsWith("/favicon") ||
