@@ -214,6 +214,46 @@ export function campaignDetail(name: string): CampaignDetail | undefined {
   return CAMPAIGN_DETAILS[name];
 }
 
+// Category-level launch guidance — what tends to matter most when building
+// Kickstarter content for each product type. Kept general (no project-specific
+// claims) so each detail page reads a little differently without inventing
+// facts about an individual campaign.
+const CATEGORY_ANGLE: Record<Category, { en: string; zh: string }> = {
+  Tech: {
+    en: "Tech backers want the spec story made tangible. We lead with the one job it does better than anything on their desk, then prove it in motion.",
+    zh: "科技类支持者想看到参数变成可感知的体验。我们先讲清它比桌上任何设备都做得更好的那一件事，再用动态画面证明。",
+  },
+  Home: {
+    en: "Home products win on the before-and-after. We show the daily friction it removes and let the room, not the feature list, carry the pitch.",
+    zh: "家居产品靠前后对比取胜。我们呈现它消除的日常麻烦，让真实场景而非功能清单来打动人。",
+  },
+  EDC: {
+    en: "Everyday-carry backers buy into materials, weight, and feel. We shoot it in the hand and in real use so the craft reads in seconds.",
+    zh: "EDC 类支持者看重材质、重量与手感。我们拍摄上手与真实使用画面，让做工在几秒内被看懂。",
+  },
+  Wearable: {
+    en: "Wearables live on the body and the data. We balance lifestyle shots with clear UI and metrics so backers trust both the look and the readout.",
+    zh: "穿戴设备既贴身又靠数据。我们让生活方式镜头与清晰的界面、指标并重，让支持者既信任外观也信任读数。",
+  },
+  Photo: {
+    en: "Imaging products are judged by their output. We let sample footage and side-by-sides do the talking, with specs as proof rather than the headline.",
+    zh: "影像产品由成像质量来评判。我们用样片与对比画面说话，参数只作佐证，而非主角。",
+  },
+  Audio: {
+    en: "Audio is hard to show, so we build the experience visually — the setup, the room, the moment — and pair it with crisp spec callouts.",
+    zh: "声音难以直接展示，因此我们用画面构建体验：布置、空间、瞬间，再配上简洁的参数标注。",
+  },
+  Mobility: {
+    en: "Mobility products earn trust through real-world range, speed, and safety. We film them moving in context and keep the numbers honest.",
+    zh: "出行类产品靠真实的续航、速度与安全建立信任。我们在真实场景中拍摄其运动状态，并如实呈现数据。",
+  },
+};
+
+export function categoryAngle(category: Category, locale: Locale): string {
+  const angle = CATEGORY_ANGLE[category];
+  return locale === "zh" ? angle.zh : angle.en;
+}
+
 export type RankedCampaign = { campaign: Campaign; detail: CampaignDetail };
 
 // Campaigns ordered by USD raised (highest first) — for "biggest results"
@@ -312,7 +352,13 @@ export function formatBackers(n: number): string {
   return n.toLocaleString("en-US");
 }
 
+// Percent funded. Below 1000% reads as a normal percentage ("765%"); at or
+// above 1000% the number is absurd as a percentage, so we render it as a
+// funding multiple instead ("18×", "1,129×"). Used by detail cards and pitch.
 export function formatPct(n: number): string {
+  if (n >= 1000) {
+    return `${Math.round(n / 100).toLocaleString("en-US")}×`;
+  }
   return `${n.toLocaleString("en-US")}%`;
 }
 

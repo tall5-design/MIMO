@@ -4,28 +4,49 @@ import { forwardRef, type InputHTMLAttributes, type TextareaHTMLAttributes, type
 const fieldBase =
   "block w-full rounded-lg bg-[var(--color-paper)] border border-[var(--color-ink-200)] px-4 py-3 text-[15px] text-[var(--color-ink-900)] placeholder:text-[var(--color-ink-300)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[color-mix(in_oklab,var(--color-accent)_24%,transparent)] disabled:opacity-50";
 
-export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, ...rest }, ref) => (
-    <input ref={ref} className={cn(fieldBase, "h-12", className)} {...rest} />
-  ),
-);
+// Visual + focus-ring treatment applied when a field is in an invalid state.
+// Toggled via the `error` prop (which also drives aria-invalid for a11y).
+const fieldError =
+  "border-[var(--color-danger,#dc2626)] focus:border-[var(--color-danger,#dc2626)] focus:ring-[color-mix(in_oklab,var(--color-danger,#dc2626)_22%,transparent)]";
+
+export const Input = forwardRef<
+  HTMLInputElement,
+  InputHTMLAttributes<HTMLInputElement> & { error?: boolean }
+>(({ className, error, "aria-invalid": ariaInvalid, ...rest }, ref) => (
+  <input
+    ref={ref}
+    aria-invalid={ariaInvalid ?? (error ? true : undefined)}
+    className={cn(fieldBase, "h-12", error && fieldError, className)}
+    {...rest}
+  />
+));
 Input.displayName = "Input";
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
-  ({ className, ...rest }, ref) => (
-    <textarea ref={ref} className={cn(fieldBase, "min-h-[140px] resize-y", className)} {...rest} />
-  ),
-);
+export const Textarea = forwardRef<
+  HTMLTextAreaElement,
+  TextareaHTMLAttributes<HTMLTextAreaElement> & { error?: boolean }
+>(({ className, error, "aria-invalid": ariaInvalid, ...rest }, ref) => (
+  <textarea
+    ref={ref}
+    aria-invalid={ariaInvalid ?? (error ? true : undefined)}
+    className={cn(fieldBase, "min-h-[140px] resize-y", error && fieldError, className)}
+    {...rest}
+  />
+));
 Textarea.displayName = "Textarea";
 
-export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
-  ({ className, children, ...rest }, ref) => (
+export const Select = forwardRef<
+  HTMLSelectElement,
+  SelectHTMLAttributes<HTMLSelectElement> & { error?: boolean }
+>(({ className, children, error, "aria-invalid": ariaInvalid, ...rest }, ref) => (
     <div className="relative">
       <select
         ref={ref}
+        aria-invalid={ariaInvalid ?? (error ? true : undefined)}
         className={cn(
           fieldBase,
           "h-12 appearance-none pr-10 bg-[var(--color-paper)]",
+          error && fieldError,
           className,
         )}
         {...rest}

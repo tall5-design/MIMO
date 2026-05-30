@@ -15,6 +15,8 @@ export function ExitIntent({ locale }: { locale: Locale }) {
   const [show, setShow] = useState(false);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
@@ -32,21 +34,35 @@ export function ExitIntent({ locale }: { locale: Locale }) {
     if (dismissed) return;
 
     let triggered = false;
-    function onLeave(e: MouseEvent) {
+    function trigger() {
       if (triggered) return;
-      if (e.clientY <= 6 && e.relatedTarget == null) {
-        triggered = true;
-        setShow(true);
-      }
+      triggered = true;
+      setShow(true);
+    }
+    // Desktop: exit-intent via cursor leaving the top of the viewport.
+    function onLeave(e: MouseEvent) {
+      if (e.clientY <= 6 && e.relatedTarget == null) trigger();
+    }
+    // Touch devices have no mouseout: fall back to a deep-scroll signal
+    // (read most of the page, then start scrolling back up).
+    let lastY = window.scrollY;
+    function onScroll() {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const depth = max > 0 ? y / max : 0;
+      if (depth >= 0.65 && y < lastY - 24) trigger();
+      lastY = y;
     }
     // Fire after 18s minimum to avoid immediate trigger
     const t = setTimeout(() => {
       document.addEventListener("mouseout", onLeave);
+      window.addEventListener("scroll", onScroll, { passive: true });
     }, 18_000);
 
     return () => {
       clearTimeout(t);
       document.removeEventListener("mouseout", onLeave);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [dismissed]);
 
@@ -62,22 +78,30 @@ export function ExitIntent({ locale }: { locale: Locale }) {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email) return;
+    if (!email || submitting) return;
+    setError(false);
+    setSubmitting(true);
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: "Exit-intent lead",
           email,
-          message: "Requested content brief checklist",
+          message:
+            locale === "zh"
+              ? "索取内容简报清单"
+              : "Requested content brief checklist",
         }),
       });
+      if (!res.ok) throw new Error("request failed");
+      setSent(true);
+      setTimeout(dismiss, 2200);
     } catch {
-      // noop
+      setError(true);
+    } finally {
+      setSubmitting(false);
     }
-    setSent(true);
-    setTimeout(dismiss, 2200);
   }
 
   if (dismissed) return null;
@@ -144,21 +168,41 @@ export function ExitIntent({ locale }: { locale: Locale }) {
                     <input
                       type="email"
                       required
+                      disabled={submitting}
                       placeholder={copy.placeholder}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="flex-1 h-11 rounded-full bg-[var(--color-paper)] border border-[var(--color-ink-200)] px-4 text-[14px] outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[color-mix(in_oklab,var(--color-accent)_18%,transparent)]"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (error) setError(false);
+                      }}
+                      className="flex-1 h-11 rounded-full bg-[var(--color-paper)] border border-[var(--color-ink-200)] px-4 text-[14px] outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[color-mix(in_oklab,var(--color-accent)_18%,transparent)] disabled:opacity-60"
                     />
                     <button
                       type="submit"
-                      className="h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-5 text-[14px] font-semibold hover:bg-[var(--color-ink-700)] transition-colors"
+                      disabled={submitting}
+                      className="h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-5 text-[14px] font-semibold hover:bg-[var(--color-ink-700)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      {copy.submit}
+                      {submitting
+                        ? locale === "zh"
+                          ? "提交中…"
+                          : "Sending…"
+                        : copy.submit}
                     </button>
                   </form>
-                  <p className="mt-3 text-[11px] text-[var(--color-ink-500)]">
-                    {copy.note}
-                  </p>
+                  {error ? (
+                    <p
+                      role="alert"
+                      className="mt-3 text-[12px] font-medium text-[var(--color-error,#dc2626)]"
+                    >
+                      {locale === "zh"
+                        ? "提交失败，请稍后重试或直接发邮件给我们。"
+                        : "Something went wrong. Please try again or email us directly."}
+                    </p>
+                  ) : (
+                    <p className="mt-3 text-[11px] text-[var(--color-ink-500)]">
+                      {copy.note}
+                    </p>
+                  )}
                 </>
               )}
             </div>

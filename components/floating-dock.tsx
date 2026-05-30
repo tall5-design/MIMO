@@ -27,7 +27,7 @@ export function FloatingDock({ locale }: { locale: Locale }) {
   if (!scrolled) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-3">
+    <div className="hidden lg:flex fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex-col items-end gap-3">
       <AnimatePresence>
         {open ? (
           <motion.div

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Presentation, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { Logo } from "@/components/ui/logo";
@@ -12,7 +12,7 @@ import { LocaleToggle } from "@/components/locale-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
-type NavItem = { href: string; label: string; match: string };
+type NavItem = { href: string; label: string };
 
 export function Nav({
   dict,
@@ -26,16 +26,16 @@ export function Nav({
   const [open, setOpen] = useState(false);
 
   const items: NavItem[] = [
-    { href: `/${locale}/work`, label: dict.nav.work, match: "/work" },
-    { href: `/${locale}/services`, label: dict.nav.services, match: "/services" },
-    { href: `/${locale}/process`, label: dict.nav.process, match: "/process" },
-    { href: `/${locale}/pricing`, label: dict.nav.pricing, match: "/pricing" },
-    { href: `/${locale}/about`, label: dict.nav.about, match: "/about" },
-    { href: `/${locale}/blog`, label: dict.nav.blog, match: "/blog" },
+    { href: `/${locale}/work`, label: dict.nav.work },
+    { href: `/${locale}/services`, label: dict.nav.services },
+    { href: `/${locale}/process`, label: dict.nav.process },
+    { href: `/${locale}/pricing`, label: dict.nav.pricing },
+    { href: `/${locale}/about`, label: dict.nav.about },
+    { href: `/${locale}/blog`, label: dict.nav.blog },
   ];
 
-  function isActive(match: string) {
-    return pathname.includes(match);
+  function isActive(href: string) {
+    return pathname === href || pathname.startsWith(href + "/");
   }
 
   useEffect(() => {
@@ -85,7 +85,7 @@ export function Nav({
 
         <nav className="hidden lg:flex items-center gap-1">
           {items.map((it) => {
-            const active = isActive(it.match);
+            const active = isActive(it.href);
             return (
               <Link
                 key={it.href}
@@ -115,14 +115,6 @@ export function Nav({
           <ThemeToggle />
           <LocaleToggle current={locale} />
           <Link
-            href={`/${locale}/pitch`}
-            aria-label={dict.nav.pitch}
-            className="hidden md:inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-ink-200)] px-3 py-1.5 text-[12px] font-semibold text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)] hover:text-[var(--color-ink-900)] transition-colors"
-          >
-            <Presentation className="h-3.5 w-3.5" />
-            {dict.nav.pitch}
-          </Link>
-          <Link
             href={`/${locale}/contact`}
             className={cn(
               buttonClasses("dark", "sm"),
@@ -147,7 +139,7 @@ export function Nav({
         <div className="lg:hidden border-t border-[var(--color-ink-100)] bg-[var(--color-paper)]">
           <div className="container-x py-4 flex flex-col gap-1">
             {items.map((it) => {
-              const active = isActive(it.match);
+              const active = isActive(it.href);
               return (
                 <Link
                   key={it.href}
@@ -170,17 +162,9 @@ export function Nav({
               );
             })}
             <Link
-              href={`/${locale}/pitch`}
-              onClick={() => setOpen(false)}
-              className="mt-3 inline-flex items-center justify-center gap-2 w-full rounded-full border border-[var(--color-ink-200)] px-4 min-h-12 text-[14px] font-semibold text-[var(--color-ink-700)] hover:border-[var(--color-ink-900)] hover:text-[var(--color-ink-900)] transition-colors"
-            >
-              <Presentation className="h-4 w-4" />
-              {dict.nav.pitch}
-            </Link>
-            <Link
               href={`/${locale}/contact`}
               onClick={() => setOpen(false)}
-              className={cn(buttonClasses("dark", "md"), "mt-2 w-full")}
+              className={cn(buttonClasses("dark", "md"), "mt-3 w-full")}
             >
               {dict.nav.cta}
             </Link>

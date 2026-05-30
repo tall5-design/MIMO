@@ -1,7 +1,10 @@
+"use client";
+
 import { Calendar, ShieldCheck, Users } from "lucide-react";
 import { FadeIn } from "@/components/motion";
 import type { Locale } from "@/lib/i18n/config";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
+import { openCalModal } from "@/components/cal-modal";
 
 export function CapacityStrip({ locale }: { locale: Locale }) {
   const copy = getSiteCopy(locale).capacity;
@@ -65,12 +68,13 @@ export function CapacityStrip({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <a
-              href={`/${locale}/contact#contact-form`}
+            <button
+              type="button"
+              onClick={openCalModal}
               className="md:ml-auto inline-flex items-center justify-center rounded-full bg-[var(--color-accent)] text-[var(--color-ink-900)] px-6 h-11 text-[14px] font-semibold hover:-translate-y-0.5 transition-transform"
             >
               {copy.cta}
-            </a>
+            </button>
           </div>
         </FadeIn>
       </div>

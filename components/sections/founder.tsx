@@ -12,8 +12,8 @@ export function Founder({ locale }: { locale: Locale }) {
           <FadeIn className="lg:col-span-5">
             <div className="relative aspect-square rounded-lg overflow-hidden bg-[var(--color-ink-100)]">
               {/* Placeholder portrait — replace /founder.jpg in /public when ready */}
-              <div className="absolute inset-0 grid place-items-center">
-                <svg viewBox="0 0 200 200" className="h-2/3 w-2/3 text-[var(--color-ink-300)]">
+              <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
+                <svg viewBox="0 0 200 200" className="h-2/3 w-2/3 text-[var(--color-ink-300)]" aria-hidden="true" focusable="false">
                   <circle cx="100" cy="80" r="34" fill="currentColor" />
                   <path
                     d="M30 200c0-40 31-66 70-66s70 26 70 66"

@@ -71,6 +71,19 @@ const fadeVariants = {
   exit: { opacity: 0 },
 };
 
+// Prospect query params land directly inside headlines. React escapes them as
+// text, but we still cap length and collapse whitespace so a long or hostile
+// value can't break the layout or smuggle control characters into the deck.
+function sanitizeParam(raw: string | null | undefined): string {
+  if (!raw) return "";
+  const cleaned = raw
+    // Strip control chars (incl. newlines/tabs) that could distort layout.
+    .replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return cleaned.length > 40 ? `${cleaned.slice(0, 40).trim()}…` : cleaned;
+}
+
 function applyTheme(mode: ThemeMode) {
   const root = document.documentElement;
   if (mode === "dark") root.classList.add("dark");
@@ -90,9 +103,9 @@ export function PitchDeck({ locale }: { locale: Locale }) {
   const t = useCallback((en: string, zh: string) => (isZh ? zh : en), [isZh]);
 
   const prospect = {
-    company: search?.get("for") ?? "",
-    product: search?.get("product") ?? "",
-    contact: search?.get("contact") ?? "",
+    company: sanitizeParam(search?.get("for")),
+    product: sanitizeParam(search?.get("product")),
+    contact: sanitizeParam(search?.get("contact")),
   };
   const ctx: PitchCtx = { locale: lang, isZh, t, prospect };
 
@@ -124,6 +137,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
   const [themeMode, setThemeMode] = useState<ThemeMode>("dark");
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
+  const helpRef = useRef<HTMLDivElement | null>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -216,6 +230,28 @@ export function PitchDeck({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      // While the help dialog is open, suppress every single-key deck shortcut
+      // so focus stays trapped in the dialog; only Escape (and the ? toggle)
+      // remain live to close it.
+      if (help) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setHelp(false);
+        } else if (e.key === "?" || (e.shiftKey && e.key === "/")) {
+          e.preventDefault();
+          setHelp(false);
+        }
+        return;
+      }
+      // Don't hijack keys while the user is typing in a field.
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.isContentEditable ||
+          /^(input|textarea|select)$/i.test(target.tagName))
+      ) {
+        return;
+      }
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
         e.preventDefault();
         next();
@@ -227,10 +263,6 @@ export function PitchDeck({ locale }: { locale: Locale }) {
       } else if (e.key === "End") {
         goTo(slides.length - 1);
       } else if (e.key === "Escape") {
-        if (help) {
-          setHelp(false);
-          return;
-        }
         if (document.fullscreenElement) {
           document.exitFullscreen?.();
           return;
@@ -255,6 +287,41 @@ export function PitchDeck({ locale }: { locale: Locale }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev, goTo, slides.length, lang, help]);
+
+  // Trap Tab focus inside the help dialog while it is open, and restore focus
+  // to the previously focused element once it closes.
+  useEffect(() => {
+    if (!help) return;
+    const node = helpRef.current;
+    if (!node) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const focusables = () =>
+      Array.from(
+        node.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => !el.hasAttribute("disabled"));
+    focusables()[0]?.focus();
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    node.addEventListener("keydown", onKeyDown);
+    return () => {
+      node.removeEventListener("keydown", onKeyDown);
+      previouslyFocused?.focus?.();
+    };
+  }, [help]);
 
   useEffect(() => {
     if (!running) return;
@@ -426,6 +493,7 @@ export function PitchDeck({ locale }: { locale: Locale }) {
           onClick={() => setHelp(false)}
         >
           <div
+            ref={helpRef}
             onClick={(e) => e.stopPropagation()}
             className="bg-[var(--color-paper)] text-[var(--color-ink-900)] rounded-xl shadow-2xl border border-[var(--color-ink-100)] max-w-md w-full p-7"
           >
@@ -581,6 +649,51 @@ function formatElapsed(s: number): string {
   return `${m}:${ss}`;
 }
 
+const WECHAT_ID = "alligator003";
+
+function WeChatCard({ t }: { t: (en: string, zh: string) => string }) {
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(WECHAT_ID);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // ignore
+    }
+  }
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={
+        copied
+          ? t("WeChat ID copied", "微信号已复制")
+          : t(`Copy WeChat ID ${WECHAT_ID}`, `复制微信号 ${WECHAT_ID}`)
+      }
+      title={t("Copy WeChat ID", "复制微信号")}
+      className="text-left w-full rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-ink-100)] hover:border-[var(--color-accent)] transition-colors p-5 flex items-center gap-4"
+    >
+      <span className="grid h-12 w-12 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
+        {copied ? <Check className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
+      </span>
+      <div className="min-w-0">
+        <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
+          {t("WeChat", "微信")}
+        </p>
+        <p className="font-display text-lg font-semibold">{WECHAT_ID}</p>
+      </div>
+      <span
+        className="ml-auto text-[11px] font-semibold text-[var(--color-ink-500)]"
+        aria-hidden="true"
+      >
+        {copied ? t("Copied", "已复制") : t("Tap to copy", "点击复制")}
+      </span>
+    </button>
+  );
+}
+
 const SLIDES: Slide[] = [
   // 01 · Cover
   {
@@ -680,6 +793,12 @@ const SLIDES: Slide[] = [
             {t(`For ${prospect.product}, this means one shot to set the tone.`, `对 ${prospect.product} 来说，这意味着只有一次定调机会。`)}
           </p>
         ) : null}
+        <p className="md:col-span-2 text-[12px] text-[var(--color-ink-500)] leading-relaxed">
+          {t(
+            "Figures reflect general category patterns and planning estimates, not guaranteed outcomes. Results vary by product, price, and audience.",
+            "以上数字为品类普遍规律与规划估算，并非保证结果。实际表现因产品、定价与受众而异。",
+          )}
+        </p>
       </div>
     ),
   },
@@ -880,54 +999,61 @@ const SLIDES: Slide[] = [
   {
     id: "page-copy",
     notes: {
-      en: "Show that both sides are written, not translated. If the prospect is targeting CN market, dwell here longer. Mention the bilingual review process.",
-      zh: "强调两种语言都是重写的，不是翻译。如果客户目标是中国市场，在这页多停留。提到中英文双向审校流程。",
+      en: "Show that both sides are written, not translated. This is a neutral sample layout, not a real claim. If the prospect is targeting CN market, dwell here longer. Mention the bilingual review process.",
+      zh: "强调两种语言都是重写的，不是翻译。这是中性示例排版，不是真实承诺。如果客户目标是中国市场，在这页多停留。提到中英文双向审校流程。",
     },
-    render: ({ t }) => (
-      <div>
-        <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] mb-6">
-          {t("03 · Page & Copy", "03 · 页面与文案")}
-        </p>
-        <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-normal leading-[1.05]">
-          {t("Native EN. Native 中文.", "原生英文。原生中文。")}
-        </h2>
-        <p className="mt-5 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl">
-          {t(
-            "Chinese is rewritten for rhythm and audience expectation, not translated. Both languages get the same care.",
-            "中文按节奏与受众期待重写，不做直译。两种语言用同一种标准。",
-          )}
-        </p>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="rounded-lg border border-[var(--color-ink-100)] p-6 bg-[var(--color-paper-soft)]">
-            <p className="text-[10px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">EN</p>
-            <h3 className="mt-3 font-display text-2xl font-semibold leading-tight">
-              The book scanner that captures everything in one second.
-            </h3>
-            <p className="mt-3 text-[14px] text-[var(--color-ink-500)] leading-relaxed">
-              Lay any book flat. ET MAX corrects the curve, removes shadows, and exports a clean page at 24MP.
-            </p>
-            <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--color-accent-deep)]">
-              Back the launch <ArrowRight className="h-3 w-3" />
-            </p>
+    render: ({ t, prospect }) => {
+      // Neutral, clearly-labeled sample. Use the prospect's product when we
+      // have one so it reads as "drafted around your product", otherwise a
+      // generic placeholder instead of a fixed real-product name.
+      const productEn = prospect.product || "your product";
+      const productZh = prospect.product || "你的产品";
+      return (
+        <div>
+          <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)] mb-6">
+            {t("03 · Page & Copy", "03 · 页面与文案")}
+          </p>
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-normal leading-[1.05]">
+            {t("Native EN. Native 中文.", "原生英文。原生中文。")}
+          </h2>
+          <p className="mt-5 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl">
+            {t(
+              "Chinese is rewritten for rhythm and audience expectation, not translated. Both languages get the same care.",
+              "中文按节奏与受众期待重写，不做直译。两种语言用同一种标准。",
+            )}
+          </p>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-lg border border-[var(--color-ink-100)] p-6 bg-[var(--color-paper-soft)]">
+              <p className="text-[10px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">EN</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold leading-tight">
+                One headline that makes the promise in a single line.
+              </h3>
+              <p className="mt-3 text-[14px] text-[var(--color-ink-500)] leading-relaxed">
+                A tight paragraph frames the problem, then shows how {productEn} solves it, with the proof a backer needs.
+              </p>
+              <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--color-accent-deep)]">
+                Back the launch <ArrowRight className="h-3 w-3" />
+              </p>
+            </div>
+            <div className="rounded-lg border border-[var(--color-ink-100)] p-6 bg-[var(--color-paper-soft)]">
+              <p className="text-[10px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">中文</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold leading-tight">
+                用一句话讲清承诺的标题。
+              </h3>
+              <p className="mt-3 text-[14px] text-[var(--color-ink-500)] leading-relaxed">
+                一段紧凑的文字先点出问题，再展示 {productZh} 如何解决，并给出支持者需要的证明。
+              </p>
+              <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--color-accent-deep)]">
+                支持上线 <ArrowRight className="h-3 w-3" />
+              </p>
+            </div>
           </div>
-          <div className="rounded-lg border border-[var(--color-ink-100)] p-6 bg-[var(--color-paper-soft)]">
-            <p className="text-[10px] uppercase tracking-normal font-semibold text-[var(--color-ink-500)]">中文</p>
-            <h3 className="mt-3 font-display text-2xl font-semibold leading-tight">
-              一秒扫描整本书的扫描仪。
-            </h3>
-            <p className="mt-3 text-[14px] text-[var(--color-ink-500)] leading-relaxed">
-              书本摊开即可。ET MAX 自动校正曲面、消除阴影，导出 2400 万像素的洁净页面。
-            </p>
-            <p className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--color-accent-deep)]">
-              支持上线 <ArrowRight className="h-3 w-3" />
-            </p>
-          </div>
+          <p className="mt-4 text-[12px] text-[var(--color-ink-500)] italic">
+            {t("Example only: actual page copy is drafted around your product.", "仅为示例：实际页面文案围绕你的产品撰写。")}
+          </p>
         </div>
-        <p className="mt-4 text-[12px] text-[var(--color-ink-500)] italic">
-          {t("Example: actual page copy is drafted around your product.", "示例：实际页面文案围绕你的产品撰写。")}
-        </p>
-      </div>
-    ),
+      );
+    },
   },
 
   // 08 · Ads & Rollout
@@ -1256,17 +1382,7 @@ const SLIDES: Slide[] = [
               <p className="font-display text-lg font-semibold truncate">hi@mimofb.com</p>
             </div>
           </a>
-          <div className="rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-ink-100)] p-5 flex items-center gap-4">
-            <span className="grid h-12 w-12 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
-              <MessageCircle className="h-5 w-5" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-accent-deep)]">
-                {t("WeChat", "微信")}
-              </p>
-              <p className="font-display text-lg font-semibold">alligator003</p>
-            </div>
-          </div>
+          <WeChatCard t={t} />
           <Link
             href={`/${locale}/contact${prospect.product ? `?package=${encodeURIComponent(prospect.product)}` : ""}#contact-form`}
             className="rounded-lg bg-[var(--color-accent)] text-[var(--color-accent-ink)] p-5 flex items-center gap-4 hover:bg-[var(--color-accent-hover)] transition-colors"

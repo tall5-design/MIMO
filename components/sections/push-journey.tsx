@@ -80,7 +80,7 @@ export function PushJourney({ locale }: { locale: Locale }) {
                       <Icon className="h-4 w-4" />
                     </span>
                     <span className="text-[11px] uppercase tracking-normal text-[var(--color-ink-500)] font-semibold tabular-nums">
-                      {s.n} · {stage.weeks}
+                      {locale === "zh" ? "阶段" : "Stage"} {s.n}
                     </span>
                   </div>
                   <h3 className="mt-5 font-display text-xl md:text-2xl font-medium tracking-normal text-[var(--color-ink-900)]">

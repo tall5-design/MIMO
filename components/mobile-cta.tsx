@@ -6,6 +6,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { motion } from "@/components/motion";
 import type { Locale } from "@/lib/i18n/config";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
+import { openCalModal } from "@/components/cal-modal";
 
 export function MobileCta({ locale }: { locale: Locale }) {
   const copy = getSiteCopy(locale).mobileCta;
@@ -36,13 +37,14 @@ export function MobileCta({ locale }: { locale: Locale }) {
             >
               <MessageCircle className="h-4 w-4" />
             </a>
-            <a
-              href={`/${locale}/contact#contact-form`}
+            <button
+              type="button"
+              onClick={openCalModal}
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)] h-11 px-5 text-[14px] font-semibold"
             >
               {copy.cta}
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </button>
           </div>
         </motion.div>
       ) : null}

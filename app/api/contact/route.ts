@@ -18,6 +18,15 @@ type Payload = {
   honeypot?: string;
 };
 
+// NOTE / PRODUCTION LIMITATION:
+// This in-memory Map rate limiter does NOT persist across serverless
+// invocations. On Vercel (and any serverless platform) each function instance
+// has its own isolated memory, instances are recycled frequently, and requests
+// fan out across many concurrent instances. As a result this limiter only
+// throttles bursts that happen to hit the same warm instance and provides no
+// reliable cross-request guarantee. For real protection in production, back the
+// counter with a shared store such as Vercel KV / Upstash Redis (atomic INCR +
+// EXPIRE per IP). Kept in-memory here as a best-effort, dependency-free guard.
 const hits = new Map<string, { count: number; resetAt: number }>();
 
 function rateLimit(ip: string): boolean {
@@ -98,6 +107,16 @@ export async function POST(req: Request) {
     );
   }
 
+  // The optional Select fields (company, stage, category, budget) submit an
+  // empty string when left untouched. Normalize each to a single, consistent
+  // placeholder so the delivered email is deterministic regardless of whether
+  // the value arrived as undefined, "", or whitespace.
+  const NOT_PROVIDED = "—";
+  const orDash = (v?: string) => {
+    const trimmed = v?.trim();
+    return trimmed ? trimmed : NOT_PROVIDED;
+  };
+
   const subject = `New Kickstarter launch inquiry · ${body.name}${body.company ? ` · ${body.company}` : ""}`;
 
   const controller = new AbortController();
@@ -119,10 +138,10 @@ export async function POST(req: Request) {
         replyto: body.email,
         name: body.name,
         email: body.email,
-        company: body.company ?? "—",
-        stage: body.stage ?? "—",
-        category: body.category ?? "—",
-        budget: body.budget ?? "—",
+        company: orDash(body.company),
+        stage: orDash(body.stage),
+        category: orDash(body.category),
+        budget: orDash(body.budget),
         message: body.message,
         botcheck: "",
       }),

@@ -37,9 +37,9 @@ const en = {
     ],
   },
   featured: {
-    title: "Pick the scope for your stage.",
+    title: "Real launches. Real numbers.",
     subtitle:
-      "A prototype, a pre-launch list, and a live page don't need the same assets. Each scope is built around what your launch actually requires.",
+      "Top public Kickstarter campaigns in the categories MIMO works in, ranked by funds raised.",
     items: [
       {
         name: "Kickstarter Launch Kit",
@@ -399,9 +399,9 @@ const zh = {
     ],
   },
   featured: {
-    title: "按你的阶段选择服务范围。",
+    title: "真实上线，真实成绩。",
     subtitle:
-      "原型、预热名单和正式上线页面，需要的素材并不相同。每个范围都围绕你这次上线真正需要的内容来搭建。",
+      "MIMO 所在品类中筹资最高的公开 Kickstarter 项目一览。",
     items: [
       {
         name: "Kickstarter 上线包",

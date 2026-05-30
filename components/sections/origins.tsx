@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { Award, Globe, Sparkles, Users } from "lucide-react";
+import { Award, Globe, Sparkles, TrendingUp, Users } from "lucide-react";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion";
 import type { Locale } from "@/lib/i18n/config";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
+import { shortMoney, topRaisedCampaigns, totalRaisedUsd } from "@/lib/campaigns";
 
 const HIGHLIGHTS = [
   Globe,
@@ -13,6 +14,16 @@ const HIGHLIGHTS = [
 
 export function Origins({ locale }: { locale: Locale }) {
   const copy = getSiteCopy(locale).origins;
+  const t = (en: string, zh: string) => (locale === "zh" ? zh : en);
+
+  // Real, public Kickstarter figures pulled from the campaigns we track.
+  // Round the cumulative total DOWN to the nearest $1M so the claim stays
+  // conservative and defensible (actual total is higher than what we print).
+  const totalUsd = totalRaisedUsd();
+  const totalFloorUsd = Math.floor(totalUsd / 1_000_000) * 1_000_000;
+  const totalProof = shortMoney(`$${totalFloorUsd}`, locale);
+  const topThree = topRaisedCampaigns(3);
+
   return (
     <section className="py-20 md:py-28 bg-[var(--color-paper)]">
       <div className="container-x">
@@ -30,6 +41,18 @@ export function Origins({ locale }: { locale: Locale }) {
             <p className="mt-4 text-[var(--color-ink-500)] text-base md:text-lg leading-relaxed">
               {copy.body2}
             </p>
+
+            <div className="mt-6 flex items-start gap-3 rounded-lg bg-[var(--color-paper-warm)] ring-1 ring-[var(--color-ink-100)] p-5">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)]">
+                <TrendingUp className="h-4 w-4" />
+              </span>
+              <p className="text-[14px] text-[var(--color-ink-500)] leading-relaxed">
+                {t(
+                  `Public launches in the categories we work in have raised ${totalProof}+ on Kickstarter, with ${topThree[0].campaign.name}, ${topThree[1].campaign.name}, and ${topThree[2].campaign.name} each clearing seven figures. We build the video and page assets that earn that kind of trust.`,
+                  `我们深耕的品类在 Kickstarter 上已累计筹得 ${totalProof}+，其中 ${topThree[0].campaign.name}、${topThree[1].campaign.name} 与 ${topThree[2].campaign.name} 均突破百万。我们打造的,正是赢得这份信任的视频与页面素材。`,
+                )}
+              </p>
+            </div>
 
             <div className="mt-8 rounded-lg overflow-hidden ring-1 ring-[var(--color-ink-100)] relative aspect-[4/3]">
               <Image

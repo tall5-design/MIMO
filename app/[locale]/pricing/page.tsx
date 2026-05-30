@@ -37,20 +37,54 @@ export async function generateMetadata({
 
 export default async function PricingPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
   const dict = getDictionary(locale as Locale);
 
+  const sp = await searchParams;
+  const rawPackage = Array.isArray(sp.package) ? sp.package[0] : sp.package;
+  const highlightPackage =
+    rawPackage && dict.pricing.tiers.some((t) => t.name === rawPackage)
+      ? rawPackage
+      : undefined;
+
+  // Offer catalog for the priced tiers. Prices are USD-denominated in both
+  // locales; the numeric value is parsed from the dictionary so it stays in
+  // sync with the displayed price (no separately invented numbers).
+  const offerCatalog = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name:
+      locale === "zh"
+        ? "MIMO Kickstarter 上线服务"
+        : "MIMO Kickstarter launch services",
+    itemListElement: dict.pricing.tiers.map((t) => ({
+      "@type": "Offer",
+      name: t.name,
+      description: t.body,
+      price: t.price.replace(/[^0-9.]/g, ""),
+      priceCurrency: "USD",
+      category: t.period,
+      availability: "https://schema.org/InStock",
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(offerCatalog) }}
+      />
       <ScrollProgress />
       <Nav dict={dict} locale={locale as Locale} />
       <main id="main" className="flex-1">
         <PageHeader locale={locale as Locale} page="pricing" />
-        <Pricing dict={dict} />
+        <Pricing dict={dict} highlightPackage={highlightPackage} />
         <Guarantee dict={dict} />
         <CapacityStrip locale={locale as Locale} />
         <RoiCalculator locale={locale as Locale} />

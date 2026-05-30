@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { motion } from "@/components/motion";
@@ -18,6 +18,9 @@ export function CalModal({ locale }: { locale: Locale }) {
   const copy = getSiteCopy(locale).calModal;
   const common = getSiteCopy(locale).common;
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     externalOpen = setOpen;
@@ -31,6 +34,55 @@ export function CalModal({ locale }: { locale: Locale }) {
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // Focus management: remember the trigger, focus the close button on open,
+  // trap Tab inside the dialog, close on Escape, and restore focus on close.
+  useEffect(() => {
+    if (!open) return;
+
+    previouslyFocused.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 0);
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const root = dialogRef.current;
+      if (!root) return;
+      const focusable = root.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea, input, select, iframe, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !root.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKeyDown);
+      previouslyFocused.current?.focus?.();
     };
   }, [open]);
 
@@ -49,6 +101,7 @@ export function CalModal({ locale }: { locale: Locale }) {
           aria-label={copy.label}
         >
           <motion.div
+            ref={dialogRef}
             initial={{ y: 24, scale: 0.97, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: 24, scale: 0.97, opacity: 0 }}
@@ -61,6 +114,7 @@ export function CalModal({ locale }: { locale: Locale }) {
                 {copy.title}
               </p>
               <button
+                ref={closeButtonRef}
                 type="button"
                 aria-label={common.close}
                 onClick={() => setOpen(false)}
