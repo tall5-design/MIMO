@@ -32,6 +32,7 @@ export function Nav({
     { href: `/${locale}/pricing`, label: dict.nav.pricing },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/blog`, label: dict.nav.blog },
+    { href: `/${locale}/pitch`, label: dict.nav.pitch },
   ];
 
   function isActive(href: string) {
