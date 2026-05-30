@@ -52,14 +52,14 @@ export async function generateMetadata({
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: {
-      canonical: `/${locale}`,
+      canonical: `${BASE}/${locale}`,
       languages: {
-        en: "/en",
-        zh: "/zh",
-        "x-default": "/en",
+        en: `${BASE}/en`,
+        zh: `${BASE}/zh`,
+        "x-default": `${BASE}/en`,
       },
       types: {
-        "application/rss+xml": `/${locale}/blog/rss.xml`,
+        "application/rss+xml": `${BASE}/${locale}/blog/rss.xml`,
       },
     },
     openGraph: {

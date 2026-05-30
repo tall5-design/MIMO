@@ -5,6 +5,7 @@ import { Nav } from "@/components/nav";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { LiveTicker } from "@/components/live-ticker";
 import { Hero } from "@/components/sections/hero";
+import { TrackRecord } from "@/components/sections/track-record";
 import { LiveStats } from "@/components/sections/live-stats";
 import { WhyMimo } from "@/components/sections/why-mimo";
 import { Featured } from "@/components/sections/featured";
@@ -33,6 +34,7 @@ export default async function Page({
       <LiveTicker locale={locale as Locale} />
       <main id="main" className="flex-1">
         <Hero dict={dict} locale={locale as Locale} />
+        <TrackRecord locale={locale as Locale} />
         <LiveStats locale={locale as Locale} />
         <WhyMimo locale={locale as Locale} />
         <Featured dict={dict} />

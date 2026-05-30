@@ -37,14 +37,26 @@ Routes:
 
 ## Environment
 
-The production domain fallback is `https://mimofb.com` in metadata, sitemap, robots, and JSON-LD. Set this explicitly in deployment:
+Copy `.env.example` to `.env.local` and fill these in (also set them in the Vercel project for production):
 
 ```bash
+# Production domain — metadata, sitemap, robots, JSON-LD
 NEXT_PUBLIC_SITE_URL=https://mimofb.com
+
+# Contact form delivery (Web3Forms). Required, or the form returns a 503.
 WEB3FORMS_ACCESS_KEY=your-web3forms-access-key
+
+# "Book a call" modal target (Cal.com). Required, or the modal loads a 404 placeholder.
+NEXT_PUBLIC_CAL_URL=https://cal.com/your-team/30min
 ```
 
-The contact form returns a clear 503 fallback if `WEB3FORMS_ACCESS_KEY` is missing, so messages do not fail silently.
+Optional: `NEXT_PUBLIC_REEL_URL` (pitch deck campaign video — MP4/WebM or YouTube/Vimeo), `NEXT_PUBLIC_LINKEDIN_URL` (founder link on About).
+
+The contact form returns a clear 503 fallback if `WEB3FORMS_ACCESS_KEY` is missing, so messages do not fail silently. The booking modal falls back to `https://cal.com/mimo/30min` (a placeholder that 404s) if `NEXT_PUBLIC_CAL_URL` is unset.
+
+## Locale (China-first)
+
+The product is primarily for Chinese founders, so **`/zh` is the primary locale**. `defaultLocale` is `zh` (`lib/i18n/config.ts`), and `proxy.ts` redirects `/` to `/zh` for every visitor **except** those whose `Accept-Language` starts with `en` (they get `/en`). `x-default` hreflang stays `/en` as the neutral international fallback. To make English primary again, set `defaultLocale = "en"` and flip the `proxy.ts` check.
 
 ## Editing Content
 

@@ -171,7 +171,7 @@ function ContactInner({ dict }: { dict: Dictionary }) {
         : status === "error" && Object.keys(errors).length > 0
           ? t(
               "Some fields need your attention.",
-              "有些字段需要补充或修正。",
+              "有几项还需要补充或修正一下。",
             )
           : "";
 
@@ -232,7 +232,7 @@ function ContactInner({ dict }: { dict: Dictionary }) {
                   </span>
                   <div>
                     <p className="text-[12px] text-[var(--color-ink-500)] font-medium uppercase tracking-normal">
-                      {t("Prefer to book a call?", "更想直接约个电话？")}
+                      {t("Prefer to book a call?", "想直接聊聊？预约沟通")}
                     </p>
                     <p className="text-[15px] font-medium text-[var(--color-ink-900)]">
                       {t("30 minutes, no pitch", "30 分钟，不推销")}
@@ -272,7 +272,7 @@ function ContactInner({ dict }: { dict: Dictionary }) {
                 <p className="mt-2 text-[14px] text-[var(--color-ink-500)]">
                   {t(
                     "In the meantime, you can email us at ",
-                    "在此期间，你也可以邮件联系我们：",
+                    "如有急事，也可以直接邮件联系我们：",
                   )}
                   <a
                     href="mailto:hi@mimofb.com"

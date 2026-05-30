@@ -32,8 +32,10 @@ export function proxy(req: NextRequest) {
   );
   if (hasLocale) return NextResponse.next();
 
+  // China-first: only an explicit English preference goes to /en; everyone
+  // else (Chinese, other, or no preference) lands on the primary /zh.
   const accept = req.headers.get("accept-language") ?? "";
-  const detected = accept.toLowerCase().startsWith("zh") ? "zh" : defaultLocale;
+  const detected = accept.toLowerCase().startsWith("en") ? "en" : defaultLocale;
 
   const url = req.nextUrl.clone();
   url.pathname = `/${detected}${pathname === "/" ? "" : pathname}`;

@@ -30,9 +30,9 @@
   --color-danger:  #dc2626;
   --color-warning: #d97706;
 
-  /* Fonts — all Inter */
-  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Fonts — Inter for Latin, system CJK fallback for Chinese */
+  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
   --font-mono:    var(--font-mono-jb), ui-monospace, "SF Mono", Menlo, monospace;
 
   --radius-sm:   8px;
@@ -137,6 +137,26 @@
     color: var(--color-ink-900);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
+  }
+
+  /* CJK-aware typography — Chinese reads better with looser leading,
+     no Latin-style letter-spacing, and word-break that keeps lines tidy
+     (especially on mobile) without breaking mid-word for Latin runs. */
+  :lang(zh-CN),
+  [lang="zh-CN"] {
+    line-height: 1.75;
+    letter-spacing: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-break: strict;
+    text-spacing-trim: trim-start;
+  }
+
+  /* Headings stay tight but drop the negative tracking that hurts CJK glyphs. */
+  :lang(zh-CN) :where(h1, h2, h3, h4),
+  [lang="zh-CN"] :where(h1, h2, h3, h4) {
+    letter-spacing: 0;
+    line-height: 1.3;
   }
 
   ::selection {

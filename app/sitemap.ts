@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           languages: {
             en: `${BASE}/en${path}`,
             zh: `${BASE}/zh${path}`,
+            "x-default": `${BASE}/en${path}`,
           },
         },
       });
