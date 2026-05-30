@@ -1,5 +1,6 @@
 import "../globals.css";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { Toaster } from "sonner";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
@@ -126,14 +127,15 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* No-flash theme bootstrap: a render-blocking static script that
-            applies the saved theme before first paint. Sync is intentional. */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/theme-init.js" />
         <link rel="preconnect" href="https://img1.wsimg.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://img1.wsimg.com" />
       </head>
       <body className="min-h-screen flex flex-col antialiased bg-[var(--color-paper)] text-[var(--color-ink-900)]">
+        <Script
+          id="mimo-theme-init"
+          src="/theme-init.js"
+          strategy="beforeInteractive"
+        />
         <a href="#main" className="skip-link">Skip to content</a>
         <JsonLd locale={locale} />
         {children}
