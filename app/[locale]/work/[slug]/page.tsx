@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { locales, type Locale } from "@/lib/i18n/config";
 import {
+  campaignBlurb,
   campaignDetail,
   campaignFeatures,
   campaignTagline,
@@ -70,7 +71,8 @@ export default async function CampaignPage({
   ).slice(0, 3);
 
   const detail = campaignDetail(c.name);
-  const features = campaignFeatures(detail?.blurb);
+  const blurb = campaignBlurb(c.name, locale as Locale);
+  const features = campaignFeatures(blurb);
   const resultStats = detail
     ? [
         { label: copy.raised, value: detail.stats.raised, accent: true },
@@ -185,7 +187,7 @@ export default async function CampaignPage({
                 </ul>
               ) : (
                 <p className="mt-4 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl leading-relaxed">
-                  {detail.blurb}
+                  {blurb}
                 </p>
               )}
             </div>

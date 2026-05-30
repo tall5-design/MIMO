@@ -214,6 +214,66 @@ export function campaignDetail(name: string): CampaignDetail | undefined {
   return CAMPAIGN_DETAILS[name];
 }
 
+// Chinese blurbs. Descriptive phrases are localized; universal spec tokens
+// (IP68, 4K, USB-C, PD140W, DDR5, model numbers) are kept as-is, matching how
+// Chinese product pages present them. Pipe separators mirror the EN blurbs.
+const CAMPAIGN_BLURBS_ZH: Record<string, string> = {
+  "CZUR ET Max": `3800 万像素 | 410 DPI | 侧光补光 | 激光曲面展平技术 | OCR 文字识别 | HDMI 接口 | 支持 Windows、Mac 与 Linux | 数分钟扫描整本书`,
+  "AIVELA Ring Pro": `深度睡眠、健康与运动监测 | 触控与手势操作 | AI 播客洞察 | 7 天续航 | IP68 防护 | 无订阅费`,
+  FuriHome: `自动清洁、适合多猫、App 控制、无异味，并具备智能安全防护，打造人与猫共居的舒适体验。`,
+  ACEELE: `四屏显示 | 4K 超高清分辨率 | 4 个智能功能按键 | 单线多设备连接 | 内置扩展坞与支架`,
+  "RING MOUSE": `鼠标属于桌面，戒指属于指尖。而这一枚，恰好能掌控你的整个数字世界。`,
+  iCreamlab: `30 分钟自制冰淇淋 | 6-10 份 | 100+ 免费配方 | 无需预冷冻 | 快速制冷 | 工业级压缩机`,
+  "ANGLES Disc One": `圆盘驱动的机械跳时腕表，为 Kickstarter 上线打造。`,
+  "ZEEL GYROVANT": `旋转的小时与滑行的分钟，演绎机械之舞。`,
+  Narwal: `拖地扫地二合一 | 自动洗拖布 | 深度清洁 | 智能建图与导航 | 支持 Wi-Fi | iOS 与 Android App`,
+  ZenBowl: `操作简单 | 音量可调 | 定时关机 | 手动模式 | 自动模式 | 小巧机身`,
+  "HiveCore Watch": `灵感源自蜂巢几何，搭载游走式小时机芯，并带有穿透黑夜的夜光。`,
+  PrintPods: `持久墨盒，几乎可在任意表面长久打印与创作。`,
+  "Domitree ALT": `智能升降系统 | 隐藏式洞洞板收纳 | 高度调节 | 内置充电 | 三层工作区 | 灯光等更多功能`,
+  "BiirdFlex Lumina": `四面人体工学结构 | 6 种模式 | 16 档力度 | 易于使用 | 可拆卸绑带 | 亲肤材质 | 人人适用`,
+  "Smokpub Pro": `全新彩色烟雾 | 一秒出烟 | 6 种木质风味 | 单次充电 110+ 次使用 | 内置点火器 | 10+ 氛围灯 | 无需丁烷`,
+  "Indoor Hydroponic Tower": `用智能水培塔全年种植新鲜无农药蔬菜，把绿色生活带进家中。`,
+  Welder: `84 键机械键盘，配备 12.8 英寸智能触摸屏、180° 可折叠设计、多达 108 种 RGB 灯效与 6 种语言选项。`,
+  "SPLACH Thunder": `极速、卓越舒适、灵活操控，仅 61 磅轻量。Thunder 重新定义电动滑板车体验。`,
+  "4URPC Gen3": `6 合 1 设计 | 无线音视频传输 | 无线 1080P 60Hz | 即插即用 | 10Gbps 数据 | 内置 5G-WiFi | SD/TF 卡槽 | 100W PD 3.0`,
+  Omibo: `让你喜爱的视频与照片活起来。Omibo：随时随地让你成为焦点的可穿戴数字相册。`,
+  "NanoFlow i2 Air": `轻若空气，纳米小巧，自然顺滑。人体工学舒适与极致便携兼得，支持 Windows、Mac、iOS 与 Android。`,
+  "Pocket Solar Charger": `像钱包一样折叠，仅重 100g。双口 18W，阳光下随处取电。`,
+  TobenONE: `新一代模块化 4 合 1 扩展坞，效率拉满。六个可换模块自由搭配，随时按需升级。`,
+  "Pawswing Neo": `全球首款自动猫咪梳毛器 | 毫不费力 | 非电动仿生设计 | 360° 舒适 | 适合各种体型 | 8000+ 铲屎官信赖`,
+  BodyPedia: `全球最精准的身体成分分析仪。为健康与健身，在家监测你的身体数据。`,
+  "DONGYING A3": `内置 1080P 触摸屏 | Android 9.0 系统 | 自动翻转投影 | 4K 分辨率 | 3000 ISO 流明 | 260° 倾角 | 40-450 英寸画面`,
+  "OXS Thunder": `真正杜比全景声® 7.1.2 | 首款卫星颈部音箱 | 内置低音炮 | PS5、Xbox 与 PC | 音乐与影音`,
+  KeyGo: `三种灯光模式 | 0-180° 可折叠键盘带触控板 | USB-C 连接 | 支持 Windows、macOS 与 Linux 的副屏`,
+  Miniproca: `7 英寸内置屏 | 触摸屏 | AMD Ryzen 9 6900HX 处理器 | DDR5 8/16/32GB | SSD 512GB/1T/2T | 4K 120Hz | 多接口`,
+  "Yiida Stick": `让纸质书籍与文档即刻上线。轻松搜索、翻译，甚至复制任何纸面内容。`,
+  Koojack: `半导体制冷技术 | 3 秒快速降温 | 智能温控 | 舒适轻量 | 耐用持久`,
+  "Chesona H3 Pro": `2TB M.2 SSD 扩展 | 4K HDMI | 剪刀脚按键 | 零延迟 USB 集线 | 装甲级防护 | 极致移动工作站`,
+  "AURALUX K8": `终身免费 AI + 贴合耳塞（2 种尺寸）| DeepSeek 驱动 | 100+ 语言 | 40 小时混合续航 | IPX5`,
+  "Womier ERA75": `独特设计 | 6 种主题 | 三模连接 | VIA 网页可编程驱动 | 热插拔 | 热插拔旋钮 | Mac 与 Windows | 全铝机身`,
+  Kupeeno: `46-149°F 温度调节 | 半导体加热/制冷技术 | 温度监测触摸屏 | 350mL 容量 | 静音运行`,
+  "Aerial X": `透明全彩显示屏 | AI 歌词 | 白噪音 | 数字相框 | 氛围灯 | 完美融合音乐与画面`,
+  StrucWatches: `旋转时间显示机械腕表 | 弧面蓝宝石 | 瑞士 Super-LumiNova 夜光 | 西铁城 Miyota 8215 机芯 | 钛合金表壳与优质橡胶表带`,
+  Camperig: `无论冒险将你带向何方，这款预警设备都让你保持安全。`,
+  "Apexel 20-60X": `拍摄震撼的野生动物、演唱会与月亮照片，无需单反。`,
+  "ENMESI V50": `210 英寸 AR 显示 | 75g 轻量 | 3000 尼特超亮 | 0-6D 近视调节 | ANC 音频体验`,
+  Collinsawr: `2 合 1 | 一键切换模式 | 超紧凑 | 无线 CarPlay 与 Android Auto | 一次插入，长久使用`,
+  Zenife: `S35VN 钢材 | 陶瓷轴承 | 原色、阳极氧化与烧蓝处理钛金属`,
+  Vistrak: `2K 前录 + 1080P 侧/后录 | 180° 旋转侧摄像头 | 红外夜视 | Wi-Fi 控制 | 紧凑设计 | 3.5 英寸屏幕`,
+  MEMOBUS: `释放手机存储：智能家庭照片中心。`,
+  VoltBlade: `400W 最大输出 | 24mm 超薄 | PD140W 快充 | 48,000mAh 容量 | 多设备充电 | 支持太阳能`,
+  "Driflyco Zero": `四镜头全景视角 | AI 自动追踪 | 磁吸电池组 | 音视频一体 | 蓝牙音箱模式`,
+  "SEEPPO AwalkHS": `3 种自适应模式 | 70KG 负载抵消 | 26Nm 助力 | AI 运动引擎 | 99.99% 意图识别准确率 | 3D 贴合设计`,
+  LEFU: `8 电极智能体脂秤 | 追踪 58 项身体数据 | 轻松数据管理 | 语音引导`,
+};
+
+export function campaignBlurb(name: string, locale: Locale): string | undefined {
+  const detail = CAMPAIGN_DETAILS[name];
+  if (!detail) return undefined;
+  return locale === "zh" ? CAMPAIGN_BLURBS_ZH[name] ?? detail.blurb : detail.blurb;
+}
+
 export function campaignFeatures(blurb?: string): string[] {
   if (!blurb) return [];
   const parts = blurb
