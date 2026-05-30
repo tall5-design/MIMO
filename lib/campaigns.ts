@@ -291,16 +291,34 @@ export function formatPct(n: number): string {
   return `${n.toLocaleString("en-US")}%`;
 }
 
-// "HK$1,829,714" -> "HK$1.8M", "$865,198" -> "$865K" for compact card badges.
-export function shortRaised(raised: string): string {
-  const m = raised.match(/^(\D*)([\d,]+)/);
-  if (!m) return raised;
-  const prefix = m[1].trim();
-  const n = Number(m[2].replace(/,/g, ""));
-  if (!Number.isFinite(n)) return raised;
-  let v: string;
-  if (n >= 1_000_000) v = (n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace(/\.0$/, "") + "M";
-  else if (n >= 1_000) v = Math.round(n / 1_000) + "K";
-  else v = String(n);
-  return `${prefix}${v}`;
+// Funding figures are stored in USD (Kickstarter's usd_pledged). For the
+// Chinese locale we convert to CNY at a fixed reference rate, so amounts read
+// in the visitor's currency. The rate is approximate and disclosed in the UI.
+const CNY_PER_USD = 7.2;
+
+function usdAmount(usd: string): number {
+  return Number(usd.replace(/[^0-9.]/g, "")) || 0;
+}
+
+// Full amount for stat cards: "$233,083" (en) / "¥1,678,198" (zh).
+export function formatMoney(usd: string, locale: Locale): string {
+  const n = usdAmount(usd);
+  if (locale === "zh") {
+    return `¥${Math.round(n * CNY_PER_USD).toLocaleString("en-US")}`;
+  }
+  return `$${n.toLocaleString("en-US")}`;
+}
+
+// Compact amount for card badges: "$233K" / "$1.8M" (en), "¥168万" / "¥1.2亿" (zh).
+export function shortMoney(usd: string, locale: Locale): string {
+  const n = usdAmount(usd);
+  if (locale === "zh") {
+    const cny = n * CNY_PER_USD;
+    if (cny >= 1e8) return `¥${(cny / 1e8).toFixed(2).replace(/\.?0+$/, "")}亿`;
+    if (cny >= 1e4) return `¥${(cny / 1e4).toFixed(cny >= 1e6 ? 0 : 1).replace(/\.0$/, "")}万`;
+    return `¥${Math.round(cny).toLocaleString("en-US")}`;
+  }
+  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace(/\.0$/, "")}M`;
+  if (n >= 1_000) return `$${Math.round(n / 1_000)}K`;
+  return `$${n}`;
 }

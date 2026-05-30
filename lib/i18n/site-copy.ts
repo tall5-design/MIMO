@@ -915,7 +915,7 @@ export const siteCopy = {
       funded: "达成率",
       goal: "目标",
       highlights: "产品亮点",
-      dataNote: "数据来自该 Kickstarter 项目公开页面。",
+      dataNote: "金额按公开众筹数据换算为人民币（约 1 美元 = 7.2 元）。",
       howTitle: "MIMO 会如何搭建这类上线系统",
       bullets: [
         "明确支持者受众、卖点与证明点",

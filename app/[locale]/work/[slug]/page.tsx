@@ -12,6 +12,7 @@ import {
   CAMPAIGNS,
   findCampaign,
   formatBackers,
+  formatMoney,
   formatPct,
   slugFor,
 } from "@/lib/campaigns";
@@ -75,12 +76,12 @@ export default async function CampaignPage({
   const features = campaignFeatures(blurb);
   const resultStats = detail
     ? [
-        { label: copy.raised, value: detail.stats.raised, accent: true },
+        { label: copy.raised, value: formatMoney(detail.stats.raised, locale as Locale), accent: true },
         { label: copy.funded, value: formatPct(detail.stats.pctFunded), accent: true },
         ...(detail.stats.backers
           ? [{ label: copy.backers, value: formatBackers(detail.stats.backers) }]
           : []),
-        { label: copy.goal, value: detail.stats.goal },
+        { label: copy.goal, value: formatMoney(detail.stats.goal, locale as Locale) },
       ]
     : [];
 

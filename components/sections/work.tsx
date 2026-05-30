@@ -11,7 +11,7 @@ import {
   campaignTagline,
   CAMPAIGNS,
   CATEGORY_FILTERS,
-  shortRaised,
+  shortMoney,
   slugFor,
 } from "@/lib/campaigns";
 import { FadeIn, motion } from "@/components/motion";
@@ -148,7 +148,7 @@ export function Work({ dict }: { dict: Dictionary }) {
                   </span>
                   {campaignDetail(c.name) ? (
                     <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[var(--color-accent)] px-2.5 py-1 text-[10px] font-semibold tabular-nums text-[var(--color-accent-ink)] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)]">
-                      {shortRaised(campaignDetail(c.name)!.stats.raised)}
+                      {shortMoney(campaignDetail(c.name)!.stats.raised, locale)}
                     </span>
                   ) : null}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
