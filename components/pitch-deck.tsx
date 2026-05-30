@@ -694,6 +694,107 @@ function WeChatCard({ t }: { t: (en: string, zh: string) => string }) {
   );
 }
 
+// Optional campaign reel. Set NEXT_PUBLIC_REEL_URL to an MP4/WebM file (e.g.
+// "/reel.mp4" in /public) or a YouTube/Vimeo link to play it inline. When unset,
+// the play button opens the top campaign's real video on Kickstarter.
+const REEL_URL = process.env.NEXT_PUBLIC_REEL_URL ?? "";
+const REEL_IS_FILE = /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(REEL_URL);
+
+function reelEmbedUrl(url: string): string | null {
+  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1`;
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}?autoplay=1`;
+  return null;
+}
+
+function PitchReel({
+  poster,
+  caption,
+  fallbackUrl,
+  t,
+}: {
+  poster: string;
+  caption: string;
+  fallbackUrl: string;
+  t: (en: string, zh: string) => string;
+}) {
+  const [playing, setPlaying] = useState(false);
+
+  if (playing && REEL_URL) {
+    return (
+      <div className="md:col-span-7 relative aspect-video rounded-lg overflow-hidden bg-black">
+        {REEL_IS_FILE ? (
+          <video
+            src={REEL_URL}
+            className="absolute inset-0 h-full w-full"
+            controls
+            autoPlay
+            playsInline
+          />
+        ) : (
+          <iframe
+            src={reelEmbedUrl(REEL_URL) ?? REEL_URL}
+            className="absolute inset-0 h-full w-full"
+            title={t("Campaign film", "主视频")}
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+          />
+        )}
+      </div>
+    );
+  }
+
+  const poster_ = (
+    <>
+      <Image
+        src={poster}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 58vw, 100vw"
+        className="object-cover opacity-60"
+      />
+      <div className="absolute inset-0 grid place-items-center">
+        <span className="grid h-20 w-20 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)] transition-transform group-hover:scale-105">
+          <Play className="h-8 w-8 ml-1" />
+        </span>
+      </div>
+      <p className="absolute bottom-4 left-4 text-[12px] uppercase tracking-normal font-semibold text-white">
+        {caption}
+      </p>
+    </>
+  );
+
+  if (REEL_URL) {
+    return (
+      <button
+        type="button"
+        onClick={() => setPlaying(true)}
+        aria-label={t("Play campaign film", "播放主视频")}
+        className="group md:col-span-7 relative aspect-video w-full rounded-lg overflow-hidden bg-black text-left"
+      >
+        {poster_}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={fallbackUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t("Watch the campaign on Kickstarter", "在 Kickstarter 观看该项目")}
+      className="group md:col-span-7 relative aspect-video block rounded-lg overflow-hidden bg-black"
+    >
+      {poster_}
+      <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 text-[11px] font-semibold text-white/90">
+        {t("Watch on Kickstarter", "在 Kickstarter 观看")}
+        <ArrowRight className="h-3 w-3" />
+      </span>
+    </a>
+  );
+}
+
 const SLIDES: Slide[] = [
   // 01 · Cover
   {
@@ -964,17 +1065,14 @@ const SLIDES: Slide[] = [
           )}
         </p>
         <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4">
-          <div className="md:col-span-7 relative aspect-video rounded-lg overflow-hidden bg-black">
-            <Image src="/gator/image9.png" alt="" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover opacity-60" />
-            <div className="absolute inset-0 grid place-items-center">
-              <span className="grid h-20 w-20 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)]">
-                <Play className="h-8 w-8 ml-1" />
-              </span>
-            </div>
-            <p className="absolute bottom-4 left-4 text-[12px] uppercase tracking-normal font-semibold text-white">
-              {t("Campaign film · 90-120s", "主视频 · 90-120 秒")}
-            </p>
-          </div>
+          <PitchReel
+            poster="/gator/image9.png"
+            caption={t("Campaign film · 90-120s", "主视频 · 90-120 秒")}
+            fallbackUrl={
+              topRaisedCampaigns(1)[0]?.campaign.url ?? "https://www.kickstarter.com"
+            }
+            t={t}
+          />
           <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-3">
             {[
               { name: t("Reels · 15s hook", "Reels · 15 秒钩子"), img: "/gator/image11.png" },
