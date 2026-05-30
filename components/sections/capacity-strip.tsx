@@ -66,7 +66,7 @@ export function CapacityStrip({ locale }: { locale: Locale }) {
             </div>
 
             <a
-              href="#contact"
+              href={`/${locale}/contact#contact-form`}
               className="md:ml-auto inline-flex items-center justify-center rounded-full bg-[var(--color-accent)] text-[var(--color-ink-900)] px-6 h-11 text-[14px] font-semibold hover:-translate-y-0.5 transition-transform"
             >
               {copy.cta}

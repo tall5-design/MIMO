@@ -70,7 +70,7 @@ export function FloatingDock({ locale }: { locale: Locale }) {
               </div>
             </a>
             <a
-              href="#contact"
+              href={`/${locale}/contact#contact-form`}
               onClick={() => setOpen(false)}
               className="mt-1 block rounded-xl bg-[var(--color-ink-900)] text-[var(--color-paper)] text-center text-[13px] font-medium px-3 py-2.5"
             >

@@ -4,12 +4,22 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { locales, type Locale } from "@/lib/i18n/config";
-import { campaignTagline, CAMPAIGNS, findCampaign, slugFor } from "@/lib/campaigns";
+import {
+  campaignDetail,
+  campaignFeatures,
+  campaignTagline,
+  CAMPAIGNS,
+  findCampaign,
+  formatBackers,
+  formatPct,
+  slugFor,
+} from "@/lib/campaigns";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/sections/footer";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
@@ -58,6 +68,19 @@ export default async function CampaignPage({
   const related = CAMPAIGNS.filter(
     (other) => other.category === c.category && other.name !== c.name,
   ).slice(0, 3);
+
+  const detail = campaignDetail(c.name);
+  const features = campaignFeatures(detail?.blurb);
+  const resultStats = detail
+    ? [
+        { label: copy.raised, value: detail.stats.raised, accent: true },
+        { label: copy.funded, value: formatPct(detail.stats.pctFunded), accent: true },
+        ...(detail.stats.backers
+          ? [{ label: copy.backers, value: formatBackers(detail.stats.backers) }]
+          : []),
+        { label: copy.goal, value: detail.stats.goal },
+      ]
+    : [];
 
   return (
     <>
@@ -111,13 +134,63 @@ export default async function CampaignPage({
           </div>
         </section>
 
-        <section className="py-16 md:py-20">
-          <div className="container-x grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            <Stat label={copy.stats[0]} value={c.category} />
-            <Stat label={copy.stats[1]} value={locale === "zh" ? "公开项目页面" : "Public project page"} />
-            <Stat label={copy.stats[2]} value={copy.operator} />
-          </div>
-        </section>
+        {detail ? (
+          <section className="py-12 md:py-16">
+            <div className="container-x">
+              <div className="flex items-baseline justify-between gap-4 flex-wrap">
+                <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-normal text-[var(--color-ink-900)]">
+                  {copy.resultTitle}
+                </h2>
+                <p className="text-[12px] text-[var(--color-ink-400)]">{copy.dataNote}</p>
+              </div>
+              <div
+                className={cn(
+                  "mt-6 grid grid-cols-2 gap-4 md:gap-6",
+                  resultStats.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3",
+                )}
+              >
+                {resultStats.map((s) => (
+                  <Stat key={s.label} label={s.label} value={s.value} accent={s.accent} />
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section className="py-16 md:py-20">
+            <div className="container-x grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              <Stat label={copy.stats[0]} value={c.category} />
+              <Stat label={copy.stats[1]} value={locale === "zh" ? "公开项目页面" : "Public project page"} />
+              <Stat label={copy.stats[2]} value={copy.operator} />
+            </div>
+          </section>
+        )}
+
+        {detail ? (
+          <section className="py-12 md:py-16 border-t border-[var(--color-ink-100)]">
+            <div className="container-x">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-normal text-[var(--color-ink-900)]">
+                {copy.highlights}
+              </h2>
+              {features.length > 0 ? (
+                <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-start gap-2.5 rounded-lg border border-[var(--color-ink-100)] bg-[var(--color-paper-soft)] p-4 text-[14px] text-[var(--color-ink-700)]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-deep)]" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-base md:text-lg text-[var(--color-ink-500)] max-w-3xl leading-relaxed">
+                  {detail.blurb}
+                </p>
+              )}
+            </div>
+          </section>
+        ) : null}
 
         <section className="py-12 md:py-16 border-y border-[var(--color-ink-100)]">
           <div className="container-x max-w-3xl">
@@ -190,13 +263,26 @@ export default async function CampaignPage({
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: string;
+  accent?: boolean;
+}) {
   return (
     <div className="rounded-lg border border-[var(--color-ink-100)] bg-[var(--color-paper)] p-5">
       <p className="text-[11px] uppercase tracking-normal font-semibold text-[var(--color-ink-400)]">
         {label}
       </p>
-      <p className="mt-1.5 font-display text-lg md:text-xl font-semibold tracking-normal text-[var(--color-ink-900)]">
+      <p
+        className={cn(
+          "mt-1.5 font-display text-lg md:text-2xl font-semibold tracking-normal tabular-nums",
+          accent ? "text-[var(--color-accent-deep)]" : "text-[var(--color-ink-900)]",
+        )}
+      >
         {value}
       </p>
     </div>

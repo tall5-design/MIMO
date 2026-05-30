@@ -6,7 +6,14 @@ import { ArrowRight } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
-import { campaignTagline, CAMPAIGNS, CATEGORY_FILTERS, slugFor } from "@/lib/campaigns";
+import {
+  campaignDetail,
+  campaignTagline,
+  CAMPAIGNS,
+  CATEGORY_FILTERS,
+  shortRaised,
+  slugFor,
+} from "@/lib/campaigns";
 import { FadeIn, motion } from "@/components/motion";
 import { useParams } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -139,6 +146,11 @@ export function Work({ dict }: { dict: Dictionary }) {
                   <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur px-2.5 py-1 text-[10px] font-semibold uppercase tracking-normal text-[var(--color-ink-700)]">
                     {CATEGORY_LABELS[locale][c.category]}
                   </span>
+                  {campaignDetail(c.name) ? (
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[var(--color-accent)] px-2.5 py-1 text-[10px] font-semibold tabular-nums text-[var(--color-accent-ink)] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)]">
+                      {shortRaised(campaignDetail(c.name)!.stats.raised)}
+                    </span>
+                  ) : null}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
                 <div className="p-5 md:p-6 flex items-start justify-between gap-3">

@@ -3,10 +3,12 @@ import { FadeIn } from "@/components/motion";
 import type { Locale } from "@/lib/i18n/config";
 import { getSiteCopy } from "@/lib/i18n/site-copy";
 
-const SLACK_URL = process.env.NEXT_PUBLIC_SLACK_INVITE_URL ?? "#contact";
-
 export function FounderSlack({ locale }: { locale: Locale }) {
   const copy = getSiteCopy(locale).founderSlack;
+  const slackUrl =
+    process.env.NEXT_PUBLIC_SLACK_INVITE_URL ?? `/${locale}/contact#contact-form`;
+  const externalSlackUrl = slackUrl.startsWith("http");
+
   return (
     <section className="py-20 md:py-28">
       <div className="container-x">
@@ -24,9 +26,9 @@ export function FounderSlack({ locale }: { locale: Locale }) {
                 {copy.body}
               </p>
               <a
-                href={SLACK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={slackUrl}
+                target={externalSlackUrl ? "_blank" : undefined}
+                rel={externalSlackUrl ? "noopener noreferrer" : undefined}
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--color-ink-900)] text-[var(--color-paper)] px-5 h-11 text-[14px] font-semibold hover:bg-[var(--color-ink-700)] transition-colors"
               >
                 {copy.cta}

@@ -14,6 +14,8 @@ const STATIC_PATHS = [
   "/about",
   "/blog",
   "/contact",
+  "/privacy",
+  "/terms",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -67,7 +67,7 @@ export function DesignSystem({ locale }: { locale: Locale }) {
             {SAMPLES.map((s, i) => (
               <motion.a
                 key={s.src}
-                href="#work"
+                href={`/${locale}/work`}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

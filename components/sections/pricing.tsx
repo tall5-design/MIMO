@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function Pricing({ dict }: { dict: Dictionary }) {
   const isZh = (dict.nav.work as string) === "案例";
+  const locale = isZh ? "zh" : "en";
   return (
     <section id="pricing" className="py-20 md:py-28">
       <div className="container-x">
@@ -98,7 +99,7 @@ export function Pricing({ dict }: { dict: Dictionary }) {
                     ))}
                   </ul>
                   <a
-                    href="#contact"
+                    href={`/${locale}/contact?package=${encodeURIComponent(t.name)}#contact-form`}
                     className={cn(
                       "mt-7 w-full",
                       buttonClasses(featured ? "primary" : "outline", "md"),

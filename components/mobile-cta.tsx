@@ -37,7 +37,7 @@ export function MobileCta({ locale }: { locale: Locale }) {
               <MessageCircle className="h-4 w-4" />
             </a>
             <a
-              href="#contact"
+              href={`/${locale}/contact#contact-form`}
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)] h-11 px-5 text-[14px] font-semibold"
             >
               {copy.cta}

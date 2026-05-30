@@ -68,8 +68,8 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             {dict.footer.rights}
           </p>
           <div className="flex items-center gap-5 text-[12px] sm:text-sm text-[color-mix(in_oklab,var(--color-paper)_55%,transparent)]">
-            <a href="#" className="inline-flex min-h-11 items-center hover:text-[var(--color-paper)] transition-colors">{dict.footer.privacy}</a>
-            <a href="#" className="inline-flex min-h-11 items-center hover:text-[var(--color-paper)] transition-colors">{dict.footer.terms}</a>
+            <Link href={`/${locale}/privacy`} className="inline-flex min-h-11 items-center hover:text-[var(--color-paper)] transition-colors">{dict.footer.privacy}</Link>
+            <Link href={`/${locale}/terms`} className="inline-flex min-h-11 items-center hover:text-[var(--color-paper)] transition-colors">{dict.footer.terms}</Link>
           </div>
         </div>
       </div>

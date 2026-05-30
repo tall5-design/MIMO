@@ -1,5 +1,27 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="body" x1="16" y1="3" x2="16" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16e08a"/>
+      <stop offset="1" stop-color="#048a53"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="16" y1="22" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d9f7ea"/>
+      <stop offset="0.5" stop-color="#05ce78"/>
+      <stop offset="1" stop-color="#04a865"/>
+    </linearGradient>
+  </defs>
   <rect width="32" height="32" rx="7" fill="#0a0a0a"/>
-  <path d="M7 24 L7 12 L16 19 L25 12 L25 24" stroke="#fafafa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 17.5 L16 6 M12.6 9.4 L16 6 L19.4 9.4" stroke="#05ce78" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="26.5" r="2.3" fill="#05ce78" opacity="0.5"/>
+  <circle cx="11.6" cy="28.4" r="2.7" fill="#05ce78" opacity="0.32"/>
+  <circle cx="18.2" cy="28.8" r="2.1" fill="#05ce78" opacity="0.4"/>
+  <g transform="rotate(-9 16 14)">
+    <path d="M13.7 22.4 Q16 29 18.3 22.4 Z" fill="url(#flame)"/>
+    <path d="M11 16.4 L6.8 22 L11 21.2 Z" fill="#036c41"/>
+    <path d="M21 16.4 L25.2 22 L21 21.2 Z" fill="#036c41"/>
+    <path d="M13.6 21 L18.4 21 L17.4 23.4 L14.6 23.4 Z" fill="#036c41"/>
+    <path d="M16 2.8 C12.3 6.4 11 11.2 11 15.8 L11 20.4 C11 21.1 11.5 21.6 12.2 21.6 L19.8 21.6 C20.5 21.6 21 21.1 21 20.4 L21 15.8 C21 11.2 19.7 6.4 16 2.8 Z" fill="url(#body)"/>
+    <circle cx="16" cy="12" r="2.7" fill="#04231a"/>
+    <circle cx="16" cy="12" r="2.7" fill="none" stroke="#a8f0cf" stroke-width="1" opacity="0.9"/>
+    <circle cx="15.1" cy="11.1" r="0.8" fill="#cff6e2" opacity="0.8"/>
+  </g>
 </svg>

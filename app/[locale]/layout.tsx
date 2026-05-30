@@ -1,12 +1,37 @@
+import "../globals.css";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { Toaster } from "sonner";
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { JsonLd } from "@/components/json-ld";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mimofb.com";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-jb",
+  display: "swap",
+});
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -94,23 +119,38 @@ export default async function LocaleLayout({
   const htmlLang = locale === "zh" ? "zh-CN" : "en";
 
   return (
-    <>
-      <Script id={`locale-html-lang-${locale}`} strategy="beforeInteractive">
-        {`document.documentElement.lang=${JSON.stringify(htmlLang)};`}
-      </Script>
-      <JsonLd locale={locale} />
-      {children}
-      <Toaster
-        position="bottom-right"
-        toastOptions={{
-          style: {
-            borderRadius: "16px",
-            border: "1px solid var(--color-ink-100)",
-            background: "var(--color-paper)",
-            color: "var(--color-ink-900)",
-          },
-        }}
-      />
-    </>
+    <html
+      lang={htmlLang}
+      className={`${inter.variable} ${mono.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* No-flash theme bootstrap: a render-blocking static script that
+            applies the saved theme before first paint. Sync is intentional. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme-init.js" />
+        <link rel="preconnect" href="https://img1.wsimg.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://img1.wsimg.com" />
+      </head>
+      <body className="min-h-screen flex flex-col antialiased bg-[var(--color-paper)] text-[var(--color-ink-900)]">
+        <a href="#main" className="skip-link">Skip to content</a>
+        <JsonLd locale={locale} />
+        {children}
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              borderRadius: "16px",
+              border: "1px solid var(--color-ink-100)",
+              background: "var(--color-paper)",
+              color: "var(--color-ink-900)",
+            },
+          }}
+        />
+        <Analytics />
+        <SpeedInsights />
+      </body>
+    </html>
   );
 }
