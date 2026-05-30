@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { FadeIn, Stagger, StaggerItem, motion } from "@/components/motion";
 import { buttonClasses } from "@/components/ui/button";
 import { openCalModal } from "@/components/cal-modal";
+import Loader from "@/components/ui/loader-4";
 import { cn } from "@/lib/utils";
 
 const HERO_CARDS = [
@@ -47,6 +48,8 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
     <section className="relative bg-[var(--color-paper)] border-b border-[var(--color-ink-100)] overflow-hidden">
       <DotGrid />
       <Spotlight />
+      <Loader className="pointer-events-none absolute right-4 top-6 z-0 opacity-90 sm:right-8 md:right-12 md:top-10 lg:right-16" />
+      <Loader className="pointer-events-none absolute bottom-12 left-12 z-0 hidden opacity-90 md:block lg:left-16" />
 
       <div className="container-x relative pt-10 pb-14 md:pt-20 md:pb-20 lg:pt-20 lg:pb-24">
         <Stagger className="max-w-6xl mx-auto text-center">
